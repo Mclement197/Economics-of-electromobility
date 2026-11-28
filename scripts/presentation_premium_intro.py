@@ -74,7 +74,9 @@ def apply(prs,kit):
         if j in [0,3]:
             filename,person=('mathis-clement.jpg','Mathis Clement') if j==0 else ('joel-frei.jpg','Joel Frei')
             portraits[j]=_portrait(s,kit,filename,person,x+.02,2.18,2.10)
-        if c:text(d[c],x,4.43,2.16,.20,9,False,'muted',PP_ALIGN.CENTER)
+        if c:
+            assert d[c].text=='Bild'
+            d[c].text_frame.clear()  # User requested removal of the four photo labels.
         text(d[name],x,4.88,2.16,1.02,21,True,'ink',PP_ALIGN.CENTER)
         text(d[label],x,6.00,2.16,.21,11,False,'muted',PP_ALIGN.CENTER)
         text(d[num],x,6.30,2.16,.27,14,False,'green',PP_ALIGN.CENTER)

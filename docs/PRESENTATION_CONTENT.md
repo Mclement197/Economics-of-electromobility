@@ -92,3 +92,12 @@ crop fractions. Original picture objects stay beneath the variants, preserving
 a non-destructive original inside the editable PowerPoint. The test checks both
 the retained originals and all five topmost grey variants. Only team slide 3
 changes; other slides, notes, text and financial charts remain untouched.
+
+## Photo caption cleanup — 28 November 2026
+
+At Mathis's explicit request, the four standalone “Bild” placeholder captions
+below the portraits on slide 3 are removed from the editable deck, PDF, browser
+artwork and reading transcript. This is a narrowly authorized text exception:
+all names, student numbers, other wording, images, notes and slides are retained.
+Build/export and the independent fidelity checker enforce the exact four-label
+removal against the untouched original source.

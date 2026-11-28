@@ -432,8 +432,12 @@ with zipfile.ZipFile(args.source) as original,zipfile.ZipFile(args.out) as final
  assert len(output_slides)==17,'Output must end after original slide 17'
  for i,(source_name,target_name) in enumerate(zip(source_slides,output_slides),1):
   a=ET.fromstring(original.read(source_name));b=ET.fromstring(final.read(target_name))
-  assert sorted(a.xpath('//a:t/text()',namespaces=ns))==sorted(b.xpath('//a:t/text()',namespaces=ns)),f'Text changed on slide {i}'
+  expected=a.xpath('//a:t/text()',namespaces=ns)
+  if i==3:
+   assert expected.count('Bild')==4,'Expected four authorized photo labels'
+   expected=[t for t in expected if t!='Bild']
+  assert sorted(expected)==sorted(b.xpath('//a:t/text()',namespaces=ns)),f'Text changed on slide {i}'
   assert a.get('show')==b.get('show'),f'Hidden flag changed on slide {i}'
 print(f'Built {len(prs.slides)} cosmetically redesigned editable slides: {args.out}')
-print(f'Exact original text/hidden-status assertions passed for all {len(prs.slides)} slides.')
+print(f'Original text/hidden-status assertions (except four authorized photo labels) passed for all {len(prs.slides)} slides.')
 for change in fit_changes:print('Font fit:',change)

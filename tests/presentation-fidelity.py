@@ -2,7 +2,9 @@
 """Check the authorized first 17 slides against the untouched full source PPTX.
 
 Standard library only. Shape order/position, font styling and decorative logos
-may change. Source text, pictures, chart data, notes and hidden flags may not.
+may change. Source text, pictures, chart data, notes and hidden flags may not,
+except the four standalone "Bild" labels on slide 3 explicitly removed by
+Mathis on 28 November 2026.
 The browser transcript is independently extracted from source Office XML.
 The two user-supplied portraits and five grey-background variants are authorized
 additions, verified below; original photographs remain intact beneath the variants.
@@ -303,14 +305,29 @@ def main():
             break
         original, redesigned = source.read_slide(source_path), target.read_slide(target.slides[index])
         label = f'Slide {index + 1}'
+        expected = original.copy()
+        if index == 2:
+            # The only authorized source-text omission: four whole photo labels.
+            # Never filter substrings or normalize any other source wording.
+            check(original['text_runs']['Bild'] == 4
+                  and original['paragraphs']['Bild'] == 4
+                  and original['text'].count('Bild') == 4,
+                  f'{label}: source must contain exactly four standalone Bild labels')
+            for key in ['text_runs', 'paragraphs']:
+                expected[key] = original[key] - Counter({'Bild': 4})
+            expected['text'] = [text for text in original['text'] if text != 'Bild']
+            check(redesigned['text_runs']['Bild'] == 0
+                  and redesigned['paragraphs']['Bild'] == 0
+                  and 'Bild' not in redesigned['text'],
+                  f'{label}: removed Bild labels remain in the editable slide')
         for key in ['text_runs', 'paragraphs', 'tables', 'chart_cache', 'chart_text', 'notes_runs', 'notes', 'hidden']:
-            check(original[key] == redesigned[key], f'{label}: {key} differs')
+            check(expected[key] == redesigned[key], f'{label}: {key} differs')
         check(not (original['images'] - redesigned['images']), f'{label}: source picture blobs were removed/replaced')
         if browser is not None and index < len(browser['slides']):
             published = browser['slides'][index]
             check(published.get('number') == index + 1, f'{label}: browser order differs')
             for key in ['text', 'charts', 'notes', 'hidden']:
-                check(published.get(key) == original[key], f'{label}: browser {key} differs')
+                check(published.get(key) == expected[key], f'{label}: browser {key} differs')
             image = published.get('image', '')
             asset = ROOT / 'website-src' / image.split('?', 1)[0].lstrip('/')
             check(image.startswith('/assets/slides/') and asset.is_file(), f'{label}: browser artwork missing')
@@ -325,7 +342,7 @@ def main():
         print(f'FAIL: {len(failures)} of {checks} fidelity checks failed')
         print('\n'.join(f'  - {f}' for f in failures))
         return 1
-    print(f'PASS: {checks} fidelity checks across the first {len(included)} source slides; exact source text, notes, chart values, images and hidden flags preserved' + ('; browser export pending' if args.skip_browser else '; browser transcript and revision match'))
+    print(f'PASS: {checks} fidelity checks across the first {len(included)} source slides; source text preserved except the four authorized Bild labels; notes, chart values, images and hidden flags preserved' + ('; browser export pending' if args.skip_browser else '; browser transcript and revision match'))
     return 0
 
 

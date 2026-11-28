@@ -45,6 +45,10 @@ for i,s in enumerate(list(prs.slides)[:17],1):
    chart=shape.chart
    charts.append({'title':chart.chart_title.text_frame.text if chart.has_title and chart.chart_title.has_text_frame else '', 'categories':[str(c.label) for c in chart.plots[0].categories], 'series':[{'name':x.name,'values':list(x.values)} for x in chart.series]})
  title=s.shapes.title.text if s.shapes.title and s.shapes.title.text.strip() else next((t for t in texts if t.strip() and t not in ['VoltoShare','Gruppe 1 - FlexRide'] and not t.strip().isdigit()),f'Originalfolie {i}')
+ # Explicit 28 Nov edit: the four placeholder captions are no longer presented.
+ if i==3:
+  assert texts.count('Bild')==4,'Expected four authorized photo labels'
+  texts=[t for t in texts if t!='Bild']
  if i==1:title='VoltoShare'
  image=assets/f'slide-{i:02d}.svg'
  subprocess.run(['pdftocairo','-svg','-f',str(i),'-l',str(i),str(pdf),str(image)],check=True,timeout=60)
