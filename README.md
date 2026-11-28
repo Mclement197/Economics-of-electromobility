@@ -133,3 +133,8 @@ The two user-supplied portraits are now included on team slide 3: Mathis in the
 blue suit and Joel in the white shirt. Editable PowerPoint, native-rendered
 PDF and browser artwork use the same portraits. Provenance and originals are
 in `design/presentation-assets/team/`; these are not generated headshots.
+
+All five team portraits subsequently received matching light-grey backgrounds
+at Mathis's request. The original photos remain as reversible native layers;
+the visible background-edited variants, shared edit prompt and provenance are
+in `design/presentation-assets/team/`.

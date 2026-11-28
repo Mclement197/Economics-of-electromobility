@@ -78,3 +78,17 @@ are used. This resolves the missing-portrait limitation noted above.
 
 The fidelity test additionally binds each supplied image's SHA-256 to the
 correct person, slide, frame position, circle geometry and descriptive text.
+
+## Grey portrait backgrounds — 28 November 2026
+
+Mathis subsequently requested grey backgrounds for all five team portraits.
+Background-only variants were made with the built-in image-editing tool and
+visually compared with their originals. The shared prompt and hashes are in
+`design/presentation-assets/team/grey-backgrounds.json`; assets are the five
+`*-grey.png` files beside the unchanged originals.
+
+On slide 3 the visible variants use the original circular frame positions and
+crop fractions. Original picture objects stay beneath the variants, preserving
+a non-destructive original inside the editable PowerPoint. The test checks both
+the retained originals and all five topmost grey variants. Only team slide 3
+changes; other slides, notes, text and financial charts remain untouched.

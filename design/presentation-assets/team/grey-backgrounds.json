@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-28",
+  "mode": "built-in image_gen",
+  "purpose": "User-requested matching grey backgrounds for all five team portraits",
+  "prompt": "Replace only the background with uniform light neutral grey #E6E6E6. Preserve identity, face, hair, expression, glasses, clothing, pose, foreground lighting, scale, framing and aspect ratio; no retouching, beautification, text, gradients, shadows or added objects.",
+  "background_note": "Generated backgrounds are visually matched neutral grey, sampled approximately RGB 223–227; the nominal prompt was RGB 230. No bitmap post-processing.",
+  "portraits": [
+    {
+      "index": 0,
+      "person": "Mathis Clement",
+      "filename": "mathis-clement-grey.png",
+      "sha256": "eb856f96034b8192bd6420b38062091295965aaf89132591fb6f53213ca0f573",
+      "original": "mathis-clement.jpg",
+      "original_sha256": "96649c0bb78573765432b7a1e95708867e9829ba12c32509bcc82af9e95e5a4b"
+    },
+    {
+      "index": 1,
+      "person": "Cyrill Gasser",
+      "filename": "cyrill-gasser-grey.png",
+      "sha256": "8216727e20ead75ad7b678d807b2c5d9a5fc6207b2c710c844a72ad7f0d5df18",
+      "original": "cyrill-gasser-original.jpg",
+      "original_sha256": "88cc3a93fac7aefaf511ed1999e27e30a6d415c6f2eca3eab15e1861a0bacba2"
+    },
+    {
+      "index": 2,
+      "person": "Robin Vinzenz Gasser",
+      "filename": "robin-vinzenz-gasser-grey.png",
+      "sha256": "8c1594447df95e5f75c2d20d92987576b75a48169161cfd26f4c4da24e2c4bd5",
+      "original": "robin-vinzenz-gasser-original.png",
+      "original_sha256": "8e52f8058121ad52e5b4ef96d5eaee1baf521d9812b93663044808237bc04872"
+    },
+    {
+      "index": 3,
+      "person": "Joel Frei",
+      "filename": "joel-frei-grey.png",
+      "sha256": "f4222fe47bc23d3d090bab86f267a9ac31f66c8b26dd7ce7603092b5aba8bee9",
+      "original": "joel-frei.jpg",
+      "original_sha256": "add0eefd1ec509ce47162f747e643b7f5cd7d13158dfa806d5ef81b57232953c"
+    },
+    {
+      "index": 4,
+      "person": "Yannic David Schnell",
+      "filename": "yannic-david-schnell-grey.png",
+      "sha256": "14c008e4fd4414ca977ea8ead4a4d5986f33eb2d08afa1cf21ebc1b1134f0fae",
+      "original": "yannic-david-schnell-original.png",
+      "original_sha256": "e1fe78e4a1246820a4656913176d56cc0a63a5396690a2a07156b8985535f050"
+    }
+  ]
+}

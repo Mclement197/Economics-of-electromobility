@@ -1,6 +1,5 @@
 """Architectural editorial redesign of source slides 1–8, retaining native content."""
 from pptx.util import Inches, Pt
-from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN
 from presentation_modern_main import at,fill,fmt,text,panel,rect,front,bg,ids,rgb
 
@@ -69,12 +68,12 @@ def apply(prs,kit):
         if j<5:_rule(s,4.64,y+.83,8.00)
 
     # 03: equal portrait medallions, open typography and quiet identity details.
-    s=prs.slides[2];d=ids(s)
+    s=prs.slides[2];d=ids(s);portraits={}
     for j,entry in enumerate([(33,34,35,36,37,38,39),(40,41,42,43,44,45,46),(47,None,None,50,51,52,53),(54,55,56,57,58,59,60),(61,62,63,64,65,66,67)]):
         x=.68+j*2.46;a,b,c,name,rule,label,num=entry
         if j in [0,3]:
             filename,person=('mathis-clement.jpg','Mathis Clement') if j==0 else ('joel-frei.jpg','Joel Frei')
-            _portrait(s,kit,filename,person,x+.02,2.18,2.10)
+            portraits[j]=_portrait(s,kit,filename,person,x+.02,2.18,2.10)
         if c:text(d[c],x,4.43,2.16,.20,9,False,'muted',PP_ALIGN.CENTER)
         text(d[name],x,4.88,2.16,1.02,21,True,'ink',PP_ALIGN.CENTER)
         text(d[label],x,6.00,2.16,.21,11,False,'muted',PP_ALIGN.CENTER)
@@ -83,7 +82,18 @@ def apply(prs,kit):
         sh=d[sid];at(sh,.70+j*2.46,2.18,2.10,2.10)
         geom=sh._element.spPr.find('{http://schemas.openxmlformats.org/drawingml/2006/main}prstGeom')
         if geom is not None:geom.set('prst','ellipse')
-        front(sh)
+        front(sh);portraits[j]=sh
+    # User-requested background-only variants remain non-destructive: the original
+    # photo objects stay beneath these editable circular pictures as a fallback.
+    import json
+    variants=json.loads((kit.parent/'presentation-assets/team/grey-backgrounds.json').read_text())
+    for item in variants['portraits']:
+        j=item['index'];original=portraits[j]
+        picture=_portrait(s,kit,item['filename'],item['person'],.70+j*2.46,2.18,2.10)
+        for side in ['left','right','top','bottom']:
+            setattr(picture,'crop_'+side,getattr(original,'crop_'+side))
+        picture.name='Grey background — '+item['person']
+        picture._element.nvPicPr.cNvPr.set('descr','Porträt von '+item['person']+' — grauer Hintergrund')
 
     # 04: proposition as the editorial lead, taxonomy as a precise right-hand ledger.
     s=prs.slides[3];d=ids(s)

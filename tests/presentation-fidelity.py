@@ -4,7 +4,8 @@
 Standard library only. Shape order/position, font styling and decorative logos
 may change. Source text, pictures, chart data, notes and hidden flags may not.
 The browser transcript is independently extracted from source Office XML.
-The two user-supplied team portraits are authorized additions, verified below.
+The two user-supplied portraits and five grey-background variants are authorized
+additions, verified below; original photographs remain intact beneath the variants.
 """
 import argparse
 from collections import Counter
@@ -181,6 +182,92 @@ def check_supplied_portraits(target, check):
               f'{person}: supplied image lacks correct person-specific alt text')
 
 
+def check_grey_portraits(target, check):
+    """Keep the requested background variants visible over the correct originals."""
+    team = ROOT / 'design/presentation-assets/team'
+    manifest = team / 'grey-backgrounds.json'
+    check(manifest.is_file(), 'Grey portrait provenance manifest is missing')
+    if not manifest.is_file():
+        return
+    expected = [
+        (0, 'Mathis Clement', 'mathis-clement-grey.png'),
+        (1, 'Cyrill Gasser', 'cyrill-gasser-grey.png'),
+        (2, 'Robin Vinzenz Gasser', 'robin-vinzenz-gasser-grey.png'),
+        (3, 'Joel Frei', 'joel-frei-grey.png'),
+        (4, 'Yannic David Schnell', 'yannic-david-schnell-grey.png'),
+    ]
+    portraits = json.loads(manifest.read_text()).get('portraits', [])
+    actual = [(row.get('index'), row.get('person'), row.get('filename'))
+              for row in portraits]
+    check(len(actual) == 5 and set(actual) == set(expected),
+          'Grey portrait manifest must bind exactly the five team members to their assets/columns')
+
+    def bounds(pic):
+        transform = pic.find('p:spPr/a:xfrm', NS)
+        offset = transform.find('a:off', NS) if transform is not None else None
+        extent = transform.find('a:ext', NS) if transform is not None else None
+        return tuple(int(node.get(attr, '-999')) if node is not None else -999
+                     for node, attr in [(offset, 'x'), (offset, 'y'),
+                                        (extent, 'cx'), (extent, 'cy')])
+
+    pictures = []
+    for number, path in enumerate(target.slides, 1):
+        rels = target.rels(path)
+        for order, pic in enumerate(target.xml(path).findall('.//p:pic', NS)):
+            blip = pic.find('p:blipFill/a:blip', NS)
+            embed = blip.get('{' + NS['r'] + '}embed') if blip is not None else None
+            if embed:
+                digest = hashlib.sha256(target.zip.read(rels[embed])).hexdigest()
+                pictures.append((number, order, digest, pic))
+    for index, person, filename in expected:
+        rows = [row for row in portraits if row.get('filename') == filename]
+        if len(rows) != 1:
+            continue
+        digest = rows[0].get('sha256')
+        original_digest = rows[0].get('original_sha256')
+        original_asset = team / rows[0].get('original', '')
+        check(original_asset.is_file() and
+              hashlib.sha256(original_asset.read_bytes()).hexdigest() == original_digest,
+              f'{person}: preserved original file differs from provenance')
+        asset = team / filename
+        check(asset.is_file(), f'{person}: grey variant file is missing')
+        if asset.is_file():
+            check(hashlib.sha256(asset.read_bytes()).hexdigest() == digest,
+                  f'{person}: grey variant differs from the reviewed manifest hash')
+        matches = [p for p in pictures if p[2] == digest]
+        check(len(matches) == 1, f'{person}: grey variant must be embedded exactly once')
+        if not matches:
+            continue
+        number, order, _, pic = matches[0]
+        check(number == 3, f'{person}: grey variant belongs only on team slide 3')
+        expected_bounds = tuple(round(v * 914400) for v in
+                                (0.70 + index * 2.46, 2.18, 2.10, 2.10))
+        check(all(abs(a - b) <= 2 for a, b in zip(bounds(pic), expected_bounds)),
+              f'{person}: grey frame moved or changed size')
+        geometry = pic.find('p:spPr/a:prstGeom', NS)
+        check(geometry is not None and geometry.get('prst') == 'ellipse',
+              f'{person}: grey frame must be circular')
+        props = pic.find('p:nvPicPr/p:cNvPr', NS)
+        check(props is not None and
+              props.get('name') == 'Grey background — ' + person and
+              props.get('descr') == 'Porträt von ' + person + ' — grauer Hintergrund' and
+              props.get('hidden') not in ('1', 'true'),
+              f'{person}: grey variant name/alt text/visibility is incorrect')
+        column = [p for p in pictures if p[0] == 3 and
+                  all(abs(a - b) <= 2 for a, b in zip(bounds(p[3]), expected_bounds))]
+        check(len(column) >= 2 and order == max(p[1] for p in column),
+              f'{person}: grey variant must be above the retained original photograph')
+        originals = [p for p in column if p[1] < order and p[2] == original_digest]
+        check(len(originals) == 1, f'{person}: correct original must remain beneath grey variant')
+        if originals:
+            previous = originals[0][3]
+            old_crop = previous.find('p:blipFill/a:srcRect', NS)
+            new_crop = pic.find('p:blipFill/a:srcRect', NS)
+            check((old_crop.attrib if old_crop is not None else {}) ==
+                  (new_crop.attrib if new_crop is not None else {}),
+                  f'{person}: grey variant must preserve original photograph crop')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=Path.home() / '.local/state/voltoshare/source-2026-11-24/Voltoshare_Slides_Final.pptx')
@@ -229,6 +316,7 @@ def main():
             check(image.startswith('/assets/slides/') and asset.is_file(), f'{label}: browser artwork missing')
             check(asset.suffix == '.png', f'{label}: browser must use stable raster artwork')
     check_supplied_portraits(target, check)
+    check_grey_portraits(target, check)
     if browser is not None:
         assets = ROOT / 'website-src/assets/slides'
         check({p.name for p in assets.glob('slide-*.svg')} == {f'slide-{i:02d}.svg' for i in range(1,18)}, 'Browser artwork directory retains obsolete appendix pages')
