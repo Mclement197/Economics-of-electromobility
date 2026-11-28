@@ -9,6 +9,12 @@ let checks=0;const ok=(v,m)=>{assert.ok(v,m);checks++;};
 const sourceOrder=[1,2,3,4,5,6,7,9,10,11,12,14,15,8,16,17];
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const pendingAssets=new Map(),networkIssues=[],consoleErrors=[];
+ page.on('request',request=>{if(['document','script'].includes(request.resourceType())||request.url().includes('presentation-data.json'))pendingAssets.set(request,{url:request.url(),type:request.resourceType(),started:Date.now()});});
+ page.on('response',response=>{const record=pendingAssets.get(response.request());if(record)Object.assign(record,{status:response.status(),contentType:response.headers()['content-type'],cache:response.headers()['cf-cache-status']});if(response.status()>=400)networkIssues.push({url:response.url(),status:response.status()});});
+ page.on('requestfinished',request=>pendingAssets.delete(request));
+ page.on('requestfailed',request=>{networkIssues.push({url:request.url(),error:request.failure()?.errorText});pendingAssets.delete(request);});
+ page.on('console',message=>{if(message.type()==='error')consoleErrors.push(message.text());});
  const assetResponse=await page.request.get(base+'/presentation-data.json');ok(assetResponse.ok(),'slide manifest available');const data=await assetResponse.json();
  ok(data.slides.length===17,'16 retained source slides and one numbered finance slide');
  assert.deepEqual(data.includedSourceSlides,sourceOrder);checks++;
@@ -86,7 +92,12 @@ try{
  for(const width of [360,768,1440]){
   await page.setViewportSize({width,height:1000});
   for(const route of ['/finanzen/','/praesentation/','/']){
-   await page.goto(base+route);await page.waitForSelector(route==='/finanzen/'?'.finance-chart':'.deck-artwork');
+   try{
+    await page.goto(base+route);await page.waitForSelector(route==='/finanzen/'?'.finance-chart':'.deck-artwork');
+   }catch(error){
+    console.error('Responsive page loading diagnostics',JSON.stringify({width,route,pendingAssets:[...pendingAssets.values()],networkIssues,consoleErrors,pageState:await page.evaluate(()=>({url:location.href,ready:document.readyState,presentationReady:window.voltoPresentationReady,placeholder:document.querySelector('[data-presentation]')?.textContent}))},null,2));
+    throw error;
+   }
    ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),route+' fits width '+width);
    if(route!=='/finanzen/'){
     ok(await waitArtwork(),'embedded artwork loads '+route+' '+width);
