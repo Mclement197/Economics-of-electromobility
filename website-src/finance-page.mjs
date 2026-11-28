@@ -1,5 +1,6 @@
+import {DEFAULT_PRESET} from './finance-model.mjs';
 import {mountFinance} from './finance-ui.mjs';
-const preset=new URLSearchParams(location.search).get('preset')==='cham'?'cham':'zurich';
+const preset=new URLSearchParams(location.search).get('preset')==='zurich'?'zurich':DEFAULT_PRESET;
 const planners=[...document.querySelectorAll('[data-finance]')].map(root=>({root,api:mountFinance(root,{preset})}));
 function updatePresentationLinks(){
   for(const {root,api} of planners){

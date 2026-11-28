@@ -48,8 +48,8 @@ try{
    const labBefore=await page.locator('.deck-lab').boundingBox();
    await page.locator('[data-finance-reset]').click();
    const beforeChart=await page.locator('.finance-chart').innerHTML();
-   await page.locator('[data-finance-key="subscription"]').fill('35');
-   ok((await page.locator('.finance-kpis').textContent()).includes('23’100'),name+' subscription changes annual cashflow');
+   await page.locator('[data-finance-key="feePerBox"]').fill('75');
+   ok((await page.locator('.finance-kpis').textContent()).includes('6’248'),name+' Cham fee changes annual cashflow');
    ok(beforeChart!==await page.locator('.finance-chart').innerHTML(),name+' chart responds immediately');
    const labAfter=await page.locator('.deck-lab').boundingBox();
    ok(closeTo(labBefore.height,labAfter.height)&&closeTo(labBefore.width,labAfter.width),name+' recalculation does not enlarge the slide');
@@ -61,9 +61,9 @@ try{
     ok(plot.y+plot.height<=assumptions.y+1,name+' controls support chart from below, not a dashboard sidebar');
     const levers=await page.locator('.finance-quick .finance-lever').evaluateAll(els=>els.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y})));
     ok(levers.length===4&&levers.every((r,i)=>Math.abs(r.y-levers[0].y)<2&&(!i||r.x>levers[i-1].x)),name+' four levers share one horizontal rail');
-    for(const key of ['subscription','margin','chargerCost','maintenance'])ok(await inViewport(page.locator(`[data-finance-key="${key}"]`)),name+' quick control '+key+' visible');
+    for(const key of ['feePerBox','evShare','markup','installCost'])ok(await inViewport(page.locator(`[data-finance-key="${key}"]`)),name+' quick control '+key+' visible');
    }
-   await page.locator('[data-finance-reset]').click();ok(await page.locator('[data-finance-key="subscription"]').inputValue()==='25',name+' baseline reset works');
+   await page.locator('[data-finance-reset]').click();ok(await page.locator('[data-finance-key="feePerBox"]').inputValue()==='55',name+' baseline reset works');
    await page.locator('[data-finance-preset]').selectOption('cham');
    ok((await page.locator('.finance-kpis').textContent()).includes('17’400'),name+' Cham preset calculates');
    await page.locator('[data-finance-key="evShare"]').fill('0');
@@ -96,10 +96,10 @@ try{
  }
  if(!process.env.SHELL_ONLY){
   const page=await browser.newPage({viewport:{width:1280,height:720}});
-  await page.goto(base+'/finanzen/');await page.waitForSelector('[data-finance-key="subscription"]');
+  await page.goto(base+'/finanzen/');await page.waitForSelector('[data-finance-key="feePerBox"]');
   ok(await page.locator('[data-finance-panel]').count()===0,'standalone finance page retains original disclosure layout');
-  await page.locator('[data-finance-key="subscription"]').fill('35');
-  ok((await page.locator('.finance-kpis').textContent()).includes('23’100'),'standalone finance calculations unaffected');
+  await page.locator('[data-finance-key="feePerBox"]').fill('75');
+  ok((await page.locator('.finance-kpis').textContent()).includes('6’248'),'standalone finance calculations unaffected');
   await page.locator('.finance-advanced>summary').click();ok(await page.locator('.finance-advanced').evaluate(el=>el.open),'standalone advanced disclosure works');
   await page.locator('.finance-details>summary').click();ok(await page.locator('.finance-details').evaluate(el=>el.open),'standalone details disclosure works');
   await page.close();

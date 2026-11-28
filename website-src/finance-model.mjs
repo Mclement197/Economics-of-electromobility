@@ -17,9 +17,20 @@ export const FINANCE_FIELDS = {
   ]
 };
 export const PRESETS = Object.freeze(Object.fromEntries(Object.entries(FINANCE_FIELDS).map(([name,groups])=>[name,Object.freeze(Object.fromEntries(groups.flatMap(g=>g.fields).map(f=>[f.key,f.value])))])));
-export const PRESET_LABELS = {zurich:'Zürich · Abo pro Wohnung',cham:'Cham · Entschädigung pro Wallbox'};
+export const DEFAULT_PRESET='cham';
+export const PRESET_LABELS = {cham:'Cham · Entschädigung pro Wallbox',zurich:'Zürich · Abo pro Wohnung'};
+// The removed acquisition/public-AC assumptions remain in the historical engine
+// only; they are not part of the current public scenario or its PDF tables.
+const RETIRED_FIELDS=new Set(['acqOn','acqCost','contractYears','publicPrice']);
+export const FINANCE_VISIBLE_FIELDS=Object.fromEntries(Object.entries(FINANCE_FIELDS).map(([preset,groups])=>[preset,groups.map(group=>({...group,fields:group.fields.filter(field=>!RETIRED_FIELDS.has(field.key))})).filter(group=>group.fields.length)]));
+export const FINANCE_QUICK_FIELDS={zurich:['subscription','margin','chargerCost','maintenance'],cham:['feePerBox','evShare','markup','installCost']};
+export function normalizePublicState(input={}) {
+  const state=normalizeState(input);
+  if(state.preset==='cham')for(const key of RETIRED_FIELDS)state.values[key]=PRESETS.cham[key];
+  return state;
+}
 export function normalizeState(input={}) {
-  const preset=input.preset==='cham'?'cham':'zurich';
+  const preset=input.preset==='zurich'?'zurich':DEFAULT_PRESET;
   const values={};
   for(const f of FINANCE_FIELDS[preset].flatMap(g=>g.fields)) {
     const raw=input.values?.[f.key];
@@ -74,4 +85,11 @@ export function sensitivity(input={}) {
   const s=normalizeState(input),key=s.preset==='zurich'?'subscription':'feePerBox',base=s.values[key],step=s.preset==='zurich'?10:20;
   const candidates=[base-step,base,base+step].map(value=>normalizeState({...s,values:{...s.values,[key]:value}}).values[key]);
   return [...new Set(candidates)].map(value=>({value,...calculateFinance({...s,values:{...s.values,[key]:value}})}));
+}
+
+/** Annual rows reused by the interactive view and downloadable finance pages. */
+export function financeAnnualRows(m) {
+  const p=m.state.values;
+  if(m.preset==='zurich')return [['Abo pro Jahr',m.subscription],['Strommarge pro Jahr',m.energyMargin],['Plattform & Software',-p.platform],['Wartung & Support',-m.maintenance],['Messung, Zahlung, Versicherung',-p.other],['Betrieblicher Cash-Überschuss',m.annualCash],['Mehrmiete, nach Leerstand',m.rent],['Vermieter: Mehrmiete abzüglich Abo',m.landlordNet]];
+  return [['Entschädigung Vermieterin',m.subscription],['Stromverkauf',m.energyRevenue],['Umsatz',m.revenue],['Stromeinkauf inkl. Verluste',-m.energyCost],['Zahlungsgebühren',-m.payment],['App, Backend & Daten',-m.backend],['Wartung & Versicherung',-m.service],['Overhead',-m.overhead],['Betrieblicher Cash-Überschuss',m.annualCash],['EBITDA',m.ebitda],['Abschreibung',-m.depreciation],['Ergebnis (EBIT)',m.ebit]];
 }

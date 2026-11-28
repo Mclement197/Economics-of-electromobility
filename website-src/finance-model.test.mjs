@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {PRESETS,normalizeState,calculateFinance,sensitivity} from './finance-model.mjs';
+import {PRESETS,DEFAULT_PRESET,FINANCE_VISIBLE_FIELDS,normalizeState,normalizePublicState,calculateFinance,sensitivity,financeAnnualRows} from './finance-model.mjs';
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} != ${b}`);
 const scenario=(preset,values={})=>calculateFinance({preset,values});
 test('Zurich source deck baseline reconciles cash result and break-even',()=>{
@@ -45,7 +45,7 @@ test('Zero user energy remains finite, and zero lifetime/divisors are normalized
  const r=scenario('cham',{kmPerYear:0,lifetime:0,usersPerBox:0,contractYears:0});for(const k of ['annualCash','ebit','investment','energy'])assert.ok(Number.isFinite(r[k]));assert.equal(r.state.values.lifetime,1);assert.equal(r.state.values.usersPerBox,1);
 });
 test('Malformed, nonfinite, negative, unknown and out-of-range inputs are bounded',()=>{
- const s=normalizeState({preset:'unexpected',values:{flats:-20,subscription:Infinity,margin:NaN,maintenance:200,vacancy:300,unexpected:'x'}});assert.equal(s.preset,'zurich');assert.equal(s.values.flats,0);assert.equal(s.values.subscription,25);assert.equal(s.values.margin,6);assert.equal(s.values.maintenance,100);assert.equal(s.values.vacancy,100);assert.equal(s.values.unexpected,undefined);
+ const s=normalizeState({preset:'zurich',values:{flats:-20,subscription:Infinity,margin:NaN,maintenance:200,vacancy:300,unexpected:'x'}});assert.equal(s.preset,'zurich');assert.equal(s.values.flats,0);assert.equal(s.values.subscription,25);assert.equal(s.values.margin,6);assert.equal(s.values.maintenance,100);assert.equal(s.values.vacancy,100);assert.equal(s.values.unexpected,undefined);
 });
 test('Defaults are immutable and edits do not contaminate next scenario',()=>{
  const s=normalizeState({preset:'zurich'});s.values.subscription=100;assert.equal(PRESETS.zurich.subscription,25);assert.equal(scenario('zurich').subscription,18000);
@@ -60,4 +60,15 @@ test('Sensitivity labels and calculations stay aligned at upper and lower bounds
  for(const [preset,key] of [['zurich','subscription'],['cham','feePerBox']]){
  for(const value of [0,1000]) {const rows=sensitivity({preset,values:{[key]:value}});assert.equal(new Set(rows.map(r=>r.value)).size,rows.length);for(const r of rows){assert.equal(r.value,r.state.values[key]);assert.ok(r.value>=0&&r.value<=1000);}}
  }
+});
+
+test('Cham is the default project while an explicit Zurich scenario remains available',()=>{
+ assert.equal(DEFAULT_PRESET,'cham');assert.equal(normalizeState().preset,'cham');assert.equal(normalizeState({preset:'unexpected'}).preset,'cham');assert.equal(calculateFinance().investment,17400);assert.equal(normalizeState({preset:'zurich'}).preset,'zurich');
+});
+test('Removed finance controls cannot affect a public scenario through saved historical inputs',()=>{
+ const state=normalizePublicState({preset:'cham',values:{feePerBox:65,acqOn:'yes',acqCost:99999,contractYears:1,publicPrice:200}});
+ assert.equal(state.values.feePerBox,65);assert.equal(state.values.acqOn,'no');assert.equal(calculateFinance(state).investment,17400);
+ const fields=FINANCE_VISIBLE_FIELDS.cham.flatMap(group=>group.fields).map(field=>field.key);
+ for(const key of ['acqOn','acqCost','contractYears','publicPrice'])assert.ok(!fields.includes(key));
+ assert.ok(!financeAnnualRows(calculateFinance(state)).some(([label])=>/akquise|öffentliches ac/i.test(label)));
 });

@@ -1,3 +1,49 @@
+# Current presentation scope — 28 November 2026
+
+This section supersedes the historical 27 November exact-order and browser-only
+finance rules recorded below. Mathis explicitly requested these editorial changes:
+
+- Remove the named **Case: So wird geladen** slide (original 13; called 12 in
+  the request), retaining original 12, the building assumptions.
+- Move original 8, Roadmap, immediately before original 16, Q&A. Unhide it so
+  it actually plays in that position in editable PowerPoint too.
+- Replace template FlexRide branding with VoltoShare throughout the exported
+  Office package, native artwork and accessible text. The private source and
+  received brand kit are not modified.
+- Add the Cham financial scenario as numbered website/native slide 13 after
+  the original financial case. Export two additional unnumbered finance sheets
+  directly after it, for further assumptions and calculation details.
+- Remove acquisition controls/content and the public-AC comparison from the
+  visible finance interface and exports; preserve underlying historical model
+  functions. Hidden acquisition settings are forced off in the public UI.
+- Default ordinary finance/presentation entry to Cham. Explicit scenario links
+  may carry saved values; downloads are clearly labelled Cham base assumptions.
+- Reposition agenda entries and renumber native footers to match the website.
+
+The retained source order is **1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 8,
+16, 17**. `scripts/presentation_structure.py` records the mapping. There are
+**17 numbered website steps and 19 PDF/PowerPoint pages**. Native PDF pages
+14 and 15 have no page-number shape; subsequent native footers continue with
+website slide 14. Number labels are ordinary editable text, not automatic
+`slidenum` fields: native renderers would otherwise count the extra physical
+pages despite a different cached number. Source notes, charts, data and pictures otherwise remain
+faithful, including the previously authorized portraits and Bild-label removal.
+
+The finance slides are editable native text, tables and charts, generated from
+`calculateFinance({preset:'cham'})`, visible assumption groups and annual rows
+in `website-src/finance-model.mjs`. They are not screenshots of a long page or
+an iframe. Browser interaction continues to use that same model.
+
+The exporter extracts accessible content from the revised native PPTX and maps
+browser images to the corresponding PDF pages. `supplementPages` records the
+two unnumbered print sheets; the browser print view includes all 19 pages.
+Independent fidelity tests transform only the authorized source exceptions,
+then compare all retained source text, media, native chart data and notes.
+
+---
+
+## Historical decisions (superseded where stated above)
+
 # Source-exact VoltoShare presentation — 27 November 2026 scope revision
 
 Mathis explicitly instructed on 27 November 2026 to **cut the presentation after slide 17** and redesign those first 17 slides. This supersedes the prior requirement to publish all 51 source slides. Within the retained slides, the contract remains **exactly the original content, with cosmetic changes only**. Do not shorten, correct, reinterpret, remove or add their content without a new instruction.

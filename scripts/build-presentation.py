@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cosmetic-only redesign of the authorized first 17 source PowerPoint slides.
+"""Source-faithful redesign with the explicitly authorized November 28 editorial changes.
 
 The source is the content master: native text runs, diagrams, pictures, charts,
 notes and hidden-slide flags are retained. Only geometry, colours and typography
@@ -361,6 +361,17 @@ modernize_main(prs, kit)
 premium_intro(prs, kit)
 premium_story(prs, kit)
 
+# Update agenda geometry to match the authorized sequence; its wording stays intact.
+agenda=S(prs.slides[1])
+slots={base:(agenda[base+3].left,agenda[base+3].top,agenda[base+3].width,agenda[base+3].height,
+             agenda[base+4].left,agenda[base+4].top,agenda[base+4].width,agenda[base+4].height)
+       for base in [32,37,42,47,52,57]}
+for old_base,new_base in [(32,32),(42,37),(47,42),(52,47),(37,52),(57,57)]:
+ for offset,coords in [(3,slots[new_base][:4]),(4,slots[new_base][4:])]:
+  sh=agenda[old_base+offset]
+  sh.left,sh.top,sh.width,sh.height=coords
+  fmt(sh,23 if offset==3 else 17,offset==3,'ink' if offset==3 else 'muted')
+
 # Fit unchanged text to its box using real font metrics. No text truncation.
 fontdir=kit/'04_Fonts'
 fit_changes=[]
@@ -396,6 +407,41 @@ for idx,s in enumerate(list(prs.slides)[:17],1):
     p.font.size=Pt(size)
     for r in p.runs:r.font.size=Pt(size)
 
+# Editorial changes are applied after source-indexed design passes.
+from presentation_structure import PAGES, SOURCE_ORDER, project_text
+from presentation_finance import add_finance_slides
+source_ids=list(prs.slides._sldIdLst)
+finance_slides=add_finance_slides(prs)
+assert len(finance_slides)==3
+finance_ids=list(prs.slides._sldIdLst)[17:]
+finance_cursor=iter(finance_ids)
+ordered=[]
+for page in PAGES:
+ if page['sourceNumber'] is not None:
+  source_number=page['sourceNumber'];slide=prs.slides[source_number-1]
+  if source_number==8:slide._element.set('show','1')
+  for sh in walk(slide.shapes):
+   for literal in sh.element.xpath('.//a:t'):
+    literal.text=project_text(literal.text or '')
+   if sh.is_placeholder and sh.placeholder_format.type==13:
+    # Cached slidenum text is recomputed by Impress/PowerPoint to the physical
+    # page index. Freeze an ordinary native label so supplement pages consume
+    # no presentation numbers in either the PDF or the editable slideshow.
+    for literal in sh.element.xpath('.//a:t'):literal.text=str(page['number'])
+    for field in sh.element.xpath('.//a:fld'):
+     field.tag='{http://schemas.openxmlformats.org/drawingml/2006/main}r';field.attrib.clear()
+     for props in field.xpath('./a:pPr'):field.remove(props)
+    for ph in sh.element.xpath('./p:nvSpPr/p:nvPr/p:ph'):ph.getparent().remove(ph)
+    sh.element.xpath('./p:nvSpPr/p:cNvSpPr')[0].set('txBox','1')
+  if slide.has_notes_slide:
+   for literal in slide.notes_slide.element.xpath('.//a:t'):literal.text=project_text(literal.text or '')
+  ordered.append(source_ids[source_number-1])
+ else:ordered.append(next(finance_cursor))
+for original_number,slide_id in enumerate(source_ids,1):
+ if original_number not in SOURCE_ORDER:prs.part.drop_rel(slide_id.rId)
+for slide_id in list(prs.slides._sldIdLst):prs.slides._sldIdLst.remove(slide_id)
+for slide_id in ordered:prs.slides._sldIdLst.append(slide_id)
+
 args.out.parent.mkdir(parents=True,exist_ok=True);prs.save(args.out)
 # Resolve source theme colours too; source objects can use scheme references.
 # Raster source images, embedded workbooks and all non-visual content are untouched.
@@ -404,6 +450,27 @@ raw=args.out.read_bytes();buffer=BytesIO()
 with zipfile.ZipFile(BytesIO(raw)) as zin,zipfile.ZipFile(buffer,'w',zipfile.ZIP_DEFLATED) as zout:
  for info in zin.infolist():
   blob=zin.read(info.filename)
+  if info.filename=='docProps/app.xml':
+   root=ET.fromstring(blob)
+   ep='http://schemas.openxmlformats.org/officeDocument/2006/extended-properties'
+   vt='http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes'
+   titles=[]
+   for slide in prs.slides:
+    values=[sh.text for sh in walk(slide.shapes) if sh.has_text_frame and sh.text.strip()]
+    titles.append(slide.shapes.title.text if slide.shapes.title else next((value for value in values if not value.isdigit()),'VoltoShare'))
+   for key,value in [('Template','VoltoShare'),('Slides',str(len(prs.slides))),('HiddenSlides','0'),('Notes',str(sum(bool(slide.notes_slide.notes_text_frame.text) for slide in prs.slides if slide.has_notes_slide)))]:
+    node=root.find('{'+ep+'}'+key)
+    if node is None:node=ET.SubElement(root,'{'+ep+'}'+key)
+    node.text=value
+   for key in ['HeadingPairs','TitlesOfParts']:
+    node=root.find('{'+ep+'}'+key)
+    if node is not None:root.remove(node)
+   pairs=ET.SubElement(root,'{'+ep+'}HeadingPairs');vector=ET.SubElement(pairs,'{'+vt+'}vector',size='2',baseType='variant')
+   variant=ET.SubElement(vector,'{'+vt+'}variant');ET.SubElement(variant,'{'+vt+'}lpstr').text='Slide Titles'
+   variant=ET.SubElement(vector,'{'+vt+'}variant');ET.SubElement(variant,'{'+vt+'}i4').text=str(len(titles))
+   parts=ET.SubElement(root,'{'+ep+'}TitlesOfParts');vector=ET.SubElement(parts,'{'+vt+'}vector',size=str(len(titles)),baseType='lpstr')
+   for title in titles:ET.SubElement(vector,'{'+vt+'}lpstr').text=title
+   blob=ET.tostring(root,xml_declaration=True,encoding='UTF-8',standalone=True)
   if info.filename.startswith('ppt/theme/') and info.filename.endswith('.xml'):
    root=ET.fromstring(blob)
    nsTheme={'a':'http://schemas.openxmlformats.org/drawingml/2006/main'}
@@ -415,6 +482,7 @@ with zipfile.ZipFile(BytesIO(raw)) as zin,zipfile.ZipFile(buffer,'w',zipfile.ZIP
       for old in list(item):item.remove(old)
       ET.SubElement(item,'{'+nsTheme['a']+'}srgbClr',val=mapping[key])
    blob=ET.tostring(root,xml_declaration=True,encoding='UTF-8',standalone=True)
+  if info.filename.endswith('.xml'):blob=project_text(blob.decode('utf-8')).encode('utf-8')
   zout.writestr(info,blob)
 args.out.write_bytes(buffer.getvalue())
 # Assert that all original slide-visible literals survive (z-order may change).
@@ -428,16 +496,21 @@ def manifest_slides(package):
  manifest=ET.fromstring(package.read('ppt/presentation.xml'))
  return [rels[s.get('{'+ns['r']+'}id')] for s in manifest.xpath('./p:sldIdLst/p:sldId',namespaces=ns)]
 with zipfile.ZipFile(args.source) as original,zipfile.ZipFile(args.out) as final:
- source_slides=manifest_slides(original)[:17];output_slides=manifest_slides(final)
- assert len(output_slides)==17,'Output must end after original slide 17'
- for i,(source_name,target_name) in enumerate(zip(source_slides,output_slides),1):
-  a=ET.fromstring(original.read(source_name));b=ET.fromstring(final.read(target_name))
-  expected=a.xpath('//a:t/text()',namespaces=ns)
-  if i==3:
+ source_slides=manifest_slides(original);output_slides=manifest_slides(final)
+ assert len(output_slides)==len(PAGES),'Output must contain the revised deck and two finance supplements'
+ for page,target_name in zip(PAGES,output_slides):
+  source_number=page['sourceNumber']
+  if source_number is None:continue
+  a=ET.fromstring(original.read(source_slides[source_number-1]));b=ET.fromstring(final.read(target_name))
+  for sh in a.xpath('//p:sp',namespaces=ns):
+   if sh.xpath('./p:nvSpPr/p:nvPr/p:ph[@type="sldNum"]',namespaces=ns):
+    for literal in sh.xpath('.//a:t',namespaces=ns):literal.text=str(page['number'])
+  expected=[project_text(t) for t in a.xpath('//a:t/text()',namespaces=ns)]
+  if source_number==3:
    assert expected.count('Bild')==4,'Expected four authorized photo labels'
    expected=[t for t in expected if t!='Bild']
-  assert sorted(expected)==sorted(b.xpath('//a:t/text()',namespaces=ns)),f'Text changed on slide {i}'
-  assert a.get('show')==b.get('show'),f'Hidden flag changed on slide {i}'
-print(f'Built {len(prs.slides)} cosmetically redesigned editable slides: {args.out}')
-print(f'Original text/hidden-status assertions (except four authorized photo labels) passed for all {len(prs.slides)} slides.')
+  assert sorted(expected)==sorted(b.xpath('//a:t/text()',namespaces=ns)),f'Unexpected text change on source slide {source_number}'
+  assert (b.get('show')=='1' if source_number==8 else a.get('show')==b.get('show')),f'Unexpected hidden flag change on source slide {source_number}'
+print(f'Built {len(prs.slides)} editable pages: 17 numbered slides and 2 unnumbered finance sheets: {args.out}')
+print('Source text/hidden-status assertions passed with the explicit editorial exceptions.')
 for change in fit_changes:print('Font fit:',change)
