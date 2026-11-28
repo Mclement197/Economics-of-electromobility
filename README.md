@@ -126,3 +126,10 @@ node tests/presentation-viewport-browser.mjs
 Set `SCREENSHOTS=1` for temporary `/tmp/volto-viewport-*` review images; inspect
 and remove them after checking. Controls in the live view float at the bottom
 so they cannot cover the return button or form header.
+
+## Team portraits — 28 November 2026
+
+The two user-supplied portraits are now included on team slide 3: Mathis in the
+blue suit and Joel in the white shirt. Editable PowerPoint, native-rendered
+PDF and browser artwork use the same portraits. Provenance and originals are
+in `design/presentation-assets/team/`; these are not generated headshots.

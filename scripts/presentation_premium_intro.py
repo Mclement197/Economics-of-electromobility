@@ -22,14 +22,14 @@ def _rule(s,x,y,w,c='line'):
     return rect(s,x,y,w,.012,c)
 
 
-def _avatar(s,x,y,size):
-    # Neutral native placeholder, not a generated/guessed person or photograph.
-    circle=s.shapes.add_shape(MSO_SHAPE.OVAL,Inches(x),Inches(y),Inches(size),Inches(size))
-    fill(circle,'tint')
-    head=s.shapes.add_shape(MSO_SHAPE.OVAL,Inches(x+size*.34),Inches(y+size*.20),Inches(size*.32),Inches(size*.32))
-    fill(head,'sage')
-    shoulders=s.shapes.add_shape(MSO_SHAPE.OVAL,Inches(x+size*.20),Inches(y+size*.57),Inches(size*.60),Inches(size*.30))
-    fill(shoulders,'sage')
+def _portrait(slide,kit,filename,person,x,y,size):
+    # Preserve the supplied original image; the native picture frame clips its corners.
+    path=kit.parent/'presentation-assets'/'team'/filename
+    picture=slide.shapes.add_picture(str(path),Inches(x),Inches(y),Inches(size),Inches(size))
+    geom=picture._element.spPr.find('{http://schemas.openxmlformats.org/drawingml/2006/main}prstGeom')
+    geom.set('prst','ellipse')
+    picture._element.nvPicPr.cNvPr.set('descr',f'Porträt von {person} (vom Nutzer bereitgestellt)')
+    return picture
 
 
 def apply(prs,kit):
@@ -72,7 +72,9 @@ def apply(prs,kit):
     s=prs.slides[2];d=ids(s)
     for j,entry in enumerate([(33,34,35,36,37,38,39),(40,41,42,43,44,45,46),(47,None,None,50,51,52,53),(54,55,56,57,58,59,60),(61,62,63,64,65,66,67)]):
         x=.68+j*2.46;a,b,c,name,rule,label,num=entry
-        if j in [0,3]:_avatar(s,x+.02,2.18,2.10)
+        if j in [0,3]:
+            filename,person=('mathis-clement.jpg','Mathis Clement') if j==0 else ('joel-frei.jpg','Joel Frei')
+            _portrait(s,kit,filename,person,x+.02,2.18,2.10)
         if c:text(d[c],x,4.43,2.16,.20,9,False,'muted',PP_ALIGN.CENTER)
         text(d[name],x,4.88,2.16,1.02,21,True,'ink',PP_ALIGN.CENTER)
         text(d[label],x,6.00,2.16,.21,11,False,'muted',PP_ALIGN.CENTER)

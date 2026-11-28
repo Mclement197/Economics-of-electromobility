@@ -65,3 +65,16 @@ or putting multiple toolbars above the financial takeaway.
 The missing team portraits are not resolved by this finance release. The
 correct image files for Mathis and Joel are still required; do not invent or
 substitute portraits based only on matching names.
+
+## Supplied team portraits — 28 November 2026
+
+Mathis provided the two actual profile-photo JPEGs and explicitly identified
+himself as the person in the blue suit. The white-shirt photo is Joel's.
+They replace the two decorative avatars on slide 3; original source wording,
+other portraits, notes and all other slides are retained. The original JPEG
+bytes are stored in `design/presentation-assets/team/` and embedded in native,
+editable circular picture frames. No generated or inferred substitute images
+are used. This resolves the missing-portrait limitation noted above.
+
+The fidelity test additionally binds each supplied image's SHA-256 to the
+correct person, slide, frame position, circle geometry and descriptive text.

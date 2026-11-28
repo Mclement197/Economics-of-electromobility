@@ -4,6 +4,7 @@
 Standard library only. Shape order/position, font styling and decorative logos
 may change. Source text, pictures, chart data, notes and hidden flags may not.
 The browser transcript is independently extracted from source Office XML.
+The two user-supplied team portraits are authorized additions, verified below.
 """
 import argparse
 from collections import Counter
@@ -132,6 +133,54 @@ def chart_model(chart):
     return result
 
 
+def check_supplied_portraits(target, check):
+    """Bind the two explicitly identified uploads to their correct team columns."""
+    # Hashes of the unmodified JPEG uploads supplied by Mathis on 28 Nov 2026.
+    portraits = [
+        ('mathis-clement.jpg', 'Mathis Clement',
+         '96649c0bb78573765432b7a1e95708867e9829ba12c32509bcc82af9e95e5a4b', 0.70),
+        ('joel-frei.jpg', 'Joel Frei',
+         'add0eefd1ec509ce47162f747e643b7f5cd7d13158dfa806d5ef81b57232953c', 8.08),
+    ]
+    pictures = []
+    for number, path in enumerate(target.slides, 1):
+        rels = target.rels(path)
+        for pic in target.xml(path).findall('.//p:pic', NS):
+            blip = pic.find('p:blipFill/a:blip', NS)
+            embed = blip.get('{' + NS['r'] + '}embed') if blip is not None else None
+            if embed:
+                digest = hashlib.sha256(target.zip.read(rels[embed])).hexdigest()
+                pictures.append((number, digest, pic))
+    for filename, person, digest, x in portraits:
+        original = ROOT / 'design/presentation-assets/team' / filename
+        check(original.is_file(), f'{person}: original supplied portrait is missing')
+        if original.is_file():
+            check(hashlib.sha256(original.read_bytes()).hexdigest() == digest,
+                  f'{person}: stored portrait is not the unmodified identified upload')
+        matches = [(number, pic) for number, sha, pic in pictures if sha == digest]
+        check(len(matches) == 1, f'{person}: portrait must be embedded exactly once in the deck')
+        if not matches:
+            continue
+        number, pic = matches[0]
+        check(number == 3, f'{person}: portrait belongs only on team slide 3')
+        transform = pic.find('p:spPr/a:xfrm', NS)
+        offset = transform.find('a:off', NS) if transform is not None else None
+        extent = transform.find('a:ext', NS) if transform is not None else None
+        expected = (x, 2.18, 2.10, 2.10)
+        actual = tuple(int(node.get(attr, '-999')) if node is not None else -999
+                       for node, attr in [(offset, 'x'), (offset, 'y'),
+                                          (extent, 'cx'), (extent, 'cy')])
+        check(all(abs(value - round(inches * 914400)) <= 2
+                  for value, inches in zip(actual, expected)),
+              f'{person}: portrait position/size does not match their team column')
+        geometry = pic.find('p:spPr/a:prstGeom', NS)
+        check(geometry is not None and geometry.get('prst') == 'ellipse',
+              f'{person}: portrait is not a native circular frame')
+        props = pic.find('p:nvPicPr/p:cNvPr', NS)
+        check(props is not None and person.casefold() in props.get('descr', '').casefold(),
+              f'{person}: supplied image lacks correct person-specific alt text')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=Path.home() / '.local/state/voltoshare/source-2026-11-24/Voltoshare_Slides_Final.pptx')
@@ -179,6 +228,7 @@ def main():
             asset = ROOT / 'website-src' / image.split('?', 1)[0].lstrip('/')
             check(image.startswith('/assets/slides/') and asset.is_file(), f'{label}: browser artwork missing')
             check(asset.suffix == '.png', f'{label}: browser must use stable raster artwork')
+    check_supplied_portraits(target, check)
     if browser is not None:
         assets = ROOT / 'website-src/assets/slides'
         check({p.name for p in assets.glob('slide-*.svg')} == {f'slide-{i:02d}.svg' for i in range(1,18)}, 'Browser artwork directory retains obsolete appendix pages')
