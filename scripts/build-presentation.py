@@ -442,6 +442,10 @@ for original_number,slide_id in enumerate(source_ids,1):
 for slide_id in list(prs.slides._sldIdLst):prs.slides._sldIdLst.remove(slide_id)
 for slide_id in ordered:prs.slides._sldIdLst.append(slide_id)
 
+# One final grid prevents later design passes from drifting titles/footers.
+from presentation_grid import standardize
+standardize(prs,PAGES,kit)
+
 args.out.parent.mkdir(parents=True,exist_ok=True);prs.save(args.out)
 # Resolve source theme colours too; source objects can use scheme references.
 # Raster source images, embedded workbooks and all non-visual content are untouched.
@@ -506,6 +510,7 @@ with zipfile.ZipFile(args.source) as original,zipfile.ZipFile(args.out) as final
    if sh.xpath('./p:nvSpPr/p:nvPr/p:ph[@type="sldNum"]',namespaces=ns):
     for literal in sh.xpath('.//a:t',namespaces=ns):literal.text=str(page['number'])
   expected=[project_text(t) for t in a.xpath('//a:t/text()',namespaces=ns)]
+  if source_number in (1,16):expected.append(str(page['number']))
   if source_number==3:
    assert expected.count('Bild')==4,'Expected four authorized photo labels'
    expected=[t for t in expected if t!='Bild']

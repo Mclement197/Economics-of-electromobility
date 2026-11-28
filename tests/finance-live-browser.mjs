@@ -87,7 +87,7 @@ try {
   await page.locator('[data-finance-preset]').selectOption('cham');
   await page.locator('[data-finance-reset]').click();
   ok(await field('feePerBox').inputValue()==='55','presentation reset restores Cham baseline');
-  await page.locator('[data-action="finance-close"]').click();
+  await page.locator('[data-action="prev"]').click();
   ok(!(await visibleLab()),'return-to-slide action restores source view');
   ok(await page.locator('.deck-artwork').getAttribute('src')===original,'return preserves same source slide');
 
@@ -108,11 +108,9 @@ try {
   ok(presentationFit,'four levers, chart and all KPI values fit the projector without scrolling');
   await shot('projector-1280');
   await page.keyboard.press('Escape');
-  ok(!(await visibleLab()),'Escape restores original slide');
-  ok(await page.locator('.deck').evaluate(e=>e.classList.contains('deck-expanded')),'first Escape retains fullscreen');
-  await page.keyboard.press('Escape');
   await page.waitForFunction(()=>!document.querySelector('.deck').classList.contains('deck-expanded'));
-  ok(!(await page.locator('.deck').evaluate(e=>e.classList.contains('deck-expanded'))),'second Escape exits fullscreen');
+  ok(await visibleLab(),'Escape retains current finance slide');
+  ok(!(await page.locator('.deck').evaluate(e=>e.classList.contains('deck-expanded'))),'Escape exits fullscreen immediately');
 
   for(const width of [360,768,1440]) {
     await page.setViewportSize({width,height:1000});
@@ -127,7 +125,7 @@ try {
       ok(await field('feePerBox').isVisible(),'live Cham controls visible '+route+' '+width);
       await viewportFits('live stage width '+route+' '+width);
       await shot((route==='/'?'embedded':'deck')+'-'+width);
-      await page.locator('[data-action="finance-close"]').click();
+      await page.locator('[data-action="prev"]').click();
     }
   }
   await page.goto(base+'/finanzen/?preset=cham');await field('feePerBox').waitFor();

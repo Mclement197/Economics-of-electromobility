@@ -87,8 +87,8 @@ try{
  await page.locator('.deck-stage').focus();await page.keyboard.press('Home');ok(await page.locator('.deck-slide').getAttribute('data-slide')==='0','Home selects first slide');
  await page.keyboard.press('End');ok(await page.locator('.deck-slide').getAttribute('data-slide')==='16','End reaches appendix17');
  await page.locator('[data-action="finance"]').click();ok(await page.locator('.deck-lab').isVisible(),'finance also works fullscreen');
- await page.keyboard.press('Escape');ok(await page.locator('.deck').evaluate(e=>e.classList.contains('deck-expanded')),'first Escape closes live without leaving fullscreen');
  await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('.deck').classList.contains('deck-expanded'));
+ ok(await page.locator('.deck-lab').isVisible(),'Escape exits fullscreen without changing the current finance slide');
  for(const width of [360,768,1440]){
   await page.setViewportSize({width,height:1000});
   for(const route of ['/finanzen/','/praesentation/','/']){
@@ -106,7 +106,7 @@ try{
     await page.locator('[data-action="read"]').click();await page.locator('[data-action="finance"]').click();
     ok(await fee().isVisible(),'Cham controls visible '+route+' '+width);
     ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'finance no horizontal overflow '+route+' '+width);
-    await page.locator('[data-action="finance-close"]').click();
+    await page.locator('[data-action="prev"]').click();
    }
   }
  }
@@ -125,6 +125,7 @@ try{
   const link=page.locator(`.deck-downloads a[href*=".${ext}"]`);const [download]=await Promise.all([page.waitForEvent('download'),link.click()]);const body=await fs.readFile(await download.path());
   ok(body.length>20000,ext+' real download nonempty');ok(body.subarray(0,ext==='pdf'?4:2).toString()===(ext==='pdf'?'%PDF':'PK'),ext+' actual format');
   ok(download.suggestedFilename()===`VoltoShare-Praesentation.${ext}`,ext+' download filename');
+  ok(body.equals(await fs.readFile(new URL(`../website-src/downloads/VoltoShare-Praesentation.${ext}`,import.meta.url))),ext+' downloaded bytes match the reviewed native export');
  }
  ok(errors.length===0,'no JavaScript errors: '+errors.join(';'));
  console.log(`PASS ${checks} revised presentation/finance browser checks on ${base}`);

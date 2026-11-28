@@ -40,6 +40,73 @@ two unnumbered print sheets; the browser print view includes all 19 pages.
 Independent fidelity tests transform only the authorized source exceptions,
 then compare all retained source text, media, native chart data and notes.
 
+## Shared alignment grid — 28 November 2026
+
+The final `scripts/presentation_grid.py` pass runs after every per-slide design
+pass. Content titles use x=0.65in/y=0.55in, 35pt bold, and a 12.03in-wide box;
+subtitles use the same left margin at y=1.43in, 14pt. Cover and Q&A keep their
+display compositions, but share the footer grid. All 17 numbered slides now
+have a regular 10pt right-aligned number in the exact same box:
+x=12.13in/y=7.05in/w=0.55in/h=0.20in. This includes cover1 and Q&A16; the two
+supplementary finance pages remain unnumbered. Footer text, rule and logo share
+one baseline and geometry, applied last so individual designs cannot override
+alignment. The interactive finance canvas mirrors these native coordinates.
+Independent checks cover both Office geometry/style and actual PDF number
+bounds; an equal text-box position alone is insufficient when paragraph
+alignment or font metrics differ.
+
+## Browser presenting controls — 28 November 2026
+
+The ordinary and fullscreen players share one centered 16:9 `.deck-canvas`.
+Static images and the interactive financial slide occupy the same rectangle;
+the finance composition is a 1600×900 logical canvas scaled as one unit. The
+base scenario fits without scrolling, while advanced assumptions and detailed
+calculations scroll only inside their panel. The logical canvas uses CSS zoom rather than a compositor transform: transformed
+scroll panes painted over the title despite correct DOM geometry. Whole-viewport
+screenshots and cropped title-pixel comparisons guard that rendering path.
+Compact groups use named sections; standalone finance retains fieldset/legend
+semantics. Native downloads are unchanged.
+
+- Two persistent, icon-only arrows sit at the fullscreen viewport’s bottom-right,
+  with 14px glyphs and 44px pointer targets. On narrow ordinary pages they sit
+  just below the canvas so they cannot overlap scaled finance controls. They do not reserve a navigation footer.
+- Right/Down/PageDown/Space advance; Left/Up/PageUp/Shift+Space go back;
+  Home/End select the first/last slide. Held keys do not skip multiple slides.
+- Fullscreen keyboard navigation listens at the document boundary, so lost
+  canvas focus cannot disable it. Input/select/slider editing keeps native keys;
+  Space on a focused button activates that button exactly once.
+- Escape exits fullscreen immediately without changing slides. In normal page
+  mode Escape can close the overview or return from finance to the prior slide.
+- The optional toolbar appears at the top edge or on Tab. Native browser
+  fullscreen and the fixed-viewport fallback use the same layout and controls.
+- All 17 images are prefetched. Each static slide keeps an immutable artwork
+  node, decoded off-DOM before display. Image replacement, finance visibility
+  and the counter commit together; the current slide stays visible while a
+  destination is loading. A render-version guard discards superseded loads, so
+  rapid next/back input cannot flash a stale slide. Failed preloads retry once.
+  `tests/presentation-transition-browser.mjs` holds the next image request and
+  samples animation frames across normal, native and fallback presentation.
+
+Regression coverage: `tests/presentation-reliability-browser.mjs` rehearses the
+full deck forwards and backwards in native and fallback fullscreen, including
+focus loss, keyboard/button controls, preserved finance edits and equal frame
+geometry at 1280×720, 1366×768 and 1920×1080. The existing viewport suite also
+covers portrait/mobile layouts and the ordinary standalone finance page.
+
+### Verification of alignment and transition release
+
+The regenerated native artifacts passed 771 fidelity/layout checks. The final
+browser build passed 218 integration checks, 312 fullscreen reliability checks
+(native and fallback at 1280×720), and 87 delayed-image transition checks in all
+three display modes. The transition regression fails the captured old module.
+Public checks exercised all nine transition cases: eight passed in the first
+run, then the final case passed independently after a page-load network timeout.
+Both public downloads matched the reviewed local files byte-for-byte. Earlier
+intermittent public asset failures correlated with tunnel QUIC transport timeouts;
+origin remained healthy. No tunnel/service configuration was changed for this
+release. This is not a guarantee of network availability; decoded/preloaded
+artwork and retaining the current frame avoid showing a wrong slide while loading.
+
 ---
 
 ## Historical decisions (superseded where stated above)

@@ -1,6 +1,6 @@
 {
   "title": "VoltoShare",
-  "revision": "01aeed819499",
+  "revision": "86b334d7b1fa",
   "includedSourceSlides": [
     1,
     2,
@@ -29,11 +29,10 @@
       "pdfPage": 14,
       "title": "Finanzen: Weitere Annahmen",
       "hidden": false,
-      "image": "/assets/slides/finance-assumptions.png?v=01aeed819499",
+      "image": "/assets/slides/finance-assumptions.png?v=86b334d7b1fa",
       "text": [
         "Finanzen: Weitere Annahmen",
         "Cham/Papieri · Basiswerte für Liegenschaft, Nutzung, Preise und Betrieb",
-        "VoltoShare · Cham/Papieri · Basisszenario",
         "Annahme · Basiswert",
         "Liegenschaft · ",
         "Wohnungen · 270 Wohnungen",
@@ -64,7 +63,8 @@
         "Dauer Nachtslot · 12 Stunden",
         "Tagslots pro Mietpartei · 1 pro Woche",
         "Nachtslots pro Mietpartei · 1 pro Woche",
-        "Modellszenario, keine Offerte. Die vier wichtigsten veränderbaren Annahmen stehen auf der Finanzfolie."
+        "Modellszenario, keine Offerte. Die vier wichtigsten veränderbaren Annahmen stehen auf der Finanzfolie.",
+        "VoltoShare · Cham/Papieri · Basisszenario"
       ],
       "charts": [],
       "notes": "VoltoShare: bereitgestellter Profitrechner, Cham/Papieri. Deterministische Basiswerte aus website-src/finance-model.mjs. Modellszenario, keine Offerte oder Prognosegarantie. Alle Beträge exkl. MwSt. Konstante Jahreswerte, ohne Steuern, Finanzierung, Inflation oder Ersatzinvestitionen."
@@ -76,11 +76,10 @@
       "pdfPage": 15,
       "title": "Finanzen: Berechnungsdetails",
       "hidden": false,
-      "image": "/assets/slides/finance-details.png?v=01aeed819499",
+      "image": "/assets/slides/finance-details.png?v=86b334d7b1fa",
       "text": [
         "Finanzen: Berechnungsdetails",
         "Cham/Papieri · Jahresrechnung, Entwicklung und Kapazität im Basisszenario",
-        "VoltoShare · Cham/Papieri · Basisszenario",
         "Jahresrechnung",
         "Position · CHF / Jahr",
         "Entschädigung Vermieterin · 3’960",
@@ -125,7 +124,8 @@
         "Angebot · CHF",
         "VoltoShare, geteilte Box · 60.74",
         "WWZ, eigene Mietbox · 81.03",
-        "Exkl. MwSt. · WWZ-Vergleich ohne Grundinstallation; unterschiedliche Leistungen. Annahmen: Profitrechner Cham/Papieri, WWZ-Tarif 2027."
+        "Exkl. MwSt. · WWZ-Vergleich ohne Grundinstallation; unterschiedliche Leistungen. Annahmen: Profitrechner Cham/Papieri, WWZ-Tarif 2027.",
+        "VoltoShare · Cham/Papieri · Basisszenario"
       ],
       "charts": [],
       "notes": "VoltoShare: bereitgestellter Profitrechner, Cham/Papieri. Deterministische Basiswerte aus website-src/finance-model.mjs. Modellszenario, keine Offerte oder Prognosegarantie. Alle Beträge exkl. MwSt. Konstante Jahreswerte, ohne Steuern, Finanzierung, Inflation oder Ersatzinvestitionen."
@@ -139,10 +139,11 @@
       "pdfPage": 1,
       "title": "VoltoShare",
       "hidden": false,
-      "image": "/assets/slides/slide-01.png?v=01aeed819499",
+      "image": "/assets/slides/slide-01.png?v=86b334d7b1fa",
       "text": [
         "VoltoShare",
-        "Team VoltoShare: Mathis Clement, Cyrill Gasser, Robin Vinzenz Gasser, Joel Frei, Yannic David Schnell"
+        "Team VoltoShare: Mathis Clement, Cyrill Gasser, Robin Vinzenz Gasser, Joel Frei, Yannic David Schnell",
+        "1"
       ],
       "charts": [],
       "notes": ""
@@ -154,11 +155,9 @@
       "pdfPage": 2,
       "title": "Agenda",
       "hidden": false,
-      "image": "/assets/slides/slide-02.png?v=01aeed819499",
+      "image": "/assets/slides/slide-02.png?v=86b334d7b1fa",
       "text": [
         "Agenda",
-        "VoltoShare",
-        "2",
         "01",
         "Das Team",
         "Wer wir sind",
@@ -177,7 +176,9 @@
         "06",
         "Q&A",
         "Ihre Fragen",
-        "Anhang: Quellen und Annahmen"
+        "Anhang: Quellen und Annahmen",
+        "VoltoShare",
+        "2"
       ],
       "charts": [],
       "notes": ""
@@ -189,11 +190,9 @@
       "pdfPage": 3,
       "title": "Das Voltoshare-Team",
       "hidden": false,
-      "image": "/assets/slides/slide-03.png?v=01aeed819499",
+      "image": "/assets/slides/slide-03.png?v=86b334d7b1fa",
       "text": [
         "Das Voltoshare-Team",
-        "VoltoShare",
-        "3",
         "Team VoltoShare",
         "Mathis Clement",
         "Legi-Nr.",
@@ -209,7 +208,9 @@
         "XX-XXX-XXX",
         "Yannic David Schnell",
         "Legi-Nr.",
-        "24-624-520"
+        "24-624-520",
+        "VoltoShare",
+        "3"
       ],
       "charts": [],
       "notes": ""
@@ -221,11 +222,9 @@
       "pdfPage": 4,
       "title": "Grundidee & Geschäftsmodell",
       "hidden": false,
-      "image": "/assets/slides/slide-04.png?v=01aeed819499",
+      "image": "/assets/slides/slide-04.png?v=86b334d7b1fa",
       "text": [
         "Grundidee & Geschäftsmodell",
-        "VoltoShare",
-        "4",
         "Voltoshare unterstützt Mieter und Vermieter von Mehrfamilienhäusern bei der Installation von Ladeinfrastruktur indem sie die Hardware vorfinanziert, installiert und anschliessend eine monatliche Gebühr erhebt",
         "Asset Ownership (Energy)",
         "Charging Location",
@@ -240,7 +239,9 @@
         "smart bidirectional",
         "Control",
         "Revenue Model",
-        "Asset Ownership (Car)"
+        "Asset Ownership (Car)",
+        "VoltoShare",
+        "4"
       ],
       "charts": [],
       "notes": "Joel – WIP"
@@ -252,11 +253,9 @@
       "pdfPage": 5,
       "title": "Markt: Testgebiet Zürich",
       "hidden": false,
-      "image": "/assets/slides/slide-05.png?v=01aeed819499",
+      "image": "/assets/slides/slide-05.png?v=86b334d7b1fa",
       "text": [
         "Markt: Testgebiet Zürich",
-        "VoltoShare",
-        "5",
         "Daten als Grundlage für die Auswahl des Testmarktes",
         "1.63 Mio",
         "Einwohner im Kanton Zürich (Ende 2025)",
@@ -269,7 +268,9 @@
         "Warum Zürich als Testgebiet?",
         "Dichte Mietwohnungen: viele Bewohner ohne eigene Lademöglichkeit\nLeerstand nur 0.1 % (235 Wohnungen): Abo-Risiko für Vermieter minimal",
         "Höchster E-Auto-Anteil bei Neuzulassungen aller Kantone\nKurze Wege für Pilotgebäude, Interviews und Support",
-        "Quellen: Kanton Zürich, Statistik Stadt Zürich, siehe Anhang. Rund 219’000 = 238’472 × 92 % (eigene Rechnung)."
+        "Quellen: Kanton Zürich, Statistik Stadt Zürich, siehe Anhang. Rund 219’000 = 238’472 × 92 % (eigene Rechnung).",
+        "VoltoShare",
+        "5"
       ],
       "charts": [],
       "notes": ""
@@ -281,11 +282,9 @@
       "pdfPage": 6,
       "title": "Markt: Elektromobilität wächst",
       "hidden": false,
-      "image": "/assets/slides/slide-06.png?v=01aeed819499",
+      "image": "/assets/slides/slide-06.png?v=86b334d7b1fa",
       "text": [
         "Markt: Elektromobilität wächst",
-        "VoltoShare",
-        "6",
         "E-Autos im Kanton Zürich",
         "Anteil am Fahrzeugbestand 2025",
         "≈ 7 %",
@@ -298,7 +297,9 @@
         "der E-Autos in der Stadt Zürich könnten (Szenario 2035) weder zuhause noch am Arbeitsplatz laden",
         "114’000",
         "Parkplätze rüstete das Förderprogramm des Kantons auf. Es ist seit Oktober 2026 geschlossen.",
-        "Quellen: Kanton Zürich, electrive, INFRAS, BFE (siehe Anhang)"
+        "Quellen: Kanton Zürich, electrive, INFRAS, BFE (siehe Anhang)",
+        "VoltoShare",
+        "6"
       ],
       "charts": [],
       "notes": ""
@@ -310,11 +311,9 @@
       "pdfPage": 7,
       "title": "Markt: Potenzial in der Stadt Zürich",
       "hidden": false,
-      "image": "/assets/slides/slide-07.png?v=01aeed819499",
+      "image": "/assets/slides/slide-07.png?v=86b334d7b1fa",
       "text": [
         "Markt: Potenzial in der Stadt Zürich",
-        "VoltoShare",
-        "7",
         "Vom Gesamtmarkt zum Ziel nach fünf Jahren",
         "Gesamtmarkt",
         "≈ 219’000 Mietwohnungen",
@@ -333,7 +332,9 @@
         "≈ CHF 0.6 Mio",
         "Annahmen",
         "Abo CHF 25 pro Wohnung und Monat\nAnteil Garage und ab 20 Wohnungen: 30 %\nMarktanteil nach 5 Jahren: 3 %\nAuf Phase 1 hin zu validieren",
-        "Abo-Umsatz = Wohnungen × CHF 25 × 12 Monate. Annahmen sind Schätzungen des Teams, keine Statistik."
+        "Abo-Umsatz = Wohnungen × CHF 25 × 12 Monate. Annahmen sind Schätzungen des Teams, keine Statistik.",
+        "VoltoShare",
+        "7"
       ],
       "charts": [],
       "notes": ""
@@ -345,11 +346,9 @@
       "pdfPage": 8,
       "title": "Produkt: Die physische Komponente",
       "hidden": false,
-      "image": "/assets/slides/slide-08.png?v=01aeed819499",
+      "image": "/assets/slides/slide-08.png?v=86b334d7b1fa",
       "text": [
         "Produkt: Die physische Komponente",
-        "VoltoShare",
-        "8",
         "Geteilte Ladepunkte in der Garage",
         "Beispiel: Mehrfamilienhaus mit 20 Wohnungen",
         "Laden",
@@ -368,7 +367,9 @@
         "Intelligentes Lastmanagement",
         "Die verfügbare Gebäudeleistung wird auf alle Ladenden verteilt.",
         "Finanziert und betrieben",
-        "VoltoShare installiert, wartet und aktualisiert die Hardware."
+        "VoltoShare installiert, wartet und aktualisiert die Hardware.",
+        "VoltoShare",
+        "8"
       ],
       "charts": [],
       "notes": ""
@@ -380,11 +381,9 @@
       "pdfPage": 9,
       "title": "Produkt: Die Plattformkomponente",
       "hidden": false,
-      "image": "/assets/slides/slide-09.png?v=01aeed819499",
+      "image": "/assets/slides/slide-09.png?v=86b334d7b1fa",
       "text": [
         "Produkt: Die Plattformkomponente",
-        "VoltoShare",
-        "9",
         "Eine App für Bewohner, Vermieter und Betrieb",
         "1",
         "Bewohner",
@@ -394,7 +393,9 @@
         "Nutzer hinzufügen und entfernen\nZugangskarten ausgeben\nReservierungen auf Missbrauch prüfen",
         "3",
         "Betrieb durch VoltoShare",
-        "Lastmanagement und Softwareupdates\nWartung und Support\nDynamischer Stromtarif und Rechnungen"
+        "Lastmanagement und Softwareupdates\nWartung und Support\nDynamischer Stromtarif und Rechnungen",
+        "VoltoShare",
+        "9"
       ],
       "charts": [],
       "notes": ""
@@ -406,11 +407,9 @@
       "pdfPage": 10,
       "title": "Produkt: Leistungsversprechen und Ertragsmodell",
       "hidden": false,
-      "image": "/assets/slides/slide-10.png?v=01aeed819499",
+      "image": "/assets/slides/slide-10.png?v=86b334d7b1fa",
       "text": [
         "Produkt: Leistungsversprechen und Ertragsmodell",
-        "VoltoShare",
-        "10",
         "Wer bekommt was, und wer bezahlt wen",
         "Leistungsversprechen",
         "Für Vermieter",
@@ -425,7 +424,9 @@
         "Bewohner",
         "Abo\npro Wohnung und Monat für Infrastruktur und Plattform",
         "Strom\nVerbrauch zum dynamischen Tarif plus kleiner Aufschlag",
-        "Offen: Abo bei Leerstand weiterlaufen lassen oder pausieren?"
+        "Offen: Abo bei Leerstand weiterlaufen lassen oder pausieren?",
+        "VoltoShare",
+        "10"
       ],
       "charts": [],
       "notes": ""
@@ -437,11 +438,9 @@
       "pdfPage": 11,
       "title": "Case: Grosses Wohngebäude in der Stadt Zürich",
       "hidden": false,
-      "image": "/assets/slides/slide-11.png?v=01aeed819499",
+      "image": "/assets/slides/slide-11.png?v=86b334d7b1fa",
       "text": [
         "Case: Grosses Wohngebäude in der Stadt Zürich",
-        "VoltoShare",
-        "11",
         "Ausgangslage und Annahmen",
         "Tiefgarage mit Ladepunkten",
         "Annahmen",
@@ -461,7 +460,9 @@
         "0.1 %",
         "Annahmen des Teams: Anzahl E-Autos (40 % der Haushalte, Szenario 2030), Abo und Aufschlag. Leerstand: Statistik Stadt Zürich.",
         "60\nWohnungen",
-        "15\nLadepunkte"
+        "15\nLadepunkte",
+        "VoltoShare",
+        "11"
       ],
       "charts": [],
       "notes": ""
@@ -473,11 +474,9 @@
       "pdfPage": 12,
       "title": "Case: Die Rechnung für VoltoShare",
       "hidden": false,
-      "image": "/assets/slides/slide-12.png?v=01aeed819499",
+      "image": "/assets/slides/slide-12.png?v=86b334d7b1fa",
       "text": [
         "Case: Die Rechnung für VoltoShare",
-        "VoltoShare",
-        "12",
         "Pro Gebäude mit 60 Wohnungen und 15 Ladepunkten",
         "CHF 60’000",
         "Investition",
@@ -499,7 +498,9 @@
         "CHF 1’500",
         "Kumulierter Cashflow pro Gebäude",
         "Jahre seit Installation",
-        "Annahmen: Investition 15 × CHF 3’000 Ladepunkt plus CHF 15’000 Netzanschluss und Lastmanagement. Ohne Förderung, Steuern und Zinsen."
+        "Annahmen: Investition 15 × CHF 3’000 Ladepunkt plus CHF 15’000 Netzanschluss und Lastmanagement. Ohne Förderung, Steuern und Zinsen.",
+        "VoltoShare",
+        "12"
       ],
       "charts": [
         {
@@ -546,12 +547,10 @@
       "pdfPage": 13,
       "title": "Finanzen: Cham",
       "hidden": false,
-      "image": "/assets/slides/slide-13.png?v=01aeed819499",
+      "image": "/assets/slides/slide-13.png?v=86b334d7b1fa",
       "text": [
         "Finanzen: Cham",
         "Cham/Papieri · 270 Wohnungen · 22 E-Auto-Haushalte · 6 geteilte Wallboxen",
-        "VoltoShare · Cham/Papieri · Basisszenario",
-        "13",
         "Investition",
         "CHF 17’400",
         "Cash-Überschuss / Jahr",
@@ -569,7 +568,9 @@
         "7 Rp./kWh",
         "Installation & Infrastrukturanteil",
         "1’950 CHF",
-        "Basisannahmen des bereitgestellten Profitrechners · exkl. MwSt. · konstante Jahreswerte, ohne Finanzierung und Ersatzinvestitionen"
+        "Basisannahmen des bereitgestellten Profitrechners · exkl. MwSt. · konstante Jahreswerte, ohne Finanzierung und Ersatzinvestitionen",
+        "VoltoShare · Cham/Papieri · Basisszenario",
+        "13"
       ],
       "charts": [
         {
@@ -616,11 +617,9 @@
       "pdfPage": 16,
       "title": "Case: Wer profitiert?",
       "hidden": false,
-      "image": "/assets/slides/slide-14.png?v=01aeed819499",
+      "image": "/assets/slides/slide-14.png?v=86b334d7b1fa",
       "text": [
         "Case: Wer profitiert?",
-        "VoltoShare",
-        "14",
         "Vermieter, Bewohner und die Preissensitivität des Abos",
         "Vermieter pro Jahr",
         "Mehrmiete: 60 × CHF 40 × 12",
@@ -633,7 +632,9 @@
         "Ladezugang ohne Kauf einer eigenen Wallbox\nStrom zum dynamischen Tarif plus 6 Rp. Aufschlag pro kWh\nMietaufschlag trifft alle 60 Wohnungen, nutzen werden ihn 24",
         "Amortisation je nach Abo-Preis",
         "Abo pro Wohnung und Monat. Das Abo macht rund 83 % der Erträge aus.",
-        "Ergebnis pro Jahr bei CHF 15 / 25 / 35: CHF 8’700 / 15’900 / 23’100 bei CHF 60’000 Investition."
+        "Ergebnis pro Jahr bei CHF 15 / 25 / 35: CHF 8’700 / 15’900 / 23’100 bei CHF 60’000 Investition.",
+        "VoltoShare",
+        "14"
       ],
       "charts": [
         {
@@ -664,11 +665,9 @@
       "pdfPage": 17,
       "title": "Roadmap",
       "hidden": false,
-      "image": "/assets/slides/slide-15.png?v=01aeed819499",
+      "image": "/assets/slides/slide-15.png?v=86b334d7b1fa",
       "text": [
         "Roadmap",
-        "VoltoShare",
-        "15",
         "Zeitliche Planung zur Entwicklung von Voltoshare",
         "Phase 1  |  Ideenfindung bis Produktlaunch (Fokusbereich)",
         "Shared Charging für Mehrfamilienhäuser in der Stadt Zürich",
@@ -698,7 +697,9 @@
         "2030+",
         "Skalierung",
         "Weiterer Ausbau des Schweizer Markt und Market Entry im DACH-Raum",
-        "Generelle Vision: Markteintritt über das Sharing Angebot in grösseren Immobilienprojekten, Möglichkeit zur Weiterentwicklung und Skalierung über eine Marktplatzplattform"
+        "Generelle Vision: Markteintritt über das Sharing Angebot in grösseren Immobilienprojekten, Möglichkeit zur Weiterentwicklung und Skalierung über eine Marktplatzplattform",
+        "VoltoShare",
+        "15"
       ],
       "charts": [],
       "notes": ""
@@ -710,11 +711,12 @@
       "pdfPage": 18,
       "title": "Q&A",
       "hidden": false,
-      "image": "/assets/slides/slide-16.png?v=01aeed819499",
+      "image": "/assets/slides/slide-16.png?v=86b334d7b1fa",
       "text": [
         "Q&A",
         "Vielen Dank für Ihre Aufmerksamkeit",
-        "Team VoltoShare"
+        "Team VoltoShare",
+        "16"
       ],
       "charts": [],
       "notes": ""
@@ -726,11 +728,9 @@
       "pdfPage": 19,
       "title": "Anhang: Quellen und Annahmen",
       "hidden": false,
-      "image": "/assets/slides/slide-17.png?v=01aeed819499",
+      "image": "/assets/slides/slide-17.png?v=86b334d7b1fa",
       "text": [
         "Anhang: Quellen und Annahmen",
-        "VoltoShare",
-        "17",
         "Abgerufen im November 2026",
         "Bevölkerung",
         "Kanton Zürich: Bestand und Struktur der Bevölkerung (Ende 2025, 1.63 Mio.). zh.ch/de/soziales/bevoelkerungszahlen",
@@ -756,7 +756,9 @@
         "Bundesrat/ElCom: typischer Haushalt 27.7 Rp./kWh (2026). admin.ch; ewz: Tarife 2026/2027. ewz.ch",
         "Projektgrundlage",
         "VoltoShare: Projektexposé, 15. Oktober 2026 (Produkt, Ertragsmodell, Beispiel 20 Wohnungen / 5 Ladepunkte)",
-        "Eigene Annahmen: Abo CHF 25, Mietaufschlag CHF 40, Marktanteile 30 % und 3 %, 24 E-Autos, CHF 3’000 pro Ladepunkt, Betriebskosten, Roadmap. Nicht aus Statistiken."
+        "Eigene Annahmen: Abo CHF 25, Mietaufschlag CHF 40, Marktanteile 30 % und 3 %, 24 E-Autos, CHF 3’000 pro Ladepunkt, Betriebskosten, Roadmap. Nicht aus Statistiken.",
+        "VoltoShare",
+        "17"
       ],
       "charts": [],
       "notes": ""

@@ -1,5 +1,6 @@
 import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/home/mathis/openclaw-workspace/option-pricing-workbench/web/node_modules/playwright-core');
 const base=process.env.BASE_URL||'http://127.0.0.1:18929';
@@ -8,6 +9,19 @@ let checks=0;
 const ok=(value,message)=>{assert.ok(value,message);checks++;};
 const inViewport=async locator=>locator.evaluate(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;});
 const closeTo=(a,b)=>Math.abs(a-b)<2;
+// Capture the whole viewport, then crop offline. Locator/clip screenshots may
+// scroll or repaint the title and thereby mask a browser compositing regression.
+const captureHeading=async page=>{
+ const r=await page.locator('.deck-lab-heading h2').boundingBox();
+ const image=await page.screenshot();
+ return execFileSync(process.env.PYTHON||'python3',['-c',
+  'import sys,io,math,hashlib; from PIL import Image; x,y,w,h=map(float,sys.argv[1:]); im=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert("RGB"); print(hashlib.sha256(im.crop((math.floor(x),math.floor(y),math.ceil(x+w),math.ceil(y+h))).tobytes()).hexdigest())',
+  String(r.x),String(r.y),String(r.width),String(r.height)],{input:image});
+};
+const fixedFinanceFrame=async page=>page.locator('.deck-lab').evaluate(lab=>{
+ const heading=lab.querySelector('.deck-lab-heading h2').getBoundingClientRect(),frame=lab.getBoundingClientRect();
+ return lab.scrollTop===0&&lab.scrollLeft===0&&lab.parentElement.scrollTop===0&&lab.parentElement.scrollLeft===0&&heading.top>=frame.top-1&&heading.bottom<=frame.bottom+1;
+});
 const sizes=[{width:1280,height:720},{width:1440,height:900},{width:1920,height:1080},{width:768,height:1024},{width:360,height:800}].filter(size=>!process.env.VIEWPORT_WIDTHS||process.env.VIEWPORT_WIDTHS.split(',').includes(String(size.width)));
 try{
  for(const fallback of [false,true].filter(mode=>!process.env.FULLSCREEN_MODE||process.env.FULLSCREEN_MODE===(mode?'fallback':'native'))){
@@ -29,15 +43,16 @@ try{
    ok(closeTo(bounds.width,expectedWidth)&&closeTo(bounds.height,expectedHeight),name+' slide uses largest uncropped 16:9 rectangle');
    ok(closeTo(bounds.x,(size.width-expectedWidth)/2)&&closeTo(bounds.y,(size.height-expectedHeight)/2),name+' slide centered');
    ok(await page.locator('.deck').evaluate(el=>el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1),name+' has no deck scrollbar');
-   ok(!(await page.locator('.deck-controls').isVisible()),name+' has no persistent navigation footer');
+   ok(await page.locator('.deck-controls').isVisible(),name+' keeps discreet navigation arrows visible');
+   ok(!/[\p{L}\p{N}]/u.test(await page.locator('.deck-controls').innerText()),name+' navigation has no footer text');
    ok(!(await page.locator('.deck-toolbar').isVisible()),name+' has no persistent toolbar');
    if(process.env.SCREENSHOTS)await page.screenshot({path:`/tmp/volto-viewport-fullscreen-${fallback?'fallback':'native'}-${size.width}.png`});
    await page.keyboard.press('ArrowRight');ok(await page.locator('.deck-slide').getAttribute('data-slide')==='1',name+' keyboard navigation works with hidden chrome');
    if(size.width===1280){
-    await page.mouse.move(size.width/2,size.height-10);await page.locator('[data-action="next"]').click();
+    await page.locator('[data-action="next"]').click();
     ok(await page.locator('.deck-slide').getAttribute('data-slide')==='2',name+' pointer navigation works');
     await page.mouse.move(size.width/2,size.height/2);await page.waitForTimeout(2600);
-    ok(!(await page.locator('.deck-controls').isVisible()),name+' pointer navigation controls hide again');
+    ok(await page.locator('.deck-controls').isVisible(),name+' pointer navigation controls remain available after idle');
     await page.keyboard.press('Tab');ok(await page.locator('.deck-toolbar').isVisible(),name+' Tab reveals controls for keyboard access');
     await page.locator('.deck-stage').focus();await page.mouse.move(size.width/2,size.height/2);await page.waitForTimeout(2600);
    }
@@ -72,20 +87,25 @@ try{
    await page.locator('[data-finance-reset]').click();
    if(process.env.SCREENSHOTS)await page.screenshot({path:`/tmp/volto-viewport-live-cham-${fallback?'fallback':'native'}-${size.width}.png`});
    await page.locator('[data-finance-preset]').selectOption('zurich');
+   const headingPixels=await captureHeading(page);
    await page.locator('[data-finance-panel="advanced"]').click();
+   ok(headingPixels.equals(await captureHeading(page)),name+' advanced panel preserves actual heading pixels');
    ok(await page.locator('.finance-advanced').isVisible(),name+' advanced assumptions pane opens');
    const advancedInput=page.locator('.finance-advanced [data-finance-key]').first();
    const initial=await advancedInput.inputValue();await advancedInput.fill(String(Number(initial)+1));
    ok(await advancedInput.inputValue()!==initial,name+' advanced assumptions editable');
    ok(await inViewport(page.locator('.deck-lab')),name+' advanced assumptions do not enlarge slide');
+   ok(await fixedFinanceFrame(page),name+' advanced panel keeps heading fixed inside the slide');
    await page.locator('[data-finance-panel="details"]').click();
+   ok(headingPixels.equals(await captureHeading(page)),name+' details panel preserves actual heading pixels');
    ok(await page.locator('.finance-more').isVisible(),name+' calculation details pane opens');
    ok(await page.locator('.finance-more table').count()>=2,name+' exact financial tables remain available');
    ok(await inViewport(page.locator('.deck-lab')),name+' details do not enlarge slide');
+   ok(await fixedFinanceFrame(page),name+' details panel keeps heading fixed inside the slide');
    await page.locator('[data-finance-panel="scenario"]').click();
    await page.locator('[data-finance-reset]').click();
    if(process.env.SCREENSHOTS)await page.screenshot({path:`/tmp/volto-viewport-live-zurich-${fallback?'fallback':'native'}-${size.width}.png`});
-   await page.locator('[data-action="finance-close"]').click();await page.locator('.deck-stage').focus();
+   await page.locator('[data-action="prev"]').click();await page.locator('.deck-stage').focus();
    }
    await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('.deck').classList.contains('deck-expanded'));
    ok(!await page.evaluate(()=>document.body.classList.contains('deck-is-presenting')),name+' exit restores ordinary page scrolling');

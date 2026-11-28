@@ -58,12 +58,22 @@ export function mountFinance(root,{compact=false,preset=DEFAULT_PRESET,sync=true
   let state=sync?readFinanceState(preset):normalizeState({preset}),result=calculateFinance(state),destroyed=false,narrow=root.clientWidth<=520;
   root.classList.add('finance');root.classList.toggle('finance--compact',compact);
   const fields=()=>FINANCE_FIELDS[state.preset].flatMap(g=>g.fields);
-  let sliderLimits={},rendering=false,compactPanel='scenario',compactChartHeight=220,compactChartWidth=root.clientWidth<=850?720:1100;
+  let sliderLimits={},rendering=false,compactPanel='scenario',compactChartHeight=220,compactChartWidth=Math.max(720,root.clientWidth);
   function sliderMax(f){return sliderLimits[f.key]=Math.min(f.max,Math.max(sliderLimits[f.key]||0,SLIDER_MAX[f.key]||f.max,Math.ceil(state.values[f.key]/f.step)*f.step));}
   function input(f,quick=false) {
     const key=f.key,controlId=`${id}-${key}`,helpId=`${controlId}-help`;
     const numeric=`<div class="finance-number"><input id="${controlId}" data-finance-key="${key}" type="number" inputmode="decimal" value="${state.values[key]}" min="${f.min}" max="${f.max}" step="${f.step}" required aria-describedby="${helpId} ${id}-validation"><span aria-hidden="true">${escape(unitText(f))}</span></div>`;
     return `<div class="finance-field ${quick?'finance-lever':''}"><div class="finance-field-heading"><label for="${controlId}">${escape(f.label)}${f.unit?`<span class="finance-sr"> (${escape(f.unit)})</span>`:''}</label>${quick?`<small>Basis ${fieldNumber.format(f.value)}</small>`:''}</div>${f.options?`<select id="${controlId}" data-finance-key="${key}" aria-describedby="${helpId}">${f.options.map(([v,label])=>`<option value="${v}">${escape(label)}</option>`).join('')}</select>`:numeric}${quick?`<input type="range" class="finance-slider" data-finance-slider="${key}" min="${f.min}" max="${sliderMax(f)}" step="${f.step}" value="${state.values[key]}" aria-label="${escape(f.label)} – Regler" aria-describedby="${helpId}">`:''}<p class="finance-field-help" id="${helpId}">${quick?escape(QUICK_HELP[key]):escape(f.unit||'Auswahl für dieses Szenario')}</p></div>`;
+  }
+  function assumptionGroup(group,quick) {
+    const remaining=group.fields.filter(field=>!quick.includes(field.key));
+    if(!remaining.length)return '';
+    const controls=`<div class="finance-fields">${remaining.map(field=>input(field)).join('')}</div>`;
+    // Explicit named groups belong to the slide pane; the standalone page
+    // keeps native fieldset/legend groups and its disclosure layout.
+    return compact
+      ?`<section class="finance-group" role="group" aria-label="${escape(group.title)}"><h3 class="finance-group-title">${escape(group.title)}</h3>${controls}</section>`
+      :`<fieldset class="finance-group"><legend>${escape(group.title)}</legend>${controls}</fieldset>`;
   }
   function showCompactPanel(panel,{focus=false}={}) {
     if(!compact)return;
@@ -86,7 +96,7 @@ export function mountFinance(root,{compact=false,preset=DEFAULT_PRESET,sync=true
     sliderLimits={};
     const groups=FINANCE_FIELDS[state.preset],quick=QUICK_FIELDS[state.preset];
     const quickFields=quick.map(key=>fields().find(f=>f.key===key));
-    root.innerHTML=`<div class="finance-toolbar"><label for="${id}-preset"><span>Rechenmodell</span><select id="${id}-preset" data-finance-preset>${Object.entries(PRESET_LABELS).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></label><div class="finance-toolbar-actions"><span class="finance-scenario-status" data-finance-status></span><button class="finance-reset" type="button" data-finance-reset>Basiswerte zurücksetzen</button></div></div><p class="finance-basis">${state.preset==='zurich'?'Zürich · Abo pro abrechenbarer Wohnung. Strommarge getrennt vom Abo.':'Cham / Papieri · Entschädigung pro Wallbox, nicht pro Wohnung.'}</p><div class="finance-body"><section class="finance-assumptions" aria-labelledby="${id}-assumptions"><div class="finance-section-heading"><span class="finance-eyebrow">Was wäre, wenn …</span><h3 id="${id}-assumptions">Annahmen verändern</h3></div><div class="finance-quick">${quickFields.map(f=>input(f,true)).join('')}</div><p class="finance-validation" id="${id}-validation" role="status"></p><p class="finance-control-hint">Regler bewegen oder Werte direkt eingeben.</p></section><section class="finance-results" aria-label="Berechnetes Szenario"></section></div><details class="finance-advanced"><summary>Weitere Annahmen <span>Gebäude, Nutzung & Kosten</span></summary><div class="finance-advanced-grid">${groups.map(g=>{const remaining=g.fields.filter(f=>!quick.includes(f.key));return remaining.length?`<fieldset class="finance-group"><legend>${g.title}</legend><div class="finance-fields">${remaining.map(f=>input(f)).join('')}</div></fieldset>`:'';}).join('')}</div></details><div class="finance-more"></div><p class="finance-note finance-boundary">Szenario, keine Prognosegarantie. Konstante Jahreswerte; ohne Steuern, Finanzierung, Inflation oder Ersatzinvestitionen.${state.preset==='zurich'?' Der Überschuss ist vor Abschreibung, kein Nettogewinn.':''}</p><span class="finance-sr" data-finance-live aria-live="polite" aria-atomic="true"></span>`;
+    root.innerHTML=`<div class="finance-toolbar"><label for="${id}-preset"><span>Rechenmodell</span><select id="${id}-preset" data-finance-preset>${Object.entries(PRESET_LABELS).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></label><div class="finance-toolbar-actions"><span class="finance-scenario-status" data-finance-status></span><button class="finance-reset" type="button" data-finance-reset>Basiswerte zurücksetzen</button></div></div><p class="finance-basis">${state.preset==='zurich'?'Zürich · Abo pro abrechenbarer Wohnung. Strommarge getrennt vom Abo.':'Cham / Papieri · Entschädigung pro Wallbox, nicht pro Wohnung.'}</p><div class="finance-body"><section class="finance-assumptions" aria-labelledby="${id}-assumptions"><div class="finance-section-heading"><span class="finance-eyebrow">Was wäre, wenn …</span><h3 id="${id}-assumptions">Annahmen verändern</h3></div><div class="finance-quick">${quickFields.map(f=>input(f,true)).join('')}</div><p class="finance-validation" id="${id}-validation" role="status"></p><p class="finance-control-hint">Regler bewegen oder Werte direkt eingeben.</p></section><section class="finance-results" aria-label="Berechnetes Szenario"></section></div><details class="finance-advanced"><summary>Weitere Annahmen <span>Gebäude, Nutzung & Kosten</span></summary><div class="finance-advanced-grid">${groups.map(group=>assumptionGroup(group,quick)).join('')}</div></details><div class="finance-more"></div><p class="finance-note finance-boundary">Szenario, keine Prognosegarantie. Konstante Jahreswerte; ohne Steuern, Finanzierung, Inflation oder Ersatzinvestitionen.${state.preset==='zurich'?' Der Überschuss ist vor Abschreibung, kein Nettogewinn.':''}</p><span class="finance-sr" data-finance-live aria-live="polite" aria-atomic="true"></span>`;
     if(compact){
       const content=document.createElement('div');content.className='finance-slide-content';
       content.setAttribute('role','region');content.setAttribute('aria-label','Szenario und Finanzannahmen');content.tabIndex=0;
@@ -176,11 +186,14 @@ export function mountFinance(root,{compact=false,preset=DEFAULT_PRESET,sync=true
     const next=root.clientWidth<=520;
     let changed=next!==narrow;narrow=next;
     if(compact&&!narrow){
-      const width=root.clientWidth<=850?720:1100;
+      const width=Math.max(720,root.clientWidth);
       if(width!==compactChartWidth){compactChartWidth=width;changed=true;}
-      const box=root.querySelector('.finance-chart').getBoundingClientRect();
-      if(box.width&&box.height){
-        const height=Math.max(140,Math.round(box.height/box.width*compactChartWidth));
+      // Work in the slide's logical coordinates: its outer canvas can be
+      // transformed to fit fullscreen without changing chart geometry.
+      const chartElement=root.querySelector('.finance-chart');
+      const widthPixels=chartElement.clientWidth,heightPixels=chartElement.clientHeight;
+      if(widthPixels&&heightPixels){
+        const height=Math.max(140,Math.round(heightPixels/widthPixels*compactChartWidth));
         if(Math.abs(height-compactChartHeight)>1){compactChartHeight=height;changed=true;}
       }
     }

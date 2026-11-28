@@ -5,7 +5,8 @@ Standard library only. Shape order/position, font styling and decorative logos
 may change. Source text, pictures, chart data, notes and hidden flags may not,
 except the explicitly authorized 28 November edits: remove four Bild labels,
 replace template branding, remove source13, reorder Roadmap, renumber footers,
-and insert three Cham finance pages (only the main page is numbered).
+insert three Cham finance pages (only the main page is numbered), and add
+consistent page labels to the cover and Q&A.
 The browser transcript is independently extracted from source Office XML.
 The two user-supplied portraits and five grey-background variants are authorized
 additions, verified below; original photographs remain intact beneath the variants.
@@ -75,6 +76,15 @@ def apply_authorized_source_edits(root, source_number, web_number):
             for paragraph in body.findall('a:p', NS):
                 body.remove(paragraph)
             ET.SubElement(body, '{' + NS['a'] + '}p')
+
+    if source_number in (1, 16):
+        # The alignment request explicitly adds missing cover/Q&A page labels.
+        # No other copy or source object is authorized to change.
+        shape = ET.SubElement(root.find('p:cSld/p:spTree', NS), '{' + NS['p'] + '}sp')
+        body = ET.SubElement(shape, '{' + NS['p'] + '}txBody')
+        paragraph = ET.SubElement(body, '{' + NS['a'] + '}p')
+        run = ET.SubElement(paragraph, '{' + NS['a'] + '}r')
+        ET.SubElement(run, '{' + NS['a'] + '}t').text = str(web_number)
 
 
 class Package:
@@ -305,6 +315,126 @@ def check_grey_portraits(target, check):
                   f'{person}: grey variant must preserve original photograph crop')
 
 
+def check_uniform_slide_grid(target, check):
+    """Independent native geometry/style contract, not imported from authoring."""
+    emu = 914400
+    source_by_page = {pdf_page: source for source, _, pdf_page in SOURCE_MAPPING}
+    number_by_page = {pdf_page: number for _, number, pdf_page in SOURCE_MAPPING}
+    number_by_page[13] = 13
+
+    def name(shape):
+        props = shape.find('p:nvSpPr/p:cNvPr', NS)
+        if props is None:
+            props = shape.find('p:nvPicPr/p:cNvPr', NS)
+        return props.get('name', '') if props is not None else ''
+
+    def geometry(shape):
+        transform = shape.find('p:spPr/a:xfrm', NS)
+        if transform is None:
+            return ()
+        offset, extent = transform.find('a:off', NS), transform.find('a:ext', NS)
+        return tuple(int(node.get(attr, '-1')) if node is not None else -1
+                     for node, attr in [(offset, 'x'), (offset, 'y'), (extent, 'cx'), (extent, 'cy')])
+
+    def box(shape, expected):
+        return len(geometry(shape)) == 4 and all(abs(actual - round(wanted * emu)) <= 2
+                      for actual, wanted in zip(geometry(shape), expected))
+
+    def style(shape, size, bold, color=None, align='l'):
+        body = shape.find('p:txBody', NS)
+        if body is None:
+            return False
+        for paragraph in body.findall('a:p', NS):
+            props = paragraph.find('a:pPr', NS)
+            if props is None or props.get('algn', 'l') != align:
+                return False
+            default = props.find('a:defRPr', NS)
+            runs = paragraph.findall('a:r', NS)
+            for run in runs or [None]:
+                rprops = run.find('a:rPr', NS) if run is not None else None
+                def attr(key, fallback=None):
+                    return (rprops.get(key) if rprops is not None and rprops.get(key) is not None
+                            else default.get(key, fallback) if default is not None else fallback)
+                if attr('sz') != str(round(size * 100)) or attr('b', '0') not in (('1', 'true') if bold else ('0', 'false')):
+                    return False
+                latin = rprops.find('a:latin', NS) if rprops is not None else None
+                if latin is None and default is not None:
+                    latin = default.find('a:latin', NS)
+                if latin is None or latin.get('typeface') != 'Liberation Sans':
+                    return False
+                if color:
+                    fill = rprops.find('a:solidFill/a:srgbClr', NS) if rprops is not None else None
+                    if fill is None and default is not None:
+                        fill = default.find('a:solidFill/a:srgbClr', NS)
+                    if fill is None or fill.get('val') != color:
+                        return False
+        return True
+
+    for pdf_page, path in enumerate(target.slides, 1):
+        root = target.xml(path)
+        shapes = list(root.find('p:cSld/p:spTree', NS))
+        label = f'PDF{pdf_page}: standard slide grid'
+        numbers = [shape for shape in shapes if name(shape) == 'Presentation page number']
+        expected = number_by_page.get(pdf_page)
+        check(len(numbers) == (0 if expected is None else 1), label + ': exactly one number except the two unnumbered supplements')
+        if numbers and expected is not None:
+            number = numbers[0]
+            check(values(number, './/a:t') == [str(expected)], label + ': numbered footer text')
+            check(box(number, (12.13, 7.05, .55, .20)), label + ': numbered footer geometry')
+            dark = source_by_page.get(pdf_page) in (1, 16)
+            check(style(number, 10, False, 'FFFFFF' if dark else '58615C', 'r'), label + ': number font/color/right alignment')
+            body = number.find('p:txBody/a:bodyPr', NS)
+            check(body is not None and body.get('anchor', 't') == 't' and
+                  all(body.get(key) == '0' for key in ('lIns', 'rIns', 'tIns', 'bIns')),
+                  label + ': number has top anchor and zero margins')
+            check(number.find('.//a:fld', NS) is None, label + ': number is literal text, not a physical-page field')
+            paragraphs = number.findall('p:txBody/a:p', NS)
+            check(len(paragraphs) == 1 and all(
+                (paragraphs[0].find(path, NS) is not None and paragraphs[0].find(path, NS).get('val') == value)
+                for path, value in [('a:pPr/a:lnSpc/a:spcPct', '100000'),
+                                    ('a:pPr/a:spcBef/a:spcPts', '0'),
+                                    ('a:pPr/a:spcAft/a:spcPts', '0')]),
+                  label + ': page-number paragraph has no extra spacing')
+
+        logos = [shape for shape in shapes if name(shape) == 'Presentation footer logo']
+        check(len(logos) == 1, label + ': one named footer logo')
+        if logos:
+            actual = geometry(logos[0])
+            check(len(actual) == 4 and all(abs(actual[i] - round(wanted * emu)) <= 2
+                                          for i, wanted in [(0, 10.15), (1, 7.01), (2, 1.55), (3, 1.55 * 516 / 3000)]),
+                  label + ': footer logo position and identical navigation-lockup aspect ratio')
+        footer_rules = [shape for shape in shapes if name(shape) == 'Presentation footer rule']
+        check(len(footer_rules) == 1 and box(footer_rules[0], (.65, 6.99, 12.03, .009)),
+              label + ': one canonical footer rule')
+        # Cover and Q&A retain intentional hero typography. All content pages,
+        # including the agenda and finance supplements, share one title grid.
+        if source_by_page.get(pdf_page) not in (1, 16):
+            titles = [shape for shape in shapes if name(shape) == 'Presentation title']
+            check(len(titles) == 1, label + ': one named content title')
+            if titles:
+                check(box(titles[0], (.65, .55, 12.03, .82)), label + ': content title geometry')
+                check(style(titles[0], 35, True), label + ': uniform 35-point content title')
+            title_rules = [shape for shape in shapes if name(shape) == 'Presentation title rule']
+            check(len(title_rules) == 1 and box(title_rules[0], (.65, .28, .70, .025)),
+                  label + ': one canonical title accent rule')
+            subtitles = [shape for shape in shapes if name(shape) == 'Presentation subtitle']
+            expects_subtitle = source_by_page.get(pdf_page) in (3, 5, 7, 8, 9, 10, 11, 12, 14, 15, 17) or pdf_page in (13, 14, 15)
+            check(len(subtitles) == int(expects_subtitle), label + ': original subtitle presence preserved')
+            if subtitles:
+                check(box(subtitles[0], (.65, 1.43, 12.03, .30)), label + ': subtitle geometry')
+                check(style(subtitles[0], 14, False, 'D6E5D6' if source_by_page.get(pdf_page) == 5 else '58615C'),
+                      label + ': uniform subtitle font/color')
+            footer_labels = [shape for shape in shapes
+                             if shape.find('p:txBody', NS) is not None
+                             and values(shape, './/a:t')
+                             and not ''.join(values(shape, './/a:t')).strip().isdigit()
+                             and len(geometry(shape)) == 4 and geometry(shape)[1] > 6.9 * emu]
+            check(len(footer_labels) == 1, label + ': one footer label')
+            if footer_labels:
+                check(box(footer_labels[0], (.65, 7.05, 8.8, .20)), label + ': footer label geometry')
+                check(style(footer_labels[0], 10, False, '58615C'), label + ': footer label typography')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=Path.home() / '.local/state/voltoshare/source-2026-11-24/Voltoshare_Slides_Final.pptx')
@@ -386,6 +516,7 @@ def main():
     check('So wird geladen' not in published_text, 'Removed charging-case text remains in the PPTX package')
     check('Akquise für die Liegenschaft' not in published_text, 'Removed acquisition label remains in PPTX')
     check('Öffentliches AC-Laden' not in published_text, 'Removed public AC comparison remains in PPTX')
+    check_uniform_slide_grid(target, check)
     check_supplied_portraits(target, check)
     check_grey_portraits(target, check)
     if browser is not None:
@@ -412,24 +543,39 @@ def main():
         info = subprocess.check_output(['pdfinfo', str(pdf)], text=True)
         pages = next((line.split(':', 1)[1].strip() for line in info.splitlines() if line.startswith('Pages:')), None)
         check(pages == '19', 'PDF must have 19 pages including the two unnumbered supplements')
-        # Native automatic fields can look correct in XML yet Impress recalculates
-        # them to physical PDF positions. Verify the actual printed footer words.
-        for source_number, web_number, pdf_page in SOURCE_MAPPING:
-            original_root = source.xml(source.slides[source_number - 1])
-            if not any(ph.get('type') == 'sldNum' for ph in original_root.findall('.//p:ph', NS)):
-                continue
-            bbox = subprocess.check_output(['pdftotext', '-bbox', '-f', str(pdf_page), '-l', str(pdf_page), str(pdf), '-'], text=True)
-            document = ET.fromstring(bbox)
-            xns = {'x': 'http://www.w3.org/1999/xhtml'}
-            printed = document.find('.//x:page', xns)
+        # Verify actual painted footer geometry, including newly numbered hero
+        # slides and native finance13. XML correctness alone missed prior drift.
+        document = ET.fromstring(subprocess.check_output(['pdftotext', '-bbox', str(pdf), '-'], text=True))
+        xns = {'x': 'http://www.w3.org/1999/xhtml'}
+        printed_pages = document.findall('.//x:page', xns)
+        footer_geometry = []
+        expected_numbers = {pdf_page: web_number for _, web_number, pdf_page in SOURCE_MAPPING}
+        expected_numbers[13] = 13
+        for pdf_page, web_number in sorted(expected_numbers.items()):
+            printed = printed_pages[pdf_page - 1] if pdf_page <= len(printed_pages) else None
             check(printed is not None, f'PDF page {pdf_page}: cannot read actual footer')
             if printed is not None:
-                footer = [(word.text or '').strip() for word in printed.findall('x:word', xns)
+                footer = [word for word in printed.findall('x:word', xns)
                           if float(word.get('yMin', '0')) >= float(printed.get('height')) * .92
                           and float(word.get('xMin', '0')) >= float(printed.get('width')) * .90
                           and (word.text or '').strip().isdigit()]
-                check(footer == [str(web_number)],
-                      f'PDF page {pdf_page}: printed footer {footer} must match website slide {web_number}')
+                check([(word.text or '').strip() for word in footer] == [str(web_number)],
+                      f'PDF page {pdf_page}: printed footer must match website slide {web_number}')
+                if len(footer) == 1:
+                    word = footer[0]
+                    bounds = tuple(float(word.get(key)) for key in ('xMax', 'yMin', 'yMax'))
+                    footer_geometry.append(bounds)
+                    # Top-aligned 10pt text uses the renderer's font ascender
+                    # within the .20in box; the old 1.08 line spacing shifted
+                    # its glyph bbox despite identical shape coordinates.
+                    # Constrain the glyph box to the canonical native box and
+                    # separately require one exact painted baseline for all17.
+                    check(abs(bounds[0] - 12.68 * 72) < .20 and
+                          7.05 * 72 <= bounds[1] < bounds[2] <= 7.25 * 72,
+                          f'PDF page {pdf_page}: painted footer follows canonical right edge and vertical box')
+        check(len(footer_geometry) == 17 and all(max(row[i] for row in footer_geometry) - min(row[i] for row in footer_geometry) < .20
+                                                for i in range(3)),
+              'All 17 actual PDF footer numbers share one right edge, top and baseline')
         for number in [13, 14, 15]:
             text = subprocess.check_output(['pdftotext', '-f', str(number), '-l', str(number), str(pdf), '-'], text=True)
             check('Cham' in text, f'PDF finance page{number} must identify Cham')
