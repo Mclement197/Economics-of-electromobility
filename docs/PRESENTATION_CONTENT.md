@@ -1,3 +1,9 @@
+## Student number — 30 November 2026
+
+Mathis explicitly supplied **24-625-303** for his Legi-Nr. on team slide 3.
+Replace only his original shape 39 placeholder; all other team details remain
+unchanged. The build and independent source-fidelity check allow this exact edit.
+
 # Current presentation scope — 28 November 2026
 
 This section supersedes the historical 27 November exact-order and browser-only

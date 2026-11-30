@@ -71,6 +71,11 @@ def apply_authorized_source_edits(root, source_number, web_number):
         if ph is not None and ph.get('type') == 'sldNum':
             for node in shape.findall('.//a:t', NS):
                 node.text = str(web_number)
+        identity = shape.find('p:nvSpPr/p:cNvPr', NS)
+        if source_number == 3 and identity is not None and identity.get('id') == '39':
+            literals = shape.findall('.//a:t', NS)
+            assert len(literals) == 1 and literals[0].text == 'XX-XXX-XXX'
+            literals[0].text = '24-625-303'
         body = shape.find('p:txBody', NS)
         if source_number == 3 and body is not None and textframe(body) == 'Bild':
             for paragraph in body.findall('a:p', NS):

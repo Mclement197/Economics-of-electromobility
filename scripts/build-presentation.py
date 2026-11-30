@@ -509,6 +509,10 @@ with zipfile.ZipFile(args.source) as original,zipfile.ZipFile(args.out) as final
   for sh in a.xpath('//p:sp',namespaces=ns):
    if sh.xpath('./p:nvSpPr/p:nvPr/p:ph[@type="sldNum"]',namespaces=ns):
     for literal in sh.xpath('.//a:t',namespaces=ns):literal.text=str(page['number'])
+  if source_number==3:
+   number=a.xpath('//p:sp[p:nvSpPr/p:cNvPr[@id="39"]]//a:t',namespaces=ns)
+   assert len(number)==1 and number[0].text=='XX-XXX-XXX'
+   number[0].text='24-625-303'
   expected=[project_text(t) for t in a.xpath('//a:t/text()',namespaces=ns)]
   if source_number in (1,16):expected.append(str(page['number']))
   if source_number==3:

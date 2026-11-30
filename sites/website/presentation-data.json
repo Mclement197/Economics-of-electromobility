@@ -1,6 +1,6 @@
 {
   "title": "VoltoShare",
-  "revision": "86b334d7b1fa",
+  "revision": "a27224de5f92",
   "includedSourceSlides": [
     1,
     2,
@@ -29,7 +29,7 @@
       "pdfPage": 14,
       "title": "Finanzen: Weitere Annahmen",
       "hidden": false,
-      "image": "/assets/slides/finance-assumptions.png?v=86b334d7b1fa",
+      "image": "/assets/slides/finance-assumptions.png?v=a27224de5f92",
       "text": [
         "Finanzen: Weitere Annahmen",
         "Cham/Papieri · Basiswerte für Liegenschaft, Nutzung, Preise und Betrieb",
@@ -76,7 +76,7 @@
       "pdfPage": 15,
       "title": "Finanzen: Berechnungsdetails",
       "hidden": false,
-      "image": "/assets/slides/finance-details.png?v=86b334d7b1fa",
+      "image": "/assets/slides/finance-details.png?v=a27224de5f92",
       "text": [
         "Finanzen: Berechnungsdetails",
         "Cham/Papieri · Jahresrechnung, Entwicklung und Kapazität im Basisszenario",
@@ -139,7 +139,7 @@
       "pdfPage": 1,
       "title": "VoltoShare",
       "hidden": false,
-      "image": "/assets/slides/slide-01.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-01.png?v=a27224de5f92",
       "text": [
         "VoltoShare",
         "Team VoltoShare: Mathis Clement, Cyrill Gasser, Robin Vinzenz Gasser, Joel Frei, Yannic David Schnell",
@@ -155,7 +155,7 @@
       "pdfPage": 2,
       "title": "Agenda",
       "hidden": false,
-      "image": "/assets/slides/slide-02.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-02.png?v=a27224de5f92",
       "text": [
         "Agenda",
         "01",
@@ -190,13 +190,13 @@
       "pdfPage": 3,
       "title": "Das Voltoshare-Team",
       "hidden": false,
-      "image": "/assets/slides/slide-03.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-03.png?v=a27224de5f92",
       "text": [
         "Das Voltoshare-Team",
         "Team VoltoShare",
         "Mathis Clement",
         "Legi-Nr.",
-        "XX-XXX-XXX",
+        "24-625-303",
         "Cyrill Gasser",
         "Legi-Nr.",
         "XX-XXX-XXX",
@@ -222,7 +222,7 @@
       "pdfPage": 4,
       "title": "Grundidee & Geschäftsmodell",
       "hidden": false,
-      "image": "/assets/slides/slide-04.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-04.png?v=a27224de5f92",
       "text": [
         "Grundidee & Geschäftsmodell",
         "Voltoshare unterstützt Mieter und Vermieter von Mehrfamilienhäusern bei der Installation von Ladeinfrastruktur indem sie die Hardware vorfinanziert, installiert und anschliessend eine monatliche Gebühr erhebt",
@@ -253,7 +253,7 @@
       "pdfPage": 5,
       "title": "Markt: Testgebiet Zürich",
       "hidden": false,
-      "image": "/assets/slides/slide-05.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-05.png?v=a27224de5f92",
       "text": [
         "Markt: Testgebiet Zürich",
         "Daten als Grundlage für die Auswahl des Testmarktes",
@@ -282,7 +282,7 @@
       "pdfPage": 6,
       "title": "Markt: Elektromobilität wächst",
       "hidden": false,
-      "image": "/assets/slides/slide-06.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-06.png?v=a27224de5f92",
       "text": [
         "Markt: Elektromobilität wächst",
         "E-Autos im Kanton Zürich",
@@ -311,7 +311,7 @@
       "pdfPage": 7,
       "title": "Markt: Potenzial in der Stadt Zürich",
       "hidden": false,
-      "image": "/assets/slides/slide-07.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-07.png?v=a27224de5f92",
       "text": [
         "Markt: Potenzial in der Stadt Zürich",
         "Vom Gesamtmarkt zum Ziel nach fünf Jahren",
@@ -346,7 +346,7 @@
       "pdfPage": 8,
       "title": "Produkt: Die physische Komponente",
       "hidden": false,
-      "image": "/assets/slides/slide-08.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-08.png?v=a27224de5f92",
       "text": [
         "Produkt: Die physische Komponente",
         "Geteilte Ladepunkte in der Garage",
@@ -381,7 +381,7 @@
       "pdfPage": 9,
       "title": "Produkt: Die Plattformkomponente",
       "hidden": false,
-      "image": "/assets/slides/slide-09.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-09.png?v=a27224de5f92",
       "text": [
         "Produkt: Die Plattformkomponente",
         "Eine App für Bewohner, Vermieter und Betrieb",
@@ -407,7 +407,7 @@
       "pdfPage": 10,
       "title": "Produkt: Leistungsversprechen und Ertragsmodell",
       "hidden": false,
-      "image": "/assets/slides/slide-10.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-10.png?v=a27224de5f92",
       "text": [
         "Produkt: Leistungsversprechen und Ertragsmodell",
         "Wer bekommt was, und wer bezahlt wen",
@@ -438,7 +438,7 @@
       "pdfPage": 11,
       "title": "Case: Grosses Wohngebäude in der Stadt Zürich",
       "hidden": false,
-      "image": "/assets/slides/slide-11.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-11.png?v=a27224de5f92",
       "text": [
         "Case: Grosses Wohngebäude in der Stadt Zürich",
         "Ausgangslage und Annahmen",
@@ -474,7 +474,7 @@
       "pdfPage": 12,
       "title": "Case: Die Rechnung für VoltoShare",
       "hidden": false,
-      "image": "/assets/slides/slide-12.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-12.png?v=a27224de5f92",
       "text": [
         "Case: Die Rechnung für VoltoShare",
         "Pro Gebäude mit 60 Wohnungen und 15 Ladepunkten",
@@ -547,7 +547,7 @@
       "pdfPage": 13,
       "title": "Finanzen: Cham",
       "hidden": false,
-      "image": "/assets/slides/slide-13.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-13.png?v=a27224de5f92",
       "text": [
         "Finanzen: Cham",
         "Cham/Papieri · 270 Wohnungen · 22 E-Auto-Haushalte · 6 geteilte Wallboxen",
@@ -617,7 +617,7 @@
       "pdfPage": 16,
       "title": "Case: Wer profitiert?",
       "hidden": false,
-      "image": "/assets/slides/slide-14.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-14.png?v=a27224de5f92",
       "text": [
         "Case: Wer profitiert?",
         "Vermieter, Bewohner und die Preissensitivität des Abos",
@@ -665,7 +665,7 @@
       "pdfPage": 17,
       "title": "Roadmap",
       "hidden": false,
-      "image": "/assets/slides/slide-15.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-15.png?v=a27224de5f92",
       "text": [
         "Roadmap",
         "Zeitliche Planung zur Entwicklung von Voltoshare",
@@ -711,7 +711,7 @@
       "pdfPage": 18,
       "title": "Q&A",
       "hidden": false,
-      "image": "/assets/slides/slide-16.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-16.png?v=a27224de5f92",
       "text": [
         "Q&A",
         "Vielen Dank für Ihre Aufmerksamkeit",
@@ -728,7 +728,7 @@
       "pdfPage": 19,
       "title": "Anhang: Quellen und Annahmen",
       "hidden": false,
-      "image": "/assets/slides/slide-17.png?v=86b334d7b1fa",
+      "image": "/assets/slides/slide-17.png?v=a27224de5f92",
       "text": [
         "Anhang: Quellen und Annahmen",
         "Abgerufen im November 2026",

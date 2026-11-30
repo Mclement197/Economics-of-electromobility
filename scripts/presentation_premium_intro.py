@@ -69,6 +69,9 @@ def apply(prs,kit):
 
     # 03: equal portrait medallions, open typography and quiet identity details.
     s=prs.slides[2];d=ids(s);portraits={}
+    # Mathis supplied his student number on 30 November 2026.
+    assert d[39].text=='XX-XXX-XXX'
+    d[39].text='24-625-303'
     for j,entry in enumerate([(33,34,35,36,37,38,39),(40,41,42,43,44,45,46),(47,None,None,50,51,52,53),(54,55,56,57,58,59,60),(61,62,63,64,65,66,67)]):
         x=.68+j*2.46;a,b,c,name,rule,label,num=entry
         if j in [0,3]:
