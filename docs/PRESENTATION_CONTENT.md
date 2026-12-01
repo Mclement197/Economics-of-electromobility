@@ -1,12 +1,12 @@
 # Current design — 1 December 2026
 
-The approved December content below is unchanged. A subsequent design-only
-request applied the linked presentation-design skill: dark graphite slides,
-regular-weight headlines, stronger metric hierarchy and matched interactive
-finance styling. See [design release and rebuild checks](PRESENTATION_DESIGN_RELEASE_2026-12-01.md).
-Use `tests/presentation-design-fidelity.py` for the current design-only acceptance
-gate; it compares against the frozen approved December deck rather than old
-portrait geometry.
+The approved December content below is unchanged. Mathis rejected the earlier
+dark-first treatment as too superficial and requested a fresh, brand-led
+recomposition. The current direction follows VoltoShare's warm-white/forest-green
+kit, bold typography and distinct editorial layouts. See
+[brand-led design release](PRESENTATION_BRAND_REFRESH_2026-12-01.md).
+Use `tests/presentation-design-fidelity.py` for the design-only acceptance gate;
+it compares against the frozen approved December content deck.
 
 # Current presentation content — 1 December 2026
 

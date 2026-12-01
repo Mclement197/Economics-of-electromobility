@@ -150,8 +150,8 @@ are documented at the top of [PRESENTATION_CONTENT.md](docs/PRESENTATION_CONTENT
 
 ## Presentation design refresh — 1 December 2026
 
-The current presentation uses the requested presentation-design skill's dark,
-high-contrast treatment, adapted to VoltoShare. Content and the 17-step / 19-page
-structure are unchanged. The final editable-object design pass and independent
-content-preservation checks are documented in
-[the design release](docs/PRESENTATION_DESIGN_RELEASE_2026-12-01.md).
+Following Mathis's feedback on the initial dark treatment, the presentation is
+recomposed around the project's warm-white and forest-green brand system, with
+stronger typography and distinct slide layouts. Content and the 17-step / 19-page
+structure remain unchanged. See [the brand-led release](docs/PRESENTATION_BRAND_REFRESH_2026-12-01.md)
+for the editable-object design pass and independent content-preservation checks.

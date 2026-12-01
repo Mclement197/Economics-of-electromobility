@@ -234,6 +234,26 @@ def main():
           'Output package must contain exactly 19 active slide XML parts')
     check(source.manifest.find('p:sldSz', NS).attrib == output.manifest.find('p:sldSz', NS).attrib,
           'Slide aspect ratio/dimensions cannot change')
+    # Selection is content too: the approved business-model matrix uses white
+    # option lettering on a green highlight. Read the choice state independently
+    # from OOXML, not from the authoring script's list of selected shape IDs.
+    option_ids = {'22', '23', '25', '26', '27', '28', '29', '30',
+                  '45', '47', '49', '51', '54', '56', '58', '60', '63', '65'}
+    def matrix_choices(package):
+        choices = {}
+        for shape in package.xml(package.slides[3]).findall('.//p:sp', NS):
+            identity = shape.find('p:nvSpPr/p:cNvPr', NS)
+            if identity is None or identity.get('id') not in option_ids:
+                continue
+            body = shape.find('p:txBody', NS)
+            colors = [color.get('val', '').upper()
+                      for color in body.findall('.//a:rPr/a:solidFill/a:srgbClr', NS)]
+            choices[paragraphs(body)] = bool(colors) and all(color == 'FFFFFF' for color in colors)
+        return choices
+    original_choices, revised_choices = matrix_choices(source), matrix_choices(output)
+    for label, selected in original_choices.items():
+        check(revised_choices.get(label) == selected,
+              f'Page 4: business-model option selection changed: {label!r}')
     manifest = None
     rendered, baseline_rendered = [], []
     if not args.pptx_only:
