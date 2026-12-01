@@ -19,7 +19,7 @@ const captureHeading=async page=>{
 };
 // Compare painted live/native footer alignment, not merely equal CSS boxes.
 const footerInk=async(page,frame)=>JSON.parse(execFileSync(process.env.PYTHON||'python3',['-c',
- 'import sys,io,json; from PIL import Image; x,y,w,h=map(float,sys.argv[1:]); im=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert("RGB"); pts=[(px,py) for py in range(round(y+h*7.02/7.5),round(y+h*7.30/7.5)) for px in range(round(x+w*12.10/(40/3)),round(x+w*12.70/(40/3))) if max(im.getpixel((px,py)))<170]; print(json.dumps([max(p[0] for p in pts),min(p[1] for p in pts),max(p[1] for p in pts)]))',
+ 'import sys,io,json; from PIL import Image; x,y,w,h=map(float,sys.argv[1:]); im=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert("RGB"); bg=im.getpixel((round(x+w*12.10/(40/3)),round(y+h*7.02/7.5))); pts=[(px,py) for py in range(round(y+h*7.02/7.5),round(y+h*7.30/7.5)) for px in range(round(x+w*12.10/(40/3)),round(x+w*12.70/(40/3))) if max(abs(a-b) for a,b in zip(im.getpixel((px,py)),bg))>90]; print(json.dumps([max(p[0] for p in pts),min(p[1] for p in pts),max(p[1] for p in pts)]))',
  String(frame.x),String(frame.y),String(frame.width),String(frame.height)],{input:await page.screenshot()}).toString());
 const sizes=[{width:1280,height:720},{width:1366,height:768},{width:1920,height:1080}].filter(size=>!process.env.VIEWPORT_WIDTHS||process.env.VIEWPORT_WIDTHS.split(',').includes(String(size.width)));
 try{

@@ -1,3 +1,13 @@
+# Current design — 1 December 2026
+
+The approved December content below is unchanged. A subsequent design-only
+request applied the linked presentation-design skill: dark graphite slides,
+regular-weight headlines, stronger metric hierarchy and matched interactive
+finance styling. See [design release and rebuild checks](PRESENTATION_DESIGN_RELEASE_2026-12-01.md).
+Use `tests/presentation-design-fidelity.py` for the current design-only acceptance
+gate; it compares against the frozen approved December deck rather than old
+portrait geometry.
+
 # Current presentation content — 1 December 2026
 
 The supplied **Voltoshare Slides Final.pdf** updates the content of the existing

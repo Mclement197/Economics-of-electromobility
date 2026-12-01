@@ -442,6 +442,10 @@ for slide_id in ordered:prs.slides._sldIdLst.append(slide_id)
 from presentation_grid import standardize
 standardize(prs,PAGES,kit)
 
+# Cosmetic-only requested presentation-design treatment; no content rewriting.
+from presentation_design_refresh import apply as apply_design_refresh
+apply_design_refresh(prs,kit)
+
 args.out.parent.mkdir(parents=True,exist_ok=True);prs.save(args.out)
 # Resolve source theme colours too; source objects can use scheme references.
 # Raster source images, embedded workbooks and all non-visual content are untouched.

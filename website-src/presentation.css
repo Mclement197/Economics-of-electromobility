@@ -63,6 +63,52 @@ body.deck-is-presenting{container-type:normal!important;overflow:hidden}
  .deck:not(.deck-expanded) .deck-controls svg{transform:none}
 }
 @media(prefers-reduced-motion:reduce){.deck-expanded .deck-toolbar{transition:none}}
+/* 1 December design refresh: dark-first live slide. Keep the original logical
+   canvas, content and interaction geometry aligned with the native PPTX/PDF.
+   All rules are deck-scoped; the standalone finance workbench is unchanged. */
+.deck-lab,.deck-lab-canvas{background:#23262B;color:#FFFFFF}
+.deck-lab-canvas:before{background:#D6E5D6}
+.deck-lab-heading h2{color:#FFFFFF;font-weight:400;letter-spacing:-.025em}
+.deck-lab-footer{border-color:#48534D;color:#B9C4BD}
+.deck-lab-footer img{filter:brightness(0) invert(1)}
+.deck-lab-number{color:#B9C4BD}
+.deck-lab .finance{--finance-line:#48534D;color:#FFFFFF;color-scheme:dark}
+.deck-lab .finance-slide-content{scrollbar-color:#748178 #23262B}
+.deck-lab .finance :is(.finance-basis,.finance-kpi>span,.finance-kpi small,.finance-outcome,.finance-outcome>div>span,.finance-chart-legend,.finance-field-heading>small,.finance-number>span,.finance-field-help,.finance-note,.finance-boundary){color:#B9C4BD}
+.deck-lab .finance :is(.finance-kpis,.finance-kpi,.finance-assumptions,.finance-lever,.finance-slide-tools){border-color:#48534D}
+.deck-lab .finance :is(.finance-kpi strong,.finance-outcome strong){color:#FFFFFF;font-weight:400}
+.deck-lab .finance .finance-kpi--primary strong,.deck-lab .finance .finance-outcome strong,.deck-lab .finance .finance-delta{color:#D6E5D6}
+.deck-lab .finance :is(h3,h4,.finance-group-title,caption){font-weight:400;color:#FFFFFF}
+.deck-lab .finance .finance-field label{font-weight:400;color:#EAF0EB}
+.deck-lab .finance .finance-number{background:#1E2023;border-color:#748178}
+.deck-lab .finance .finance-number:focus-within{background:#1E2023;border-color:#D6E5D6}
+.deck-lab .finance .finance-number input{font-weight:400;color:#FFFFFF}
+.deck-lab .finance .finance-number:has([aria-invalid=true]){background:#FDECE9;border-color:#B42318}
+.deck-lab .finance .finance-number:has([aria-invalid=true]) :is(input,span){color:#B42318}
+.deck-lab .finance .finance-validation{color:#F7B8B1}
+.deck-lab .finance .finance-chart text{fill:#B9C4BD}
+.deck-lab .finance .finance-grid-line{stroke:#48534D}
+.deck-lab .finance .finance-zero{stroke:#B9C4BD}
+.deck-lab .finance .finance-line{stroke:#D6E5D6;stroke-width:4}
+.deck-lab .finance .finance-dot{fill:#D6E5D6}
+.deck-lab .finance .finance-baseline{stroke:#97A69C}
+.deck-lab .finance .finance-chart-legend i{border-color:#D6E5D6}
+.deck-lab .finance .finance-chart-legend .finance-legend-baseline{border-color:#97A69C}
+.deck-lab .finance .finance-slider::-webkit-slider-runnable-track{background:#748178}
+.deck-lab .finance .finance-slider::-moz-range-track{background:#748178}
+.deck-lab .finance .finance-slider::-webkit-slider-thumb{background:#D6E5D6;border-color:#23262B;box-shadow:0 0 0 1px #D6E5D6}
+.deck-lab .finance .finance-slider::-moz-range-thumb{background:#D6E5D6;border-color:#23262B;box-shadow:0 0 0 1px #D6E5D6}
+.deck-lab .finance .finance-slider:hover::-webkit-slider-thumb{background:#FFFFFF;box-shadow:0 0 0 3px #748178}
+.deck-lab .finance .finance-toolbar select{background:#1E2023;border-color:#748178;color:#EAF0EB}
+.deck-lab .finance .finance-reset{color:#D6E5D6;font-weight:400}
+.deck-lab .finance .finance-panel-switch button{color:#B9C4BD;font-weight:400}
+.deck-lab .finance .finance-panel-switch button[aria-pressed=true]{color:#FFFFFF;border-bottom-color:#D6E5D6;font-weight:400}
+.deck-lab .finance :is(.finance-reset,.finance-panel-switch button):hover{background:#354139;color:#FFFFFF}
+.deck-lab .finance :is(button,input,select,summary,a,[tabindex]):focus-visible{outline:2px solid #1959A6;outline-offset:3px;box-shadow:0 0 0 5px #FFFFFF}
+.deck-lab .finance :is(thead,.finance-sensitivity>div,.finance-comparison>div){background:#354139;color:#FFFFFF}
+.deck-lab .finance :is(.finance-comparison strong,.finance-sensitivity strong){font-weight:400;color:#D6E5D6}
+.deck-lab .finance .finance-group{border-color:#748178}
+.deck-lab .finance a{color:#D6E5D6}
 /* Print route uses the already verified native artwork, including finance. */
 .deck-print .site-header,.deck-print .site-footer,.deck-print .status-strip,.deck-print .page-intro,.deck-print #praesentation>:not([data-presentation]){display:none}
 .deck-print .wrap{width:100%;max-width:none;padding:0}.deck-print .deck{border:0;border-radius:0}.deck-print .deck-stage{position:relative;aspect-ratio:16/9;height:auto;margin-bottom:24px}

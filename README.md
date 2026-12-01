@@ -147,3 +147,11 @@ Papieri case, product diagrams and copy are refreshed; the existing Roadmap, Cha
 scenario and personalized team details remain. No tourism or removed charging-use
 slides were added. Rebuild/provenance and the current independent acceptance check
 are documented at the top of [PRESENTATION_CONTENT.md](docs/PRESENTATION_CONTENT.md).
+
+## Presentation design refresh — 1 December 2026
+
+The current presentation uses the requested presentation-design skill's dark,
+high-contrast treatment, adapted to VoltoShare. Content and the 17-step / 19-page
+structure are unchanged. The final editable-object design pass and independent
+content-preservation checks are documented in
+[the design release](docs/PRESENTATION_DESIGN_RELEASE_2026-12-01.md).
