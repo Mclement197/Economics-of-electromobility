@@ -3,8 +3,11 @@
 import argparse, json, shutil
 from pathlib import Path
 from html import escape
+from presentation_structure import artwork_names, validate_manifest
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'website-src'
+manifest=json.loads((SRC/'presentation-data.json').read_text())
+validate_manifest(manifest)
 p=argparse.ArgumentParser()
 p.add_argument('--out',type=Path,default=ROOT/'build/website')
 args=p.parse_args()
@@ -38,10 +41,12 @@ for cssfile in ['site.css','calculator.css','contact.css']:
         blocks.append(css[start:end].replace('@media','@container',1))
     (out/cssfile).write_text(css+'\n'+('body{container-type:inline-size}\n' if cssfile=='site.css' else '')+'\n'.join(blocks))
 shutil.copytree(SRC/'assets',out/'assets',dirs_exist_ok=True)
-# An existing staging folder must not retain the now-excluded appendix pages.
+# An existing staging folder must not retain excluded or superseded artwork.
 slide_assets=out/'assets/slides'
-for stale in [*slide_assets.glob('slide-*.svg'), *slide_assets.glob('slide-*.png')]:
-    if stale.name not in {f'slide-{i:02d}.{ext}' for i in range(1,18) for ext in ['svg','png']}:stale.unlink()
+for stale in [*slide_assets.glob('*.svg'), *slide_assets.glob('*.png')]:
+    if stale.name not in artwork_names():stale.unlink()
+if {f.name for f in slide_assets.iterdir() if f.suffix in ('.svg','.png')}!=artwork_names():
+    raise SystemExit('Presentation artwork does not match the active manifest')
 shutil.copytree(SRC/'downloads',out/'downloads',dirs_exist_ok=True)
 shutil.copy2(SRC/'assets/symbol.svg',out/'favicon.svg')
 for size,name in [(180,'apple-touch-icon.png'),(192,'icon-192.png'),(512,'icon-512.png')]:

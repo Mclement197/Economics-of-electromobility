@@ -29,7 +29,7 @@ Build writes only into the staging output (default `build/website`, ignored by G
 - `website-src/calculator.mjs`, `calculator.css`: pure financial helpers plus accessible UI.
 - `website-src/contact.mjs`, `contact.css`: local-only demo enquiry.
 - `website-src/finance-model.mjs`, `finance-ui.mjs`, `finance.css`: shared Zurich and Cham scenarios, local browser persistence, live charts.
-- `website-src/presentation-data.json`, `presentation.mjs`, `presentation.css`: 17-slide source-exact presentation, keyboard/fullscreen controls, accessible reading mode and integrated live financial scenarios.
+- `website-src/presentation-data.json`, `presentation.mjs`, `presentation.css`: 17-slide presentation updated from the supplied December PDF, keyboard/fullscreen controls, accessible reading mode and integrated live financial scenarios.
 - `website-src/downloads/`: approved baseline PDF and editable PPTX; build/source details in `docs/PRESENTATION_CONTENT.md`.
 - `website-src/assets/`: only the public assets needed by this site.
 - `sites/website/`: generated deployed files, tracked for review; **do not hand-edit**.
@@ -138,3 +138,12 @@ All five team portraits subsequently received matching light-grey backgrounds
 at Mathis's request. The original photos remain as reversible native layers;
 the visible background-edited variants, shared edit prompt and provenance are
 in `design/presentation-assets/team/`.
+
+## Updated presentation — 1 December 2026
+
+The existing website sequence is preserved (17 numbered steps / 19 export pages),
+with updated content from the supplied PDF's VoltoShare section. Zug market data,
+Papieri case, product diagrams and copy are refreshed; the existing Roadmap, Cham
+scenario and personalized team details remain. No tourism or removed charging-use
+slides were added. Rebuild/provenance and the current independent acceptance check
+are documented at the top of [PRESENTATION_CONTENT.md](docs/PRESENTATION_CONTENT.md).

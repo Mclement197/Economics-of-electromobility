@@ -21,9 +21,15 @@ try{
  assert.deepEqual(data.slides.filter(s=>s.sourceNumber).map(s=>s.sourceNumber),sourceOrder);checks++;
  assert.deepEqual(data.slides.map(s=>s.number),Array.from({length:17},(_,i)=>i+1));checks++;
  assert.deepEqual(data.slides.map(s=>s.pdfPage),[1,2,3,4,5,6,7,8,9,10,11,12,13,16,17,18,19]);checks++;
- ok(data.slides.every(s=>!s.hidden),'Roadmap is included in playback; removed charging slide was the other hidden source');
+ ok(data.slides.every(s=>!s.hidden),'no excluded or hidden slides enter playback');
  ok(data.slides[12].kind==='finance'&&data.slides[12].sourceNumber===null,'slide13 is the interactive Cham finance page');
- ok(data.slides[14].title==='Roadmap'&&data.slides[15].title==='Q&A','Roadmap immediately precedes Q&A');
+ ok(data.slides[15].title==='Q&A'&&data.slides[16].title==='Anhang: Quellen und Annahmen','Q&A precedes the source appendix');
+ ok(data.slides[14].title==='Roadmap','existing Roadmap is retained before Q&A');
+ const sourceText=n=>data.slides.find(s=>s.sourceNumber===n).text.join(' ').replace(/[’'\s]/g,'');
+ ok(sourceText(5).includes('134977')&&sourceText(5).includes('62454')&&sourceText(5).includes('KantonZug'),'updated Zug market figures');
+ ok(sourceText(6).includes('9800'),'updated Zug EV estimate');
+ ok(sourceText(12).includes('Papieri')&&sourceText(12).includes('270'),'updated Papieri building case');
+ ok(sourceText(3).includes('24-625-303'),'previously supplied student number retained');
  ok(!JSON.stringify(data).includes('FlexRide'),'no template brand in manifest or reading text');
  ok(!data.slides.some(s=>s.title.includes('So wird geladen')),'charging-case slide removed by title');
  for(const ext of ['svg','png'])ok((await page.request.get(base+`/assets/slides/slide-18.${ext}`)).status()===404,'obsolete numbered artwork is not published: '+ext);
@@ -44,7 +50,7 @@ try{
  await fee().fill('75');await page.reload();await fee().waitFor();ok(await fee().inputValue()==='75','standalone Cham scenario persists');
  await page.goto(base+'/praesentation/');await page.waitForFunction(()=>window.voltoPresentationReady);
  ok(await page.locator('.deck-overview [data-slide-jump]').count()===17,'all 17 revised slides selectable');
- ok(!(await page.locator('.deck-overview').textContent()).includes('ausgeblendet'),'Roadmap no longer labelled hidden');
+ ok(!(await page.locator('.deck-overview').textContent()).includes('ausgeblendet'),'no excluded slide appears as a hidden overview entry');
  for(let i=0;i<data.slides.length;i++){
   await jump(i);const s=data.slides[i];
   if(s.kind==='finance'){

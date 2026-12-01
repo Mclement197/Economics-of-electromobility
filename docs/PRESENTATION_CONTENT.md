@@ -1,3 +1,71 @@
+# Current presentation content — 1 December 2026
+
+The supplied **Voltoshare Slides Final.pdf** updates the content of the existing
+website presentation; Mathis explicitly clarified that this is not a replacement
+of its slide selection or sequence. Keep **17 numbered website steps / 19 native
+PDF and PowerPoint pages**, including the existing visible Roadmap before Q&A,
+the interactive Cham step and its two unnumbered export supplements. Do not add
+the unrelated FlexRide/tourism pages or the previously removed charging-use slide.
+
+Private received PDF: `~/.local/state/voltoshare/source-2026-12-01/Voltoshare_Slides_Final.pdf`.
+SHA-256: `ff1ccde84dde4e8cab98332db0d6fbe3edd674bac8a8abc86e6cb460fc5b924d`.
+PDF pages 1–15 update template source slides 1–7, 9–12, 14–17. The PDF has no
+recoverable PowerPoint hidden-slide flags. Existing visible Roadmap content is
+retained (its `sourcePdfPage` is null), not reconstructed from an absent page.
+The private original PPTX remains the editable layout/template source.
+
+Changes include Zug market figures, Papieri (270 apartments / 6 shared charging
+points), the updated garage scheme, platform descriptions/images, business-model
+matrix and revenue infographic. Prior personalized portraits, grey backgrounds,
+removed Bild captions and Mathis's supplied student number remain. Other updated
+student numbers are taken from the new PDF. The source's financial example still
+uses 60 apartments / 15 chargers and the appendix still cites Zürich: these are
+preserved as supplied, not silently reconciled or researched anew. The existing
+interactive Cham model remains a separate scenario with unchanged baseline values.
+
+`scripts/presentation-content-2026-12-01.json` records literal text replacements;
+`presentation_december_content.py` and `presentation_december_visuals.py` apply the
+new content after the existing design passes. The received diagram/photo JPEGs
+and provenance are in `design/presentation-assets/december-2026/`. Text, tables,
+financial charts, garage bays and business-model choices remain editable; the
+supplied revenue infographic remains an image with an accessible notes transcript.
+The same native render supplies downloadable PDF and website artwork.
+
+Rebuild and verify (python-pptx + Pillow, native LibreOffice **Impress**, Poppler):
+
+```sh
+/tmp/volto-redesign-venv/bin/python scripts/build-presentation.py
+/tmp/volto-redesign-venv/bin/python scripts/export-presentation.py --office /tmp/volto-lo/root/usr/lib/libreoffice/program/soffice
+python3 tests/presentation-december-fidelity.py
+python3 scripts/build-website.py
+# Preview build/website on 127.0.0.1:18929, then:
+node tests/interactive-presentation-browser.mjs
+node tests/presentation-reliability-browser.mjs
+```
+
+The above temporary authoring environments already exist on this host; if they
+are unavailable, use equivalent installed dependencies. System LibreOffice has
+Writer but not Impress and cannot load PPTX. Do not mistake its zero exit status
+for a successful conversion; the exporter requires a fresh PDF.
+The historical `tests/presentation-fidelity.py` targets the November source-only
+contract and is superseded by `tests/presentation-december-fidelity.py` for this
+content update; its unchanged Office and portrait helpers are reused.
+
+## Verification of the December update
+
+- 335 independent content/native/PDF/transcript fidelity checks passed.
+- 223 presentation/finance browser checks passed, including exact PDF/PPTX bytes.
+- 932 fullscreen reliability checks passed at 1280, 1366 and 1920 widths in
+  native and fallback fullscreen; mobile reading mode verified at 360/768.
+- 26 financial/calculator unit tests passed; the financial model is unchanged.
+- All 19 native pages visually reviewed; updated agenda and Papieri labels fixed
+  and re-rendered before release. Public manifest and both downloads matched the
+  final local release byte-for-byte (presentation revision `db1f180863d8`).
+- Existing website-only deployment preserved a rollback copy; app and hosting
+  configuration are unchanged.
+
+---
+
 ## Student number — 30 November 2026
 
 Mathis explicitly supplied **24-625-303** for his Legi-Nr. on team slide 3.

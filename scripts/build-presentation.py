@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Source-faithful redesign with the explicitly authorized November 28 editorial changes.
+"""Rebuild the existing editable deck with the supplied December PDF updates.
 
-The source is the content master: native text runs, diagrams, pictures, charts,
-notes and hidden-slide flags are retained. Only geometry, colours and typography
-are changed. Do not use the previous editorial JSON deck as a content source.
-Requires python-pptx and Pillow. The original and brand kit are never modified.
+The original PPTX supplies native objects and the established design. Explicit
+December content/layout passes update corresponding pages; the existing website
+sequence, personalized portraits and separate Cham scenario remain in place.
+Requires python-pptx and Pillow. Private originals and the brand kit are untouched.
 """
 from pathlib import Path
 import argparse, colorsys, zipfile, hashlib
@@ -360,17 +360,13 @@ from presentation_premium_story import apply as premium_story
 modernize_main(prs, kit)
 premium_intro(prs, kit)
 premium_story(prs, kit)
+# Latest supplied PDF supersedes content, not the established design.
+from presentation_december_content import apply as december_content
+from presentation_december_visuals import apply as december_visuals
+december_content(prs,kit)
+december_visuals(prs,kit)
 
-# Update agenda geometry to match the authorized sequence; its wording stays intact.
-agenda=S(prs.slides[1])
-slots={base:(agenda[base+3].left,agenda[base+3].top,agenda[base+3].width,agenda[base+3].height,
-             agenda[base+4].left,agenda[base+4].top,agenda[base+4].width,agenda[base+4].height)
-       for base in [32,37,42,47,52,57]}
-for old_base,new_base in [(32,32),(42,37),(47,42),(52,47),(37,52),(57,57)]:
- for offset,coords in [(3,slots[new_base][:4]),(4,slots[new_base][4:])]:
-  sh=agenda[old_base+offset]
-  sh.left,sh.top,sh.width,sh.height=coords
-  fmt(sh,23 if offset==3 else 17,offset==3,'ink' if offset==3 else 'muted')
+# The updated agenda already follows the retained source-content sequence.
 
 # Fit unchanged text to its box using real font metrics. No text truncation.
 fontdir=kit/'04_Fonts'
@@ -489,37 +485,8 @@ with zipfile.ZipFile(BytesIO(raw)) as zin,zipfile.ZipFile(buffer,'w',zipfile.ZIP
   if info.filename.endswith('.xml'):blob=project_text(blob.decode('utf-8')).encode('utf-8')
   zout.writestr(info,blob)
 args.out.write_bytes(buffer.getvalue())
-# Assert that all original slide-visible literals survive (z-order may change).
-ns={'a':'http://schemas.openxmlformats.org/drawingml/2006/main',
-    'p':'http://schemas.openxmlformats.org/presentationml/2006/main',
-    'r':'http://schemas.openxmlformats.org/officeDocument/2006/relationships'}
-def manifest_slides(package):
- import posixpath
- rels={r.get('Id'):posixpath.normpath(posixpath.join('ppt',r.get('Target')))
-       for r in ET.fromstring(package.read('ppt/_rels/presentation.xml.rels'))}
- manifest=ET.fromstring(package.read('ppt/presentation.xml'))
- return [rels[s.get('{'+ns['r']+'}id')] for s in manifest.xpath('./p:sldIdLst/p:sldId',namespaces=ns)]
-with zipfile.ZipFile(args.source) as original,zipfile.ZipFile(args.out) as final:
- source_slides=manifest_slides(original);output_slides=manifest_slides(final)
- assert len(output_slides)==len(PAGES),'Output must contain the revised deck and two finance supplements'
- for page,target_name in zip(PAGES,output_slides):
-  source_number=page['sourceNumber']
-  if source_number is None:continue
-  a=ET.fromstring(original.read(source_slides[source_number-1]));b=ET.fromstring(final.read(target_name))
-  for sh in a.xpath('//p:sp',namespaces=ns):
-   if sh.xpath('./p:nvSpPr/p:nvPr/p:ph[@type="sldNum"]',namespaces=ns):
-    for literal in sh.xpath('.//a:t',namespaces=ns):literal.text=str(page['number'])
-  if source_number==3:
-   number=a.xpath('//p:sp[p:nvSpPr/p:cNvPr[@id="39"]]//a:t',namespaces=ns)
-   assert len(number)==1 and number[0].text=='XX-XXX-XXX'
-   number[0].text='24-625-303'
-  expected=[project_text(t) for t in a.xpath('//a:t/text()',namespaces=ns)]
-  if source_number in (1,16):expected.append(str(page['number']))
-  if source_number==3:
-   assert expected.count('Bild')==4,'Expected four authorized photo labels'
-   expected=[t for t in expected if t!='Bild']
-  assert sorted(expected)==sorted(b.xpath('//a:t/text()',namespaces=ns)),f'Unexpected text change on source slide {source_number}'
-  assert (b.get('show')=='1' if source_number==8 else a.get('show')==b.get('show')),f'Unexpected hidden flag change on source slide {source_number}'
-print(f'Built {len(prs.slides)} editable pages: 17 numbered slides and 2 unnumbered finance sheets: {args.out}')
-print('Source text/hidden-status assertions passed with the explicit editorial exceptions.')
+# Independent PDF/native/transcript fidelity checks run after native export.
+assert len(prs.slides)==len(PAGES)
+assert all(s._element.get('show')!='0' for s in prs.slides)
+print(f'Built {len(prs.slides)} editable pages from the December PDF content update: {args.out}')
 for change in fit_changes:print('Font fit:',change)

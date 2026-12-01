@@ -1,0 +1,87 @@
+{
+  "2": {
+    "40": "Geschäftsmodell",
+    "41": "Ableitung aus der Theorie",
+    "45": "Marktanalyse",
+    "55": "Case Papieri (ZG)"
+  },
+  "3": {
+    "39": "24-625-303",
+    "46": "25-621-616",
+    "60": "25-607-953"
+  },
+  "4": {
+    "3": "Gruppe 1 - VoltoShare"
+  },
+  "5": {
+    "2": "Markt: Testgebiet Kanton Zug",
+    "34": "134’977",
+    "35": "Einwohner im Kanton Zug (Ende 2025, provisorisch)",
+    "37": "62’454",
+    "38": "Wohnungen im Kanton Zug (2024)",
+    "40": "64 %",
+    "41": "der Bevölkerung wohnt zur Miete, rund 40’000 Mietwohnungen (Schätzung)",
+    "43": "81’875",
+    "44": "Personenwagen im Kanton Zug (Sept. 2025)",
+    "46": "Warum der Kanton Zug als Testgebiet?",
+    "47": "Kaum Leerstand (0.4 %): Abo-Risiko für Vermieter minimal\nHöchster E-Auto-Anteil der Schweiz: rund 12 % statt 5.5 %",
+    "48": "Tiefer Strompreis: rund 21 Rp./kWh im Jahr 2027\nKompaktes Gebiet: kurze Wege für Pilotgebäude und Support",
+    "49": "Quellen: Kanton Zug, Strassenverkehrsamt Zug, siehe Anhang. Rund 40’000 = 62’454 × 64.1 % (eigene Schätzung, Mietanteil gilt für Personen)."
+  },
+  "6": {
+    "34": "Anteil reiner E-Autos",
+    "35": "Fahrzeugbestand, Schweiz",
+    "38": "5.5 %",
+    "39": "Fahrzeugbestand, Kanton Zug",
+    "42": "≈ 12 %",
+    "43": "Neuzulassungen 2025, Schweiz",
+    "46": "≈ 23 %",
+    "49": "≈ 9’800",
+    "50": "E-Autos fahren im Kanton Zug (rund 12 % von 81’875 Personenwagen)",
+    "52": "WWZ",
+    "53": "bietet mit «readyhome L» bereits Ladelösungen für Mehrfamilienhäuser. Wettbewerber und möglicher Partner.",
+    "54": "Quellen: Energie Reporter via Südostschweiz, BFS/ASTRA, Kanton Zug, WWZ (siehe Anhang). 9’800 = 12 % × 81’875 (eigene Rechnung)."
+  },
+  "7": {
+    "2": "Markt: Potenzial im Kanton Zug",
+    "35": "≈ 40’000 Mietwohnungen",
+    "36": "62’454 Wohnungen × 64.1 % Mietanteil",
+    "39": "≈ CHF 12 Mio",
+    "43": "≈ 12’000 Wohnungen",
+    "47": "≈ CHF 3.6 Mio",
+    "51": "≈ 360 Wohnungen",
+    "52": "6 Gebäude à 60 Wohnungen (Annahme: 3 % des erreichbaren Markts)",
+    "55": "≈ CHF 0.1 Mio",
+    "59": "Abo CHF 25 pro Wohnung und Monat\nAb 20 Wohneinheiten 30 % Garagenanteil\nMarktanteil nach 5 Jahren: 3 %\nAuf Phase 1 hin zu validieren",
+    "60": "Abo-Umsatz = Wohnungen × CHF 25 × 12 Monate. Annahmen sind Schätzungen des Teams, keine Statistik. Erweiterung auf die Deutschschweiz in Phase 2."
+  },
+  "9": {
+    "34": "Schema: Mehrfamilienhaus mit 20 Wohnungen, 15 PPs, 3 Wohnungen/VS Säule",
+    "76": "Jeder Ladepunkt misst den Verbrauch, per NFC-Chip oder App kann der Ladevorgang intelligent und batterieoptimal für die angedachte Dauer durchgeführt werden",
+    "79": "Intelligentes Auslastungsmanagement",
+    "80": "Voltoshare Verteilt Ladeleistung und macht Vorschläge zur gleichmässigen Parkplatzauslastung",
+    "84": "VoltoShare installiert, unterhält und aktualisiert die Hardware."
+  },
+  "10": {
+    "32": "Eine App für 3 Anspruchsgruppen",
+    "37": "Ladezeit in der App reservieren\nVerbrauch und Abrechnung jederzeit einsehen\nDynamischer Tarif, transparent ausgewiesen",
+    "42": "Nutzer hinzufügen und entfernen\nZugangskarten ausgeben\nReservierungen auf Missbrauch prüfen\nZusätzliche Mieteinnahmen nach Abzug des Abos",
+    "47": "Vorfinanzierung und Installation\nLastmanagement verteilt die Gebäudeleistung\nSoftwareupdates, Wartung und Support\nAbo und Strommarge decken den Betrieb"
+  },
+  "11": {
+    "38": "Ladezugang ohne eigene Wallbox, ohne Kauf und ohne Installation, unkompliziert und planbar",
+    "40": "Hardware, Software, Wartung und Support aus einer Hand. Einfacher Umgang und minimaler Aufwand im Betrieb",
+    "51": "Abo vom Vermieter\npro Wohnung und Monat für Infrastruktur und Plattform",
+    "52": "Strom vom Bewohner\nVerbrauch zum dynamischen Tarif plus kleiner Aufschlag"
+  },
+  "12": {
+    "2": "Case: Wohnkomplex in Cham, ZG (Papieri-Areal)",
+    "32": "Ausgangslage und zentrale Annahmen",
+    "76": "270\nWohnungen",
+    "77": "6\nLadepunkte",
+    "80": "Haushalte im Komplex mit E-Auto",
+    "81": "24",
+    "84": "6",
+    "100": "Quellen:"
+  }
+}
