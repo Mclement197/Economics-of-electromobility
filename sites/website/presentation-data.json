@@ -1,6 +1,6 @@
 {
   "title": "VoltoShare",
-  "revision": "b8e6ea48c41e",
+  "revision": "344ab685199c",
   "includedSourceSlides": [
     1,
     2,
@@ -63,7 +63,7 @@
       "pdfPage": 13,
       "title": "Finanzen: Weitere Annahmen",
       "hidden": false,
-      "image": "/assets/slides/finance-assumptions.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/finance-assumptions.png?v=344ab685199c",
       "text": [
         "Finanzen: Weitere Annahmen",
         "Cham/Papieri · Basiswerte für Liegenschaft, Nutzung, Preise und Betrieb",
@@ -113,7 +113,7 @@
       "pdfPage": 14,
       "title": "Finanzen: Berechnungsdetails",
       "hidden": false,
-      "image": "/assets/slides/finance-details.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/finance-details.png?v=344ab685199c",
       "text": [
         "Finanzen: Berechnungsdetails",
         "Cham/Papieri · Jahresrechnung, Entwicklung und Kapazität im Basisszenario",
@@ -177,7 +177,7 @@
       "pdfPage": 1,
       "title": "VoltoShare",
       "hidden": false,
-      "image": "/assets/slides/slide-01.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-01.png?v=344ab685199c",
       "text": [
         "VoltoShare",
         "Team VoltoShare: Mathis Clement, Cyrill Gasser, Robin Vinzenz Gasser, Joel Frei, Yannic David Schnell",
@@ -194,7 +194,7 @@
       "pdfPage": 2,
       "title": "Agenda",
       "hidden": false,
-      "image": "/assets/slides/slide-02.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-02.png?v=344ab685199c",
       "text": [
         "Agenda",
         "01",
@@ -230,7 +230,7 @@
       "pdfPage": 3,
       "title": "Das Voltoshare-Team",
       "hidden": false,
-      "image": "/assets/slides/slide-03.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-03.png?v=344ab685199c",
       "text": [
         "Das Voltoshare-Team",
         "Team VoltoShare",
@@ -263,7 +263,7 @@
       "pdfPage": 4,
       "title": "Grundidee & Geschäftsmodell",
       "hidden": false,
-      "image": "/assets/slides/slide-04.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-04.png?v=344ab685199c",
       "text": [
         "Grundidee & Geschäftsmodell",
         "Voltoshare unterstützt Mieter und Vermieter von Mehrfamilienhäusern bei der Installation von Ladeinfrastruktur indem sie die Hardware vorfinanziert, installiert und anschliessend eine monatliche Gebühr erhebt",
@@ -305,7 +305,7 @@
       "pdfPage": 5,
       "title": "Markt: Testgebiet Zug",
       "hidden": false,
-      "image": "/assets/slides/slide-05.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-05.png?v=344ab685199c",
       "text": [
         "Markt: Testgebiet Zug",
         "Warum Zug? Hohe E-Auto-Dichte und ein konkreter Pilotfall in Cham",
@@ -333,7 +333,7 @@
       "pdfPage": 6,
       "title": "Zug → Papieri: Vom Bedarf zum Ladezugang",
       "hidden": false,
-      "image": "/assets/slides/slide-06.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-06.png?v=344ab685199c",
       "text": [
         "Zug → Papieri: Vom Bedarf zum Ladezugang",
         "Regionaler E-Auto-Anteil als Näherung; Standortwerte bleiben zu validieren",
@@ -361,7 +361,7 @@
       "pdfPage": 7,
       "title": "Markt: Pilot und Skalierung im Kanton Zug",
       "hidden": false,
-      "image": "/assets/slides/slide-07.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-07.png?v=344ab685199c",
       "text": [
         "Markt: Pilot und Skalierung im Kanton Zug",
         "Bottom-up-Planung aus Papieri statt Abo-Umsatz über alle Wohnungen",
@@ -395,7 +395,7 @@
       "pdfPage": 8,
       "title": "Produkt: Die physische Komponente",
       "hidden": false,
-      "image": "/assets/slides/slide-08.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-08.png?v=344ab685199c",
       "text": [
         "Produkt: Die physische Komponente",
         "Geteilte Ladepunkte in der Garage",
@@ -439,7 +439,7 @@
       "pdfPage": 9,
       "title": "Produkt: Die Plattformkomponente",
       "hidden": false,
-      "image": "/assets/slides/slide-09.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-09.png?v=344ab685199c",
       "text": [
         "Produkt: Die Plattformkomponente",
         "Eine App für 3 Anspruchsgruppen",
@@ -469,7 +469,7 @@
       "pdfPage": 10,
       "title": "Produkt: Leistungsversprechen und Ertragsmodell",
       "hidden": false,
-      "image": "/assets/slides/slide-10.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-10.png?v=344ab685199c",
       "text": [
         "Produkt: Leistungsversprechen und Ertragsmodell",
         "Wer bekommt was, und wer bezahlt wen",
@@ -487,7 +487,7 @@
       "pdfPage": 11,
       "title": "Annahmen: Case Papieri, Cham",
       "hidden": false,
-      "image": "/assets/slides/slide-11.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-11.png?v=344ab685199c",
       "text": [
         "Annahmen: Case Papieri, Cham",
         "270 Wohnungen · 70 % mit Parkplatz · 12 % mit E-Auto · Planfall für sechs Ladepunkte",
@@ -519,7 +519,7 @@
       "pdfPage": 12,
       "title": "Wirtschaftlichkeit im Case Papieri",
       "hidden": false,
-      "image": "/assets/slides/slide-12.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-12.png?v=344ab685199c",
       "text": [
         "Wirtschaftlichkeit im Case Papieri",
         "Cham/Papieri · 270 Wohnungen · 24 E-Auto-Haushalte · 6 geteilte Wallboxen",
@@ -590,7 +590,7 @@
       "pdfPage": 15,
       "title": "Case Papieri: Wer profitiert?",
       "hidden": false,
-      "image": "/assets/slides/slide-13.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-13.png?v=344ab685199c",
       "text": [
         "Case Papieri: Wer profitiert?",
         "Nur Haushalte mit Ladezugang zahlen Mehrmiete · transparenter Vergleich der Gesamtkosten",
@@ -624,7 +624,7 @@
       "pdfPage": 16,
       "title": "Roadmap",
       "hidden": false,
-      "image": "/assets/slides/slide-14.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-14.png?v=344ab685199c",
       "text": [
         "Roadmap",
         "Zeitliche Planung zur Entwicklung von Voltoshare",
@@ -671,7 +671,7 @@
       "pdfPage": 17,
       "title": "Q&A",
       "hidden": false,
-      "image": "/assets/slides/slide-15.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-15.png?v=344ab685199c",
       "text": [
         "Q&A",
         "Vielen Dank für Ihre Aufmerksamkeit",
@@ -689,7 +689,7 @@
       "pdfPage": 18,
       "title": "Anhang: Quellen und Annahmen",
       "hidden": false,
-      "image": "/assets/slides/slide-16.png?v=b8e6ea48c41e",
+      "image": "/assets/slides/slide-16.png?v=344ab685199c",
       "text": [
         "Anhang: Quellen und Annahmen",
         "Zug / Papieri · Quellen aus dem bereitgestellten HTML-Rechner; keine neuen Tarifangebote",
