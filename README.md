@@ -155,3 +155,14 @@ recomposed around the project's warm-white and forest-green brand system, with
 stronger typography and distinct slide layouts. Content and the 17-step / 19-page
 structure remain unchanged. See [the brand-led release](docs/PRESENTATION_BRAND_REFRESH_2026-12-01.md)
 for the editable-object design pass and independent content-preservation checks.
+
+## Content simplification and Papieri demo — 3 December 2026
+
+The homepage no longer contains the process/resident-journey section, three
+platform-role cards, or load-management explanation. The business-model summary
+and page now use the selected slide-4 matrix choices and slide-10 payment flows,
+with the existing optional calculator retained. The demo property and its
+invoice labels are Papieri; existing records are migrated without reseeding.
+Slide 10 is image-only, with the original infographic enlarged on warm white;
+PDF, PowerPoint, and website artwork share the same render. See
+[release verification](docs/CONTENT_SIMPLIFICATION_2026-12-03.md).

@@ -2,7 +2,7 @@
 """Independent exact-content guard for the December design-only revision.
 
 The source is the frozen, already-approved December presentation, not the older
-November template. Only styling and geometry may change. Reads OOXML directly
+November template. Only styling/geometry and the authorized image-only page-10 removal may change. Reads OOXML directly
 with the standard library; no authoring helpers or content exceptions imported.
 """
 import argparse
@@ -277,6 +277,22 @@ def main():
         check(len(rendered) == len(source.slides) == len(baseline_rendered), 'Native PDF and frozen baseline must contain 19 pages')
     for number, (source_part, output_part) in enumerate(zip(source.slides, output.slides), 1):
         before, after = source.slide(source_part), output.slide(output_part)
+        if number == 10:
+            # Explicit 3 December request: original infographic only, no surrounding
+            # copy/footer/logo. Independent hash binds this to the supplied asset.
+            diagram_hash = hashlib.sha256((ROOT / 'design/presentation-assets/december-2026/revenue-model.jpg').read_bytes()).hexdigest()
+            check(before['pictures'][diagram_hash] == 1, 'Page 10: baseline contains the supplied revenue diagram')
+            check(after['pictures'] == Counter({diagram_hash: 1}), 'Page 10: only the unchanged revenue diagram remains')
+            before['pictures'] = Counter({diagram_hash: 1})
+            for field in ('literal_runs', 'text_frames', 'transcript'):
+                before[field] = Counter()
+            node = output.xml(output_part)
+            pic = node.find('.//p:pic', NS)
+            transform = pic.find('p:spPr/a:xfrm', NS) if pic is not None else None
+            check(transform is not None and int(transform.find('a:ext', NS).get('cx')) >= 10972800,
+                  'Page 10: diagram is enlarged to at least 12 inches')
+            if not args.pptx_only:
+                check(not rendered[9].strip(), 'Page 10: no surrounding selectable PDF text remains')
         for key in ('literal_runs', 'text_frames', 'tables', 'notes', 'charts', 'hidden_attribute'):
             same = before[key] == after[key]
             detail = ''
@@ -318,7 +334,7 @@ def main():
         print('\n'.join('  - ' + failure for failure in failures))
         return 1
     print(f'PASS: {checks} exact design-only fidelity checks; {len(output.slides)} pages in unchanged order; '
-          'all text, paragraphs, tables, notes, chart data/workbooks, hidden flags and original pictures preserved.')
+          'content preserved except explicitly authorized page-10 surrounding-copy/footer removal.')
     if manifest is not None:
         print('Browser transcript/data/notes and 19-page PDF selectable-text coverage also verified; visual review remains required.')
     print('Frozen baseline SHA-256: ' + source_hash)

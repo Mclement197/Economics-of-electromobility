@@ -6,7 +6,7 @@ Mathis requested a more recognisable Papieri parking layout, all spaces (ordinar
 
 **The actual Papieri plan has not been supplied.** Official public sources identify Parking A and B but do not establish floor counts, numbered spaces, geometry or charger positions. The user has been asked which facility (A/B/both) and for its detailed floorplans. Do not equate Parking A/B with floors or invent the actual plan.
 
-Until a verified plan arrives, the deployed app retains its existing **20-space Lindenhof fictional demo**, all assigned to the default UG1. No fictional Papieri floors or additional real-site spaces are silently added. The architecture is explicitly labelled **“Illustrative layout · not a surveyed floor plan.”** Multi-floor behavior is verified with a disposable second-floor fixture only.
+Until a verified plan arrives, the deployed app retains its existing **20-space fictional demo**, renamed **Papieri (demo)** at Mathis's request on 3 December 2026, all assigned to the default UG1. No fictional Papieri floors or additional real-site spaces are silently added. The architecture is explicitly labelled **“Illustrative layout · not a surveyed floor plan.”** Multi-floor behavior is verified with a disposable second-floor fixture only.
 
 Official reference pages:
 

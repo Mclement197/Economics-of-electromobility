@@ -230,20 +230,22 @@ def apply(prs,kit):
         text(d,body,7.77,y+.14,4.65,1.13,14,INK)
         for p in d[body].text_frame.paragraphs:p.space_after=Pt(0)
 
-    # 10 — Wide revenue diagram, with value propositions in the lower band.
+    # 10 — User-authorized image-only composition (3 December 2026).
+    # Template source 11 = displayed slide 10 = native PDF page 10.
+    # Remove all surrounding copy, running furniture and panels, retaining the
+    # original infographic bytes and its accessibility transcript in the notes.
     s=prs.slides[9];d={sh.shape_id:sh for sh in s.shapes}
-    panel(s,.65,1.96,7.80,3.01,WHITE,True)
-    text(d,42,.86,2.11,7.30,.37,22,GREEN,True)
-    box(d[55],1.50,2.65,5.91,2.15)
-    panel(s,8.75,1.96,3.93,3.01,TINT,True)
-    text(d,51,8.97,2.18,3.49,.96,18,INK,True)
-    text(d,52,8.97,3.40,3.49,1.18,18,INK,True)
-    text(d,34,.65,5.18,12.03,.35,22,INK,True)
-    for j,(head,body) in enumerate([(35,36),(37,38),(39,40)]):
-        x=.65+j*4.10
-        text(d,head,x,5.76,3.83,.28,16,GREEN,True)
-        text(d,body,x,6.08,3.83,.55,12.5,MUTED)
-    text(d,54,.65,6.72,12.03,.20,10,MUTED)
+    picture=d[55]
+    for sh in list(s.shapes):
+        if sh is not picture and sh.element is not picture.element:
+            sh.element.getparent().remove(sh.element)
+    base=panel(s,0,0,13.333333,7.5,PAPER);base.name='Brand canvas base'
+    picture.crop_left=picture.crop_right=picture.crop_top=picture.crop_bottom=0
+    width=12.03
+    image_width,image_height=picture.image.size
+    height=width*image_height/image_width
+    box(picture,.65,(7.5-height)/2,width,height)
+    front(s,picture)
 
     # 11 — Building illustration becomes a compact left-hand evidence card.
     s=prs.slides[10];d={sh.shape_id:sh for sh in s.shapes}

@@ -30,7 +30,7 @@ class Command(BaseCommand):
         names=['alex','sam','jordan','taylor']
         User=get_user_model()
         if options['reset']:
-            if Property.objects.exclude(name='Lindenhof (demo)').exists() or User.objects.exclude(username__in=names).exists():
+            if Property.objects.exclude(name='Papieri (demo)').exists() or User.objects.exclude(username__in=names).exists():
                 raise CommandError('Reset refused: this database contains records outside the known demo dataset. Use a fresh isolated demo database.')
             for model in [InvoiceLine,Invoice,BookingMutation,ChargingSession,Reservation,Invitation,Membership,Vehicle,Tariff,Charger,Bay,Household,Property]:
                 model.objects.all().delete()
@@ -41,7 +41,7 @@ class Command(BaseCommand):
         zone=ZoneInfo('Europe/Zurich')
         at=parse_local(options['date'],'Europe/Zurich') if options['date'] else timezone.now()
         now=at.astimezone(zone)
-        property=Property.objects.create(name='Lindenhof (demo)')
+        property=Property.objects.create(name='Papieri (demo)')
         main=Household.objects.create(property=property,name='Alex & Sam',apartment='A-12')
         other=Household.objects.create(property=property,name='Jordan household',apartment='A-07')
         users={}

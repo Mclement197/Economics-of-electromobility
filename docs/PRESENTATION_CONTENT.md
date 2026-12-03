@@ -1,3 +1,14 @@
+# Image-only slide 10 — 3 December 2026
+
+Mathis explicitly authorized removing **all text around the revenue infographic**
+and making the image larger on a light canvas. Mapping: original template slide
+**11**, displayed website slide **10**, physical PDF/PowerPoint page **10**.
+The source image and its notes/alt transcript remain unchanged. The slide has no
+visible title, surrounding copy, logo or footer number; navigation still counts
+it as slide 10. All other pages retain their existing content/order. The final
+brand pass applies this scoped exception; the independent design-fidelity check
+allows only these removals, not changes to any other slide.
+
 # Current design — 1 December 2026
 
 The approved December content below is unchanged. Mathis rejected the earlier

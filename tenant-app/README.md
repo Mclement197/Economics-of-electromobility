@@ -144,3 +144,11 @@ Demo cookies are secure and HttpOnly for sessions, CSRF protected with SameSite=
 The parking tab now has an architectural, clickable garage view, cross-floor space search, zoom/list modes and ordinary-space as well as charger reservations. Bay/floor metadata and the historical-reservation backfill are in migration0002. API clients may send `bay_id` or legacy `charger_id`; an ordinary parking booking never creates energy or a bill. See [parking map boundary and implementation](../docs/PARKING_MAP.md).
 
 The deployed20-space fictional layout is not claimed as the real Papieri garage. Parking A/B selection and authoritative numbered floorplans remain pending; do not invent Papieri geometry or floor counts. Multi-floor tests use an isolated test fixture, not additional public spaces.
+
+## Demo location rename — 3 December 2026
+
+At Mathis's request, the demo location is now **Papieri (demo)**. Migration0003
+renames the existing fictional property and the location label on its sample
+invoices without resetting users, households, reservations, sessions or billing.
+New demo seeds use the same name. The 20-space illustrative layout, fixtures and
+financial values are unchanged; this rename does not establish a real site plan.
