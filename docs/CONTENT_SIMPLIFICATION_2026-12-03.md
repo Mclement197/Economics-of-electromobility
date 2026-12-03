@@ -52,3 +52,31 @@ Final integration and public-delivery results are recorded below.
 - Website rollback: `~/.local/state/voltoshare/releases/website-20261203T200942073941Z`.
   App DB backup: `~/.local/state/voltoshare/backups/voltoshare-20261203T200619097656Z.sqlite3`.
   App's rename migration is reversible. No DNS/tunnel changes.
+
+## Follow-up: native slide 10 with standard header/footer
+
+Mathis clarified that the standard slide chrome should remain and requested a
+native design rather than a single picture. This supersedes the image-only
+composition documented above. The original title/subtitle, footer rule, logo,
+label and page number are restored. `presentation_revenue_diagram.py` builds
+editable text boxes, four payment/value arrows and the forest-green operator
+panel with the supplied white logo. The original revenue image remains in the
+source assets but is not embedded on the revised slide.
+
+Verification: 325 independent fidelity checks passed, including exact diagram
+labels, selectable PDF text, accessible reading content, preserved notes and
+header/footer geometry matching slide 9. All 18 other native page XMLs and PNG
+renders are byte-identical to the preceding release. Parent and independent
+reviewer inspected the native render: no clipping, overlap or arrow-direction
+errors. Staging browser checks passed at 360/768/1440px. No website copy, app or
+financial calculation changes in this follow-up.
+
+Revision: `3786e2accbef`. Website rollback:
+`~/.local/state/voltoshare/releases/website-20261203T202311126141Z`.
+
+Public delivery verified after a transient origin timeout/HTTP502 cleared without
+service or tunnel changes. Public browser rendered the current slide10, verified
+its reading-mode labels and 360/768/1440px layouts. Public manifest/PDF/PPTX all
+match the verified release byte-for-byte. PDF SHA-256:
+`2f0cfbce2a1bc12a51fcf37a833566ab77978d91d854f35d23232d4ea56d348f`;
+PPTX SHA-256: `3786e2accbef5c74ac4c179ad5ceb4fdfd76360b4146f8b2d5e372558be4b8bb`.

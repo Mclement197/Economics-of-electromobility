@@ -2,8 +2,9 @@
 """Independent exact-content guard for the December design-only revision.
 
 The source is the frozen, already-approved December presentation, not the older
-November template. Only styling/geometry and the authorized image-only page-10 removal may change. Reads OOXML directly
-with the standard library; no authoring helpers or content exceptions imported.
+November template. Only styling/geometry and the authorized native page-10
+diagram reconstruction may change. Reads OOXML directly with the standard
+library; no authoring helpers or content exceptions imported.
 """
 import argparse
 from collections import Counter
@@ -278,21 +279,53 @@ def main():
     for number, (source_part, output_part) in enumerate(zip(source.slides, output.slides), 1):
         before, after = source.slide(source_part), output.slide(output_part)
         if number == 10:
-            # Explicit 3 December request: original infographic only, no surrounding
-            # copy/footer/logo. Independent hash binds this to the supplied asset.
+            # Explicit follow-up: rebuild the image as editable diagram objects and
+            # restore the shared header/footer. Keep this contract independent of
+            # the authoring module so omissions cannot approve themselves.
+            expected_frames = [
+                'Produkt: Leistungsversprechen und Ertragsmodell',
+                'Wer bekommt was, und wer bezahlt wen', 'VoltoShare', '10',
+                'Vermieter', 'Infrastruktur & Mieteinnahmen',
+                'Abo / Monatliche Grundgebühr',
+                'Infrastruktur & Plattform,\npro Wohnung',
+                'Zusätzliche Mieteinnahmen',
+                'Wertschöpfung,\n(0/geringe Investition)',
+                'Bewohner', 'Laden & Nutzung', 'Zahlung Strombezug',
+                'Dynamischer Tarif\n+ kleiner Aufschlag',
+                'Zugang zu Ladeinfrastruktur',
+                'Laden ohne eigene Wallbox,\nkein Kauf',
+                'Betreiber & Plattform', 'Hardware & Software', 'Wartung & Support',
+            ]
+            before['text_frames'] = before['transcript'] = Counter(expected_frames)
+            before['literal_runs'] = Counter(line for frame in expected_frames for line in frame.split('\n'))
             diagram_hash = hashlib.sha256((ROOT / 'design/presentation-assets/december-2026/revenue-model.jpg').read_bytes()).hexdigest()
+            white_logo_hash = hashlib.sha256((ROOT / 'design/brand-kit/02_Logos/voltoshare-logo-white.png').read_bytes()).hexdigest()
             check(before['pictures'][diagram_hash] == 1, 'Page 10: baseline contains the supplied revenue diagram')
-            check(after['pictures'] == Counter({diagram_hash: 1}), 'Page 10: only the unchanged revenue diagram remains')
-            before['pictures'] = Counter({diagram_hash: 1})
-            for field in ('literal_runs', 'text_frames', 'transcript'):
-                before[field] = Counter()
+            del before['pictures'][diagram_hash]
+            before['pictures'][white_logo_hash] += 1
+            check(after['pictures'][diagram_hash] == 0, 'Page 10: flattened revenue image must be replaced by native objects')
+            check(after['pictures'][white_logo_hash] == 1, 'Page 10: center uses the supplied white logo')
+            check(set(after['pictures']).issubset(before['pictures']), 'Page 10: only approved brand logos may remain raster')
+
+            def furniture_geometry(node, name):
+                for shape in node.findall('.//p:sp', NS) + node.findall('.//p:pic', NS):
+                    identity = shape.find('p:nvSpPr/p:cNvPr', NS)
+                    if identity is None:
+                        identity = shape.find('p:nvPicPr/p:cNvPr', NS)
+                    if identity is not None and identity.get('name') == name:
+                        transform = shape.find('p:spPr/a:xfrm', NS)
+                        if transform is not None:
+                            return tuple((child.tag, tuple(sorted(child.attrib.items()))) for child in transform)
+                return None
+
             node = output.xml(output_part)
-            pic = node.find('.//p:pic', NS)
-            transform = pic.find('p:spPr/a:xfrm', NS) if pic is not None else None
-            check(transform is not None and int(transform.find('a:ext', NS).get('cx')) >= 10972800,
-                  'Page 10: diagram is enlarged to at least 12 inches')
-            if not args.pptx_only:
-                check(not rendered[9].strip(), 'Page 10: no surrounding selectable PDF text remains')
+            adjacent = output.xml(output.slides[8])
+            for name in ('Presentation title', 'Presentation subtitle',
+                         'Presentation page number', 'Presentation footer logo',
+                         'Presentation footer rule'):
+                actual = furniture_geometry(node, name)
+                check(actual is not None and actual == furniture_geometry(adjacent, name),
+                      'Page 10: standard header/footer geometry differs from page 9: ' + name)
         for key in ('literal_runs', 'text_frames', 'tables', 'notes', 'charts', 'hidden_attribute'):
             same = before[key] == after[key]
             detail = ''
@@ -326,7 +359,8 @@ def main():
                 # Baseline page 19 already lacks one literal hyphen in Poppler's
                 # extracted text. Do not make redesign fix source-render quirks.
                 # Calculate, rather than broaden, that baseline-only allowance.
-                expected -= expected - glyphs(baseline_rendered[number - 1])
+                if number != 10:
+                    expected -= expected - glyphs(baseline_rendered[number - 1])
                 missing = expected - glyphs(rendered[number - 1])
                 check(not missing, f'Page {number}: PDF loses selectable source glyphs: {dict(missing)}')
     if failures:
@@ -334,7 +368,7 @@ def main():
         print('\n'.join('  - ' + failure for failure in failures))
         return 1
     print(f'PASS: {checks} exact design-only fidelity checks; {len(output.slides)} pages in unchanged order; '
-          'content preserved except explicitly authorized page-10 surrounding-copy/footer removal.')
+          'content preserved except explicitly authorized native page-10 diagram reconstruction.')
     if manifest is not None:
         print('Browser transcript/data/notes and 19-page PDF selectable-text coverage also verified; visual review remains required.')
     print('Frozen baseline SHA-256: ' + source_hash)

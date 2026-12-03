@@ -230,22 +230,15 @@ def apply(prs,kit):
         text(d,body,7.77,y+.14,4.65,1.13,14,INK)
         for p in d[body].text_frame.paragraphs:p.space_after=Pt(0)
 
-    # 10 — User-authorized image-only composition (3 December 2026).
-    # Template source 11 = displayed slide 10 = native PDF page 10.
-    # Remove all surrounding copy, running furniture and panels, retaining the
-    # original infographic bytes and its accessibility transcript in the notes.
-    s=prs.slides[9];d={sh.shape_id:sh for sh in s.shapes}
-    picture=d[55]
+    # 10 — Native revenue diagram with the standard deck header and footer.
+    # User follow-up supersedes the earlier image-only composition. Keep the
+    # common running furniture; replace only the old infographic and body copy.
+    s=prs.slides[9]
     for sh in list(s.shapes):
-        if sh is not picture and sh.element is not picture.element:
+        if sh.shape_id in {34,35,36,37,38,39,40,42,51,52,54,55}:
             sh.element.getparent().remove(sh.element)
-    base=panel(s,0,0,13.333333,7.5,PAPER);base.name='Brand canvas base'
-    picture.crop_left=picture.crop_right=picture.crop_top=picture.crop_bottom=0
-    width=12.03
-    image_width,image_height=picture.image.size
-    height=width*image_height/image_width
-    box(picture,.65,(7.5-height)/2,width,height)
-    front(s,picture)
+    from presentation_revenue_diagram import draw
+    draw(s,kit)
 
     # 11 — Building illustration becomes a compact left-hand evidence card.
     s=prs.slides[10];d={sh.shape_id:sh for sh in s.shapes}

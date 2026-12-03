@@ -1,3 +1,19 @@
+# Native diagram with standard chrome — 3 December 2026 follow-up
+
+Mathis clarified that slide 10 should keep the standard header/footer and that
+the diagram should be designed into the slide rather than displayed as a single
+picture. This supersedes the image-only exception below. Original template slide
+11 remains displayed slide 10 / PDF page 10. Restore its original title, subtitle,
+footer label, logo, rule and number. Replace the dark revenue JPEG with editable
+native text boxes, four directional arrows and a forest-green operator panel
+using the supplied white logo. Diagram labels follow the supplied image/notes;
+previously removed surrounding benefit paragraphs stay removed. The original
+image stays untouched in the design assets and source files. Notes remain exact.
+
+The generator is `scripts/presentation_revenue_diagram.py`, called by the final
+brand pass. The independent fidelity gate checks the exact authorized diagram
+labels and header/footer, and preserves all other pages against the frozen source.
+
 # Image-only slide 10 — 3 December 2026
 
 Mathis explicitly authorized removing **all text around the revenue infographic**

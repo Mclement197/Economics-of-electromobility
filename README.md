@@ -163,6 +163,7 @@ platform-role cards, or load-management explanation. The business-model summary
 and page now use the selected slide-4 matrix choices and slide-10 payment flows,
 with the existing optional calculator retained. The demo property and its
 invoice labels are Papieri; existing records are migrated without reseeding.
-Slide 10 is image-only, with the original infographic enlarged on warm white;
+Slide 10 now uses an editable native payment-flow diagram on warm white, with
+the standard presentation header/footer restored following Mathis’s clarification.
 PDF, PowerPoint, and website artwork share the same render. See
 [release verification](docs/CONTENT_SIMPLIFICATION_2026-12-03.md).

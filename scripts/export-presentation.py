@@ -47,7 +47,7 @@ for page,s in zip(PAGES,prs.slides):
    charts.append({'title':chart.chart_title.text_frame.text if chart.has_title and chart.chart_title.has_text_frame else '', 'categories':[str(c.label) for c in chart.plots[0].categories], 'series':[{'name':x.name,'values':list(x.values)} for x in chart.series]})
  title=s.shapes.title.text if s.shapes.title and s.shapes.title.text.strip() else next((t for t in texts if t.strip() and t!='VoltoShare' and not t.strip().isdigit()),'VoltoShare')
  if page['number']==1:title='VoltoShare'
- # Image-only slide retains a meaningful navigation/accessibility label.
+ # Keep the revenue diagram navigation label stable across layout revisions.
  if page['number']==10:title='Produkt: Leistungsversprechen und Ertragsmodell'
  if page['kind']=='finance':title='Finanzen: Cham'
  i=page['number'];native=page['pdfPage']
