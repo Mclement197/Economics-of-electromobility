@@ -1,5 +1,9 @@
 # Current Zug/Papieri revision — 3 December 2026
 
+Q&A (slide 15) now includes the website QR code. See the
+[QR addition](docs/PRESENTATION_QR_2026-12-03.md); this is the only change to the
+alignment-reviewed deck. Current presentation revision: `39de306dbd29`.
+
 The active deck now has **16 numbered slides / 18 export pages**, with one
 consistent Papieri case. Former slide12 was removed; finance is now slide12.
 Slides4 and8–10 await the referenced updated PowerPoint/Robin material.

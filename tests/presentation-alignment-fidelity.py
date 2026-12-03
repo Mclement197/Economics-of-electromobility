@@ -33,7 +33,16 @@ def inventory(slide):
 
 eq(len(before.slides),18,'baseline pages');eq(len(after.slides),18,'output pages')
 for i,(old,new,page) in enumerate(zip(before.slides,after.slides,PAGES),1):
- for label,x,y in zip(['all text frames','picture bytes and occurrence counts','table cells','all chart data','notes','visibility','external links'],inventory(old),inventory(new)):eq(x,y,f'{i}: {label}')
+ old_inventory,new_inventory=inventory(old),inventory(new)
+ # Explicit 3 December follow-up: one website QR picture on Q&A only.
+ if page['sourceNumber']==16:
+  asset=(ROOT/'design/presentation-assets/qr/website.png').read_bytes()
+  qr=[sh for sh in new.shapes if sh.name=='Q&A website QR code']
+  eq(len(qr),1,'one authorized Q&A QR picture')
+  eq(qr[0].image.blob,asset,'exact QR asset')
+  eq((qr[0].left,qr[0].top,qr[0].width,qr[0].height),tuple(map(Inches,(.65,4.5,2.1,2.1))),'QR bounds')
+  new_inventory[1].subtract({hashlib.sha256(asset).hexdigest():1})
+ for label,x,y in zip(['all text frames','picture bytes and occurrence counts','table cells','all chart data','notes','visibility','external links'],old_inventory,new_inventory):eq(x,y,f'{i}: {label}')
  for sh in new.shapes:
   if sh.name=='Presentation title':eq((sh.left,sh.top,sh.width,sh.height),tuple(map(Inches,(.65,.55,12.03,.82))),f'{i} title grid')
   if sh.name=='Presentation subtitle':eq((sh.left,sh.top),tuple(map(Inches,(.65,1.43))),f'{i} subtitle grid')
@@ -56,4 +65,4 @@ for item in [*manifest['slides'],*manifest['supplementPages']]:
   if sh.has_text_frame and sh.text.strip():expected.append(sh.text)
   if sh.has_table:expected.extend(' · '.join(c.text for c in row.cells) for row in sh.table.rows)
  eq(item['text'],expected,f"transcript {item['pdfPage']}")
-print(f'PASS {checks} alignment content/geometry checks; zero text, image, data or note differences')
+print(f'PASS {checks} alignment content/geometry checks; only the authorized Q&A QR image added')

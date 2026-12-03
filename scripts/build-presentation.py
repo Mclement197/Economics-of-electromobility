@@ -451,6 +451,8 @@ from presentation_papieri_revision import apply as apply_papieri_revision
 apply_papieri_revision(prs,kit)
 from presentation_alignment import apply as apply_alignment
 apply_alignment(prs)
+from presentation_qa_qr import apply as apply_qa_qr
+apply_qa_qr(prs)
 from presentation_structure import PAGES, SOURCE_ORDER
 
 args.out.parent.mkdir(parents=True,exist_ok=True);prs.save(args.out)
