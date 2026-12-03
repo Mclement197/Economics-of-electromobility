@@ -99,3 +99,16 @@ body.deck-is-presenting{container-type:normal!important;overflow:hidden}
  .deck{border:0;border-radius:0}.deck-stage{position:relative;width:1280px!important;height:720px!important;margin:0!important;break-after:page}.deck-stage:last-child{break-after:auto}
  .deck-lab,.deck-finance-cue,.deck-toolbar,.deck-controls,.deck-utility,.deck-overview,.deck-downloads,.deck-notes{display:none!important}
 }
+
+/* Keep navigation off artwork on ordinary tablet/mobile pages, and provide
+   readable finance content rather than requiring tiny scaled controls. */
+.deck-mobile-finance{display:none}
+@media(max-width:1024px){
+ .deck:not(.deck-expanded) .deck-canvas{margin-bottom:44px;overflow:visible}
+ .deck:not(.deck-expanded) .deck-controls{right:4px;bottom:-44px}
+ .deck:not(.deck-expanded) .deck-controls svg{transform:none}
+ .deck-live-active:not(.deck-expanded) .deck-utility{display:flex!important}
+ .deck-live-active:not(.deck-expanded) .deck-reading:not([hidden]){display:block!important}
+ .deck-live-active:not(.deck-expanded) .deck-mobile-finance{display:block;padding:16px 20px;background:#EAF0EB}
+ .deck-mobile-finance a{display:flex;align-items:center;min-height:44px;color:#28563B;font-size:16px;font-weight:700;text-decoration:underline}
+}

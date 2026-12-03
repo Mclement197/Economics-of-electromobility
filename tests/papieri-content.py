@@ -22,10 +22,6 @@ for p,s in zip(PAGES,prs.slides):
  assert numbers==([] if p['number'] is None else [str(p['number'])]),(p,numbers)
 original=ROOT/'design/presentation-assets/december-2026/revenue-model.jpg'
 assert any(sh.shape_type==13 and sh.image.blob==original.read_bytes() for sh in slides[11].shapes)
-# Previous untouched slide XML must be exact; affected footers are elsewhere.
-baseline=Path('/tmp/volto-papieri-before/VoltoShare-Praesentation.pptx')
-if baseline.exists():
- old=Presentation(baseline)
- for n in [1,2,3,4,8,9,10]:
-  assert prs.slides[n-1].element.xml==old.slides[n-1].element.xml,('Unexpected edit',n)
-print('Papieri content, numbering, exact preserved slides and image checks passed')
+# The later alignment-only revision authorizes cosmetic edits on all pages.
+# Exact text/media/data fidelity is now enforced by presentation-alignment-fidelity.py.
+print('Papieri content, numbering and exact original-image checks passed')

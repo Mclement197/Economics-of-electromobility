@@ -449,6 +449,8 @@ apply_design_refresh(prs,kit)
 # Authorized content revision runs after legacy source-indexed design passes.
 from presentation_papieri_revision import apply as apply_papieri_revision
 apply_papieri_revision(prs,kit)
+from presentation_alignment import apply as apply_alignment
+apply_alignment(prs)
 from presentation_structure import PAGES, SOURCE_ORDER
 
 args.out.parent.mkdir(parents=True,exist_ok=True);prs.save(args.out)

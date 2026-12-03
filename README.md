@@ -176,3 +176,13 @@ enlarged within the standard presentation header/footer. Mathis explicitly
 preferred exact artwork over the subsequent native reinterpretation.
 PDF, PowerPoint, and website artwork share the same render. See
 [release verification](docs/CONTENT_SIMPLIFICATION_2026-12-03.md).
+
+
+## Full-deck alignment review — 3 December 2026
+
+All 16 slides and both finance supplements received a content-preserving alignment
+pass: shared text baselines, table/cell padding, bullet indentation, card spacing,
+chart captions and footers. Tablet/mobile navigation no longer overlays slide
+numbers, and a readable finance alternative is exposed. Matching editable PPTX,
+native PDF and browser artwork use revision `344ab685199c`. See the
+[review and verification record](docs/PRESENTATION_ALIGNMENT_2026-12-03.md).
