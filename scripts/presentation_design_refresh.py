@@ -230,15 +230,18 @@ def apply(prs,kit):
         text(d,body,7.77,y+.14,4.65,1.13,14,INK)
         for p in d[body].text_frame.paragraphs:p.space_after=Pt(0)
 
-    # 10 — Native revenue diagram with the standard deck header and footer.
-    # User follow-up supersedes the earlier image-only composition. Keep the
-    # common running furniture; replace only the old infographic and body copy.
-    s=prs.slides[9]
+    # 10 — Exact original diagram, following the user's visual correction.
+    # Preserve every source pixel/icon/arrow; keep standard deck chrome and
+    # remove only the redundant body copy around the enlarged infographic.
+    s=prs.slides[9];d={sh.shape_id:sh for sh in s.shapes}
     for sh in list(s.shapes):
-        if sh.shape_id in {34,35,36,37,38,39,40,42,51,52,54,55}:
+        if sh.shape_id in {34,35,36,37,38,39,40,42,51,52,54}:
             sh.element.getparent().remove(sh.element)
-    from presentation_revenue_diagram import draw
-    draw(s,kit)
+    picture=d[55]
+    picture.crop_left=picture.crop_right=picture.crop_top=picture.crop_bottom=0
+    iw,ih=picture.image.size
+    box(picture,.65,2.05,12.03,12.03*ih/iw)
+    front(s,picture)
 
     # 11 — Building illustration becomes a compact left-hand evidence card.
     s=prs.slides[10];d={sh.shape_id:sh for sh in s.shapes}

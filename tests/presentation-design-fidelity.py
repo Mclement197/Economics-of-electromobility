@@ -2,8 +2,8 @@
 """Independent exact-content guard for the December design-only revision.
 
 The source is the frozen, already-approved December presentation, not the older
-November template. Only styling/geometry and the authorized native page-10
-diagram reconstruction may change. Reads OOXML directly with the standard
+November template. Only styling/geometry and the authorized page-10 surrounding
+copy removal may change; its supplied diagram must remain exact. Reads OOXML directly with the standard
 library; no authoring helpers or content exceptions imported.
 """
 import argparse
@@ -279,33 +279,51 @@ def main():
     for number, (source_part, output_part) in enumerate(zip(source.slides, output.slides), 1):
         before, after = source.slide(source_part), output.slide(output_part)
         if number == 10:
-            # Explicit follow-up: rebuild the image as editable diagram objects and
-            # restore the shared header/footer. Keep this contract independent of
-            # the authoring module so omissions cannot approve themselves.
+            # Latest correction: exact supplied diagram, including its icons and
+            # styling, framed by the standard header/footer. Keep this contract
+            # independent of the authoring implementation.
             expected_frames = [
                 'Produkt: Leistungsversprechen und Ertragsmodell',
                 'Wer bekommt was, und wer bezahlt wen', 'VoltoShare', '10',
-                'Vermieter', 'Infrastruktur & Mieteinnahmen',
-                'Abo / Monatliche Grundgebühr',
-                'Infrastruktur & Plattform,\npro Wohnung',
-                'Zusätzliche Mieteinnahmen',
-                'Wertschöpfung,\n(0/geringe Investition)',
-                'Bewohner', 'Laden & Nutzung', 'Zahlung Strombezug',
-                'Dynamischer Tarif\n+ kleiner Aufschlag',
-                'Zugang zu Ladeinfrastruktur',
-                'Laden ohne eigene Wallbox,\nkein Kauf',
-                'Betreiber & Plattform', 'Hardware & Software', 'Wartung & Support',
             ]
             before['text_frames'] = before['transcript'] = Counter(expected_frames)
-            before['literal_runs'] = Counter(line for frame in expected_frames for line in frame.split('\n'))
+            before['literal_runs'] = Counter(expected_frames)
             diagram_hash = hashlib.sha256((ROOT / 'design/presentation-assets/december-2026/revenue-model.jpg').read_bytes()).hexdigest()
-            white_logo_hash = hashlib.sha256((ROOT / 'design/brand-kit/02_Logos/voltoshare-logo-white.png').read_bytes()).hexdigest()
             check(before['pictures'][diagram_hash] == 1, 'Page 10: baseline contains the supplied revenue diagram')
-            del before['pictures'][diagram_hash]
-            before['pictures'][white_logo_hash] += 1
-            check(after['pictures'][diagram_hash] == 0, 'Page 10: flattened revenue image must be replaced by native objects')
-            check(after['pictures'][white_logo_hash] == 1, 'Page 10: center uses the supplied white logo')
-            check(set(after['pictures']).issubset(before['pictures']), 'Page 10: only approved brand logos may remain raster')
+            check(after['pictures'][diagram_hash] == 1, 'Page 10: exact original revenue diagram bytes required')
+            check(set(after['pictures']).issubset(before['pictures']), 'Page 10: only original diagram and baseline logos may appear')
+
+            node = output.xml(output_part)
+            relationships = output.rels(output_part)
+            diagrams = []
+            for picture in node.findall('.//p:pic', NS):
+                blip = picture.find('p:blipFill/a:blip', NS)
+                rid = blip.get('{' + NS['r'] + '}embed') if blip is not None else None
+                if rid and hashlib.sha256(output.zip.read(relationships[rid]['target'])).hexdigest() == diagram_hash:
+                    diagrams.append(picture)
+            check(len(diagrams) == 1, 'Page 10: exactly one original diagram picture')
+            if len(diagrams) == 1:
+                picture = diagrams[0]
+                transform = picture.find('p:spPr/a:xfrm', NS)
+                offset = transform.find('a:off', NS) if transform is not None else None
+                extent = transform.find('a:ext', NS) if transform is not None else None
+                expected_x, expected_y, expected_w = [round(value * 914400) for value in (.65, 2.05, 12.03)]
+                # Supplied JPEG is 1196 x 434 pixels, independently inspected.
+                expected_h = round(expected_w * 434 / 1196)
+                check(offset is not None and extent is not None and
+                      abs(int(offset.get('x')) - expected_x) <= 1 and
+                      abs(int(offset.get('y')) - expected_y) <= 1 and
+                      abs(int(extent.get('cx')) - expected_w) <= 1 and
+                      abs(int(extent.get('cy')) - expected_h) <= 1,
+                      'Page 10: diagram must be enlarged to 12.03in without stretching at x=.65/y=2.05')
+                check(transform is not None and all(transform.get(key, '0') == '0'
+                      for key in ('rot', 'flipH', 'flipV')), 'Page 10: diagram must not rotate or flip')
+                crop = picture.find('p:blipFill/a:srcRect', NS)
+                check(crop is None or all(int(value) == 0 for value in crop.attrib.values()),
+                      'Page 10: original diagram must not be cropped')
+                blip = picture.find('p:blipFill/a:blip', NS)
+                check(all(child.tag == '{' + NS['a'] + '}extLst' for child in blip),
+                      'Page 10: no recolouring, opacity or other image effects')
 
             def furniture_geometry(node, name):
                 for shape in node.findall('.//p:sp', NS) + node.findall('.//p:pic', NS):
@@ -368,7 +386,7 @@ def main():
         print('\n'.join('  - ' + failure for failure in failures))
         return 1
     print(f'PASS: {checks} exact design-only fidelity checks; {len(output.slides)} pages in unchanged order; '
-          'content preserved except explicitly authorized native page-10 diagram reconstruction.')
+          'content preserved except authorized page-10 surrounding-copy removal; original diagram exact.')
     if manifest is not None:
         print('Browser transcript/data/notes and 19-page PDF selectable-text coverage also verified; visual review remains required.')
     print('Frozen baseline SHA-256: ' + source_hash)

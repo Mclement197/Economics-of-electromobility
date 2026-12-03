@@ -1,3 +1,17 @@
+# Exact original diagram — latest 3 December 2026 correction
+
+Mathis rejected the native reinterpretation and explicitly requires the design
+to be exactly the original picture, including all icons. Preserve the supplied
+`revenue-model.jpg` unchanged (not a recreated approximation), enlarged without
+cropping or stretching to 12.03 inches wide at x0.65/y2.05. Keep the standard
+header, subtitle, footer label/logo/rule and page number. Surrounding body-copy
+blocks remain removed. This supersedes the native reconstruction below; its
+experimental module is archived and not called by the build. Exact visual
+fidelity takes priority over the earlier suggestion to reconstruct the diagram.
+The PowerPoint keeps editable header/footer objects and the original picture as
+a picture object; the diagram is not claimed as individually editable shapes.
+Original diagram notes/transcript and all other slides remain unchanged.
+
 # Native diagram with standard chrome — 3 December 2026 follow-up
 
 Mathis clarified that slide 10 should keep the standard header/footer and that

@@ -1,6 +1,9 @@
-"""Native, editable rendering of the supplied revenue diagram (slide 10).
+"""Archived rejected native rendering of the supplied revenue diagram.
 
-Authorized 3 December follow-up: standard presentation chrome, no bitmap diagram.
+Not used by the build: the user requires the exact original artwork, including
+its icons and appearance. See the latest page-10 pass in presentation_design_refresh.
+
+Historical experiment from the earlier 3 December follow-up, now superseded.
 Original supplied artwork remains in design/presentation-assets as provenance.
 """
 from pptx.util import Inches, Pt

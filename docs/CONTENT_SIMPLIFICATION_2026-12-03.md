@@ -80,3 +80,25 @@ its reading-mode labels and 360/768/1440px layouts. Public manifest/PDF/PPTX all
 match the verified release byte-for-byte. PDF SHA-256:
 `2f0cfbce2a1bc12a51fcf37a833566ab77978d91d854f35d23232d4ea56d348f`;
 PPTX SHA-256: `3786e2accbef5c74ac4c179ad5ceb4fdfd76360b4146f8b2d5e372558be4b8bb`.
+
+## Latest correction: original diagram design exactly preserved
+
+Mathis rejected the native redesign: the diagram must look exactly like the
+original supplied picture, including every icon. The current build therefore
+uses that original JPEG unchanged, not a reconstructed approximation. It is
+uncropped, unrotated and unstretched, at x0.65/y2.05/w12.03 inches with its original
+aspect ratio. Standard header/subtitle/footer/logo/page10 remain; surrounding
+body copy stays removed. This supersedes the native diagram release above.
+The native experiment is archived, no longer called. The diagram itself is a
+picture object, not individually editable shapes; header/footer remain editable.
+Original notes remain available, with no changes to other slides or app/site copy.
+
+The final exact-artwork correction passed 329 fidelity checks, including original
+picture bytes, crop/geometry/appearance, header/footer geometry and preserved
+notes. Native render and public browser rendering were visually inspected.
+All18 other page renders are unchanged. Staging/public browser checks passed at
+360/768/1440px, including header/footer and original accessibility notes.
+Public manifest/PDF/PPTX match local bytes. Revision `f2870efe82e0`.
+PDF SHA-256: `0aa4376c157728ed2ef374bc80d1a71edfc0f394d1555dbed61427c634954897`.
+PPTX SHA-256: `f2870efe82e0d2f5c2ec44099c095d88618734229cba29b1c5bc3836e094e84a`.
+Rollback: `~/.local/state/voltoshare/releases/website-20261203T203317033735Z`.
