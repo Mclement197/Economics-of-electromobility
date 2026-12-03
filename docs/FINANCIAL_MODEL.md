@@ -1,3 +1,12 @@
+# Current Papieri model — 3 December 2026
+
+The latest [Papieri revision](PAPIERI_REVISION_2026-12-03.md) supersedes the
+Cham per-wallbox baseline below: 24 planning households / 6 chargers, CHF55
+subscription per access household, CHF1950 all-in per charger and2600kWh per EV.
+The historical Zürich engine remains available only on the standalone finance
+page; it is removed from the presentation. Public-AC comparison is restored as
+an explicitly hypothetical50Rp/kWh rate; acquisition controls remain retired.
+
 # Interactive financial scenarios — 24 November 2026
 
 The website and presentation use one deterministic engine, `website-src/finance-model.mjs`, and the same accessible UI component, `finance-ui.mjs` / `finance.css`. No backend, remote calculator service or third-party CDN is required. Editing these scenarios never changes resident invoices or app transactions.

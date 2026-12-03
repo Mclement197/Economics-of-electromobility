@@ -49,7 +49,7 @@ for page,s in zip(PAGES,prs.slides):
  if page['number']==1:title='VoltoShare'
  # Keep the revenue diagram navigation label stable across layout revisions.
  if page['number']==10:title='Produkt: Leistungsversprechen und Ertragsmodell'
- if page['kind']=='finance':title='Finanzen: Cham'
+ if page['kind']=='finance':title='Wirtschaftlichkeit im Case Papieri'
  i=page['number'];native=page['pdfPage']
  filename=f'slide-{i:02d}' if i is not None else page['kind']
  image=assets/f'{filename}.svg';raster=assets/f'{filename}.png'

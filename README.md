@@ -1,3 +1,11 @@
+# Current Zug/Papieri revision — 3 December 2026
+
+The active deck now has **16 numbered slides / 18 export pages**, with one
+consistent Papieri case. Former slide12 was removed; finance is now slide12.
+Slides4 and8–10 await the referenced updated PowerPoint/Robin material.
+See [revision and verification](docs/PAPIERI_REVISION_2026-12-03.md). This supersedes the historical counts and
+financial assumptions below.
+
 # VoltoShare
 
 A German-language public concept website for shared charging in rental apartment buildings. Built with static HTML, shared brand CSS and small native ES modules; Python 3 builds the pages without frontend dependencies. The separate tenant app is now an interactive, persistent fictional demo; see [tenant-app/README.md](tenant-app/README.md).

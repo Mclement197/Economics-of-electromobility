@@ -1,17 +1,18 @@
-"""Presentation scope for the supplied 1 December 2026 PDF update.
+"""Presentation scope: December PDF plus authorized 3 December Papieri revision.
 
 sourceNumber identifies the original editable template slide, not a PDF page.
 sourcePdfPage identifies the corresponding page in the new supplied PDF. Only
 its first 15 VoltoShare pages update the corresponding existing website slides.
-The existing visible Roadmap, Cham finance step and two export sheets remain.
+The Roadmap, Papieri finance step and two export sheets remain.
+LEGACY_PAGES drives historical layout passes; PAGES removes the obsolete case.
 The absent charging-use slide and unrelated tourism appendix stay excluded.
 """
-SOURCE_ORDER = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 8, 16, 17]
+LEGACY_SOURCE_ORDER = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 8, 16, 17]
 SOURCE_PDF_PAGES = list(range(1, 16))
 PDF_BY_SOURCE = dict(zip([1,2,3,4,5,6,7,9,10,11,12,14,15,16,17], SOURCE_PDF_PAGES))
 FINANCE_NUMBER = 13
 PAGES = []
-for source in SOURCE_ORDER:
+for source in LEGACY_SOURCE_ORDER:
     source_pdf_page = PDF_BY_SOURCE.get(source)
     number = len([p for p in PAGES if p['number'] is not None]) + 1
     PAGES.append({'sourceNumber': source, 'sourcePdfPage': source_pdf_page, 'number': number, 'kind': 'slide'})
@@ -23,6 +24,18 @@ for source in SOURCE_ORDER:
         ])
 for i, page in enumerate(PAGES, 1):
     page['pdfPage'] = i
+# December 3: discard the obsolete Zurich calculation (source 14), keep Papieri.
+LEGACY_PAGES = [dict(page) for page in PAGES]
+SOURCE_ORDER = [n for n in LEGACY_SOURCE_ORDER if n != 14]
+SOURCE_PDF_PAGES = [PDF_BY_SOURCE[n] for n in SOURCE_ORDER if PDF_BY_SOURCE.get(n)]
+PAGES = [dict(page) for page in PAGES if page['sourceNumber'] != 14]
+number = 0
+for i, page in enumerate(PAGES, 1):
+    page['pdfPage'] = i
+    if page['number'] is not None:
+        number += 1
+        page['number'] = number
+FINANCE_NUMBER = 12
 SLIDES = [page for page in PAGES if page['number'] is not None]
 SUPPLEMENTS = [page for page in PAGES if page['number'] is None]
 

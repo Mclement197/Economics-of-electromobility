@@ -1,3 +1,11 @@
+# Current Zug/Papieri revision — 3 December 2026
+
+The active deck now has **16 numbered slides / 18 export pages**, with one
+consistent Papieri case. Former slide12 was removed; finance is now slide12.
+Slides4 and8–10 await the referenced updated PowerPoint/Robin material.
+See [revision and verification](PAPIERI_REVISION_2026-12-03.md). This supersedes the historical counts and
+financial assumptions below.
+
 # Exact original diagram — latest 3 December 2026 correction
 
 Mathis rejected the native reinterpretation and explicitly requires the design

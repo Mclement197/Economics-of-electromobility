@@ -404,7 +404,7 @@ for idx,s in enumerate(list(prs.slides)[:17],1):
     for r in p.runs:r.font.size=Pt(size)
 
 # Editorial changes are applied after source-indexed design passes.
-from presentation_structure import PAGES, SOURCE_ORDER, project_text
+from presentation_structure import LEGACY_PAGES as PAGES, LEGACY_SOURCE_ORDER as SOURCE_ORDER, project_text
 from presentation_finance import add_finance_slides
 source_ids=list(prs.slides._sldIdLst)
 finance_slides=add_finance_slides(prs)
@@ -445,6 +445,11 @@ standardize(prs,PAGES,kit)
 # Cosmetic-only requested presentation-design treatment; no content rewriting.
 from presentation_design_refresh import apply as apply_design_refresh
 apply_design_refresh(prs,kit)
+
+# Authorized content revision runs after legacy source-indexed design passes.
+from presentation_papieri_revision import apply as apply_papieri_revision
+apply_papieri_revision(prs,kit)
+from presentation_structure import PAGES, SOURCE_ORDER
 
 args.out.parent.mkdir(parents=True,exist_ok=True);prs.save(args.out)
 # Resolve source theme colours too; source objects can use scheme references.

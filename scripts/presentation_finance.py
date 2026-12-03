@@ -4,6 +4,7 @@ The main page is slide 13. The assumptions/calculation pages have no page
 number and are export supplements, not extra browser presentation steps.
 """
 import json
+import math
 import subprocess
 from pathlib import Path
 
@@ -94,7 +95,10 @@ def _page(prs, title, subtitle, number=None):
         'VoltoShare: bereitgestellter Profitrechner, Cham/Papieri. '
         'Deterministische Basiswerte aus website-src/finance-model.mjs. '
         'Modellszenario, keine Offerte oder Prognosegarantie. Alle Beträge exkl. MwSt. '
-        'Konstante Jahreswerte, ohne Steuern, Finanzierung, Inflation oder Ersatzinvestitionen.'
+        'Konstante Jahreswerte, ohne Steuern, Finanzierung, Inflation oder Ersatzinvestitionen. '
+        '270 × 70 % × 12 % = 22.68 erwartete EV-Haushalte; Planungsfall 24 Haushalte in sechs Vierergruppen. '
+        'CHF 55 Abo und CHF 60 Mehrmiete nur je Haushalt mit Ladezugang. CHF 1950 Installation inkl. Hardware und Kabel. '
+        'Externe Ladevergleichsannahme: 50 Rp./kWh, keine aktuelle Offerte.'
     )
     return slide
 
@@ -131,13 +135,13 @@ def _table(slide, headers, rows, x, y, widths, row_height=.30, font_size=14, emp
 
 def _cash_chart(slide, result):
     data = CategoryChartData(); data.categories = [str(p['year']) for p in result['cashflow']]
-    data.add_series('Cham · Basiswerte', [p['value'] for p in result['cashflow']])
+    data.add_series('Papieri · Basiswerte', [p['value'] for p in result['cashflow']])
     chart = slide.shapes.add_chart(XL_CHART_TYPE.LINE, Inches(.70), Inches(3.28), Inches(11.95), Inches(2.30), data).chart
     chart.has_title = False; chart.has_legend = False
     chart.chart_style = 13
     chart.font.name = 'Liberation Sans'; chart.font.size = Pt(12)
     series = chart.series[0]; series.format.line.color.rgb = _rgb('green'); series.format.line.width = Pt(3)
-    va = chart.value_axis; va.minimum_scale = -20000; va.maximum_scale = 40000; va.major_unit = 20000
+    va = chart.value_axis; va.minimum_scale = -20000; va.maximum_scale = math.ceil(max(r['value'] for r in result['cashflow'])/50000)*50000; va.major_unit = 50000
     va.tick_labels.number_format = '#,##0'; va.tick_labels.font.name = 'Liberation Sans'; va.tick_labels.font.size = Pt(12)
     va.major_tick_mark = XL_TICK_MARK.NONE; va.minor_tick_mark = XL_TICK_MARK.NONE
     va.has_major_gridlines = True; va.major_gridlines.format.line.color.rgb = _rgb('line'); va.major_gridlines.format.line.width = Pt(.7)
@@ -152,7 +156,7 @@ def _cash_chart(slide, result):
 def add_finance_slides(prs):
     snapshot = finance_snapshot(); m = snapshot['result']; p = m['state']['values']
     fields = {f['key']: f for group in snapshot['groups'] for f in group['fields']}
-    slide = _page(prs, 'Finanzen: Cham', f"Cham/Papieri · {p['flats']} Wohnungen · {m['evs']} E-Auto-Haushalte · {m['chargers']} geteilte Wallboxen", 13)
+    slide = _page(prs, 'Wirtschaftlichkeit im Case Papieri', f"Cham/Papieri · {p['flats']} Wohnungen · {m['evs']} E-Auto-Haushalte · {m['chargers']} geteilte Wallboxen", 13)
     for j, (label, value, note) in enumerate([
         ('Investition', f"CHF {_number(m['investment'])}", 'Einmalig, Jahr 0'),
         ('Cash-Überschuss / Jahr', f"CHF {_number(m['annualCash'])}", 'Vor Abschreibung, Steuern und Zinsen'),
@@ -176,7 +180,7 @@ def add_finance_slides(prs):
         table.cell(1,0).text_frame.paragraphs[0].font.size=Pt(17.5)
         table.cell(1,0).text_frame.paragraphs[0].font.bold=True
         table.cell(1,0).text_frame.paragraphs[0].font.color.rgb=_rgb('green')
-    _text(slide,'Basisannahmen des bereitgestellten Profitrechners · exkl. MwSt. · konstante Jahreswerte, ohne Finanzierung und Ersatzinvestitionen',.65,6.72,12.03,.20,10.3,False,'muted')
+    _text(slide,'Papieri-Planungsfall: 24 Ladehaushalte · Abo CHF 55 je Haushalt · exkl. MwSt. · konstante Jahreswerte, ohne Finanzierung/Ersatz',.65,6.72,12.03,.20,10.3,False,'muted')
 
     assumptions=_page(prs,'Finanzen: Weitere Annahmen','Cham/Papieri · Basiswerte für Liegenschaft, Nutzung, Preise und Betrieb')
     # Same groups and field ordering as the browser's “Weitere Annahmen”.
@@ -186,8 +190,8 @@ def add_finance_slides(prs):
         for group in selected:
             group_rows.append(len(rows)); rows.append((group['title'],''))
             rows.extend((f['label'],_field_value(f)) for f in group['fields'])
-        _table(assumptions,['Annahme','Basiswert'],rows,x,1.99,[3.75,2.10],.28,12.9,emphasis=group_rows)
-    _text(assumptions,'Modellszenario, keine Offerte. Die vier wichtigsten veränderbaren Annahmen stehen auf der Finanzfolie.',.65,6.72,12.03,.20,10.5,False,'muted')
+        _table(assumptions,['Annahme','Basiswert'],rows,x,1.99,[3.75,2.10],min(.28,4.48/(len(rows)+1)),12.1,emphasis=group_rows)
+    _text(assumptions,'270 × 70 % × 12 % = 22.68 erwartete EV-Haushalte; Planung auf 24 (6 × 4). CHF 1’950 je Box inkl. Hardware und Kabel: Teamannahme.',.65,6.72,12.03,.20,10.5,False,'muted')
 
     detail=_page(prs,'Finanzen: Berechnungsdetails','Cham/Papieri · Jahresrechnung, Entwicklung und Kapazität im Basisszenario')
     _text(detail,'Jahresrechnung',.65,1.96,4.75,.30,19,True,'green')
@@ -200,14 +204,14 @@ def add_finance_slides(prs):
     _text(detail,'− Investition + Jahr × Cash-Überschuss\nKonstante Basiswerte, nicht abgezinst',5.98,6.13,2.81,.58,11.0,False,'muted')
 
     _text(detail,'Sensitivität',9.16,1.96,3.52,.30,19,True,'green')
-    _table(detail,['CHF / Box¹','Cash / Jahr','Jahre²'],[(str(r['fee']),_number(r['cash']),_number(r['payback'],1)) for r in snapshot['sensitivity']],9.16,2.38,[1.28,1.34,.90],.30,11.4,emphasis=(1,))
-    _text(detail,'¹ Pro Monat     ² Amortisation',9.22,3.63,3.40,.17,9.5,False,'muted')
+    _table(detail,['CHF / HH¹','Cash / Jahr','Jahre²'],[(str(r['fee']),_number(r['cash']),_number(r['payback'],1)) for r in snapshot['sensitivity']],9.16,2.38,[1.28,1.34,.90],.30,11.4,emphasis=(1,))
+    _text(detail,'¹ Je Haushalt/Monat     ² Amortisation',9.22,3.63,3.40,.17,9.5,False,'muted')
     _text(detail,'Ladeslots & Nutzung',9.16,3.77,3.52,.27,17,True,'green')
     slots=[('Slots / volle Box / Woche',f"{m['slots']['booked']} von {m['slots']['available']}"),('Energie / Slot',f"{_number(m['slots']['kwhPerSlot'],2)} kWh"),('Ladezeit / Slot',f"{_number(m['slots']['hoursNeeded'],1)} h")]
     _table(detail,['Rechenwert','Basis'],slots,9.16,4.13,[2.29,1.23],.29,11.8)
     _text(detail,f"Monat / Partei · {_number(m['tenant']['monthlyKwh'],1)} kWh",9.16,5.49,3.52,.27,15.3,True,'green')
-    _table(detail,['Angebot','CHF'],[('VoltoShare, geteilte Box',_number(m['tenant']['volto'],2)),('WWZ, eigene Mietbox',_number(m['tenant']['wwz'],2))],9.16,5.86,[2.45,1.07],.28,11.4)
-    _text(detail,'Exkl. MwSt. · WWZ-Vergleich ohne Grundinstallation; unterschiedliche Leistungen. Annahmen: Profitrechner Cham/Papieri, WWZ-Tarif 2027.',.65,6.82,12.03,.16,9.2,False,'muted')
+    _table(detail,['Angebot','CHF'],[('VoltoShare, geteilte Box',_number(m['tenant']['volto'],2)),('Externes AC-Laden',_number(m['tenant']['public'],2))],9.16,5.86,[2.45,1.07],.28,11.4)
+    _text(detail,'VoltoShare inkl. CHF 60 Mehrmiete + Strom; extern 50 Rp./kWh (Annahme, keine Offerte). Exkl. MwSt.; kein garantierter Preisvorteil.',.65,6.82,12.03,.16,9.2,False,'muted')
     return [slide, assumptions, detail]
 
 
