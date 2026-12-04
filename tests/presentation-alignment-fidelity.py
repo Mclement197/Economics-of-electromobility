@@ -55,6 +55,14 @@ eq((image.crop_left,image.crop_right,image.crop_top,image.crop_bottom),(0,0,0,0)
 # Equal table row pitch across both finance assumption columns.
 tables=[sh.table for sh in after.slides[12].shapes if sh.has_table]
 eq(set(row.height for t in tables for row in t.rows),{Inches(.258)},'supplement identical row heights')
+# Roadmap quarter labels must not touch the timeline nodes (4 December fix).
+roadmap={sh.shape_id:sh for sh in after.slides[15].shapes}
+for date,heading,node in [(40,42,100),(44,46,101),(48,50,102),(52,54,103),(56,58,104)]:
+ sh=roadmap[date]
+ eq(sh.left,roadmap[heading].left,'quarter aligned with milestone')
+ eq((sh.top,sh.height),tuple(map(Inches,(2.48,.30))),'quarter common row')
+ eq(sh.text_frame.word_wrap,False,'single-line quarter label')
+ eq(sh.top+sh.height<roadmap[node].top,True,'quarter box clear of marker')
 # No missing/different content in the browser transcript after final export.
 manifest=json.loads((ROOT/'website-src/presentation-data.json').read_text())
 eq(manifest['revision'],hashlib.sha256((ROOT/'website-src/downloads/VoltoShare-Praesentation.pptx').read_bytes()).hexdigest()[:12],'export revision matches final PowerPoint')

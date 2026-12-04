@@ -30,6 +30,17 @@ def no_bullets(sh):
    if child.tag.rsplit('}',1)[-1].startswith('bu'):pr.remove(child)
   pr.append(OxmlElement('a:buNone'))
 
+def align_roadmap_quarters(prs):
+ """Keep quarter descenders clear of the timeline without moving milestones."""
+ index=next(i for i,page in enumerate(PAGES) if page['sourceNumber']==8)
+ d={sh.shape_id:sh for sh in prs.slides[index].shapes}
+ for j,sid in enumerate([40,44,48,52,56]):
+  sh=tx(d,sid,.65+j*2.45,2.48,2.2,.30,14,GREEN,True,middle=True)
+  sh.text_frame.word_wrap=False
+  for p in sh.text_frame.paragraphs:
+   p.line_spacing=1.0
+   for f in [p.font,*[r.font for r in p.runs]]:f.name='Liberation Sans'
+
 def table(sh,widths,row_height,size=12.0,groups=False):
  t=sh.table
  for c,w in zip(t.columns,widths):c.width=Inches(w)
@@ -212,6 +223,7 @@ def apply(prs):
   tx(d,head,x,5.49,3.83,.32,18,INK,True)
   tx(d,body,x,5.98,3.83,.50,13,MUTED)
  tx(d,73,.65,6.58,12.03,.25,10,MUTED)
+ align_roadmap_quarters(prs)
 
  # 15: balance the unchanged thank-you wording without an orphaned short line.
  s=prs.slides[16];d={sh.shape_id:sh for sh in s.shapes}
