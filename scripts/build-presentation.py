@@ -453,6 +453,10 @@ from presentation_alignment import apply as apply_alignment
 apply_alignment(prs)
 from presentation_qa_qr import apply as apply_qa_qr
 apply_qa_qr(prs)
+from presentation_papieri_house import apply as apply_papieri_house
+apply_papieri_house(prs)
+from presentation_qa_qr import apply_cover
+apply_cover(prs)
 from presentation_structure import PAGES, SOURCE_ORDER
 
 args.out.parent.mkdir(parents=True,exist_ok=True);prs.save(args.out)

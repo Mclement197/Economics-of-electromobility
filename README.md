@@ -1,8 +1,11 @@
 # Current Zug/Papieri revision — 3 December 2026
 
-Q&A (slide 15) now includes the website QR code. See the
-[QR addition](docs/PRESENTATION_QR_2026-12-03.md); this is the only change to the
-alignment-reviewed deck. Current presentation revision: `39de306dbd29`.
+Slide 11 now pairs an editable apartment-building/charging-garage illustration
+with the existing assumptions. See the [house-layout revision](docs/PRESENTATION_HOUSE_2026-12-06.md).
+The [Q&A QR](docs/PRESENTATION_QR_2026-12-03.md) and
+[Roadmap label spacing](docs/PRESENTATION_ROADMAP_2026-12-04.md) remain intact.
+The opening slide also carries the website QR code, as requested on 6 December.
+Current presentation revision: `2c52650966f8`.
 
 The active deck now has **16 numbered slides / 18 export pages**, with one
 consistent Papieri case. Former slide12 was removed; finance is now slide12.

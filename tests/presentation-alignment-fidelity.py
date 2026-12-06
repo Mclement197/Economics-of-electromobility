@@ -34,6 +34,21 @@ def inventory(slide):
 eq(len(before.slides),18,'baseline pages');eq(len(after.slides),18,'output pages')
 for i,(old,new,page) in enumerate(zip(before.slides,after.slides,PAGES),1):
  old_inventory,new_inventory=inventory(old),inventory(new)
+ if page['number']==1:
+  asset=(ROOT/'design/presentation-assets/qr/website.png').read_bytes()
+  qr=[sh for sh in new.shapes if sh.name=='Cover website QR code']
+  eq(len(qr),1,'one authorized cover QR picture')
+  eq(qr[0].image.blob,asset,'exact cover QR asset')
+  eq((qr[0].left,qr[0].top,qr[0].width,qr[0].height),tuple(map(Inches,(.9,4.2,2.1,2.1))),'cover QR bounds')
+  new_inventory[1].subtract({hashlib.sha256(asset).hexdigest():1})
+ # Authorized 6 December illustration: preserve existing text and account for
+ # exactly the added editable callouts/empty decorative shapes on slide 11.
+ if page['number']==11:
+  added=[sh for sh in new.shapes if sh.name.startswith('Papieri house · ')]
+  eq(Counter(sh.text for sh in added if sh.has_text_frame and sh.text),
+     Counter(['270','Wohnungen','70 %','mit Parkplatz','12 %','mit E-Auto','Tiefgarage · 6 Ladepunkte']),
+     'authorized house illustration labels')
+  new_inventory[0].subtract(Counter(sh.text for sh in added if sh.has_text_frame))
  # Explicit 3 December follow-up: one website QR picture on Q&A only.
  if page['sourceNumber']==16:
   asset=(ROOT/'design/presentation-assets/qr/website.png').read_bytes()
@@ -73,4 +88,4 @@ for item in [*manifest['slides'],*manifest['supplementPages']]:
   if sh.has_text_frame and sh.text.strip():expected.append(sh.text)
   if sh.has_table:expected.extend(' · '.join(c.text for c in row.cells) for row in sh.table.rows)
  eq(item['text'],expected,f"transcript {item['pdfPage']}")
-print(f'PASS {checks} alignment content/geometry checks; only the authorized Q&A QR image added')
+print(f'PASS {checks} alignment content/geometry checks; authorized Q&A QR and Papieri illustration accounted for')

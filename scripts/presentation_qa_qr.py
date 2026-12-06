@@ -18,3 +18,15 @@ def apply(prs):
                                        width=Inches(2.1), height=Inches(2.1))
     picture.name = NAME
     picture.element.xpath('./p:nvPicPr/p:cNvPr')[0].set('descr', 'QR code: ' + URL)
+
+
+def apply_cover(prs):
+    """6 December follow-up: add the same website QR to the opening slide."""
+    slide = prs.slides[0]
+    name = 'Cover website QR code'
+    if any(shape.name == name for shape in slide.shapes):
+        return
+    picture = slide.shapes.add_picture(str(ASSET), Inches(.9), Inches(4.2),
+                                       width=Inches(2.1), height=Inches(2.1))
+    picture.name = name
+    picture.element.xpath('./p:nvPicPr/p:cNvPr')[0].set('descr', 'QR code: ' + URL)

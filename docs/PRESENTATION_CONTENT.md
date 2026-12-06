@@ -1,3 +1,10 @@
+# Slide 11 house illustration — 6 December 2026
+
+The [house-layout follow-up](PRESENTATION_HOUSE_2026-12-06.md) adds a native,
+editable apartment building and six charging points, inspired by Mathis's image.
+Only the slide 11 assumption rows move; all current figures, notes and other
+pages remain unchanged. Current revision: `2c52650966f8` (including the cover QR follow-up).
+
 # Current Zug/Papieri revision — 3 December 2026
 
 The active deck now has **16 numbered slides / 18 export pages**, with one
