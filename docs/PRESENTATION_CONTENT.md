@@ -1,3 +1,9 @@
+# Slide text cleanup — 7 December 2026
+
+The latest [six requested removals](PRESENTATION_TEXT_CLEANUP_2026-12-07.md)
+supersede the notes on slides 5, 7, 12, 13, 14 and 16 below.
+Preserve this latest deck for subsequent edits.
+
 # Roadmap Phase 2 alignment — 7 December 2026
 
 The [Roadmap follow-up](PRESENTATION_ROADMAP_TAGLINE_2026-12-07.md) aligns the
