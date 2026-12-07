@@ -2,7 +2,9 @@
 
 The [Roadmap follow-up](PRESENTATION_ROADMAP_TAGLINE_2026-12-07.md) aligns the
 Phase 2 label and caption and adds “private” to the Airbnb tagline. Only two
-Roadmap text objects change. Current revision: `a493f14a26e3`.
+Roadmap text objects change. A subsequent one-word correction replaces
+“funktionieren” with “funktioniert” in the Pilot description (shape55).
+Current revision: `76cb511ec283`.
 
 # Market slides 5–7 — 7 December 2026
 

@@ -52,3 +52,19 @@ Roadmap objects. PDF and browser images share the native Impress export.
 - Website-only deployment; both services active. Rollback copy:
   `~/.local/state/voltoshare/releases/website-20261207T101009878797Z`.
 - Temporary review captures removed after inspection.
+
+## One-word grammar follow-up
+
+Mathis subsequently requested “funktioniert” instead of “funktionieren” in
+the Pilot description. Apply only `correct_roadmap_pilot` from
+`scripts/presentation_alignment.py` to the frozen latest deck at
+`~/.local/state/voltoshare/roadmap-grammar-baseline-2026-12-07/`.
+The full build also applies this correction. Final revision: `76cb511ec283`.
+
+The allowed delta is exactly one word in existing Roadmap object55; all other
+objects and package parts remain exact. The earlier two-object gate describes
+the previous revision and intentionally does not permit this subsequent edit.
+Verification compares the slide XML with only that literal substitution, the
+whole manifest with only the word/cache revision replaced, and unchanged
+artwork for all17 other pages. PDF, browser artwork and downloads are regenerated
+from the same native Impress export and checked against the public website.
