@@ -9,7 +9,9 @@ prs=Presentation(ROOT/'website-src/downloads/VoltoShare-Praesentation.pptx')
 m=json.loads((ROOT/'website-src/presentation-data.json').read_text());validate_manifest(m)
 assert len(prs.slides)==18 and len(m['slides'])==16
 slides={p['sourceNumber']:s for p,s in zip(PAGES,prs.slides) if p['sourceNumber']}
-for source in [5,6,7,12,15,17]:
+# Market slides 5–7 now intentionally use the 7 December PDF (CHF25 market
+# sizing). Their exact content and preservation gate is market-fidelity.
+for source in [12,15,17]:
  text=' '.join(sh.text for sh in slides[source].shapes if sh.has_text_frame)
  assert 'Zürich' not in text and 'CHF 25' not in text,(source,text)
 s=slides[12];text=' '.join(sh.text for sh in s.shapes if sh.has_text_frame)

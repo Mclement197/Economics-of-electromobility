@@ -1,6 +1,6 @@
 {
   "title": "VoltoShare",
-  "revision": "2c52650966f8",
+  "revision": "785910e4d9da",
   "includedSourceSlides": [
     1,
     2,
@@ -63,7 +63,7 @@
       "pdfPage": 13,
       "title": "Finanzen: Weitere Annahmen",
       "hidden": false,
-      "image": "/assets/slides/finance-assumptions.png?v=2c52650966f8",
+      "image": "/assets/slides/finance-assumptions.png?v=785910e4d9da",
       "text": [
         "Finanzen: Weitere Annahmen",
         "Cham/Papieri · Basiswerte für Liegenschaft, Nutzung, Preise und Betrieb",
@@ -113,7 +113,7 @@
       "pdfPage": 14,
       "title": "Finanzen: Berechnungsdetails",
       "hidden": false,
-      "image": "/assets/slides/finance-details.png?v=2c52650966f8",
+      "image": "/assets/slides/finance-details.png?v=785910e4d9da",
       "text": [
         "Finanzen: Berechnungsdetails",
         "Cham/Papieri · Jahresrechnung, Entwicklung und Kapazität im Basisszenario",
@@ -177,7 +177,7 @@
       "pdfPage": 1,
       "title": "VoltoShare",
       "hidden": false,
-      "image": "/assets/slides/slide-01.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-01.png?v=785910e4d9da",
       "text": [
         "VoltoShare",
         "Team VoltoShare: Mathis Clement, Cyrill Gasser, Robin Vinzenz Gasser, Joel Frei, Yannic David Schnell",
@@ -194,7 +194,7 @@
       "pdfPage": 2,
       "title": "Agenda",
       "hidden": false,
-      "image": "/assets/slides/slide-02.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-02.png?v=785910e4d9da",
       "text": [
         "Agenda",
         "01",
@@ -230,7 +230,7 @@
       "pdfPage": 3,
       "title": "Das Voltoshare-Team",
       "hidden": false,
-      "image": "/assets/slides/slide-03.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-03.png?v=785910e4d9da",
       "text": [
         "Das Voltoshare-Team",
         "Team VoltoShare",
@@ -263,7 +263,7 @@
       "pdfPage": 4,
       "title": "Grundidee & Geschäftsmodell",
       "hidden": false,
-      "image": "/assets/slides/slide-04.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-04.png?v=785910e4d9da",
       "text": [
         "Grundidee & Geschäftsmodell",
         "Voltoshare unterstützt Mieter und Vermieter von Mehrfamilienhäusern bei der Installation von Ladeinfrastruktur indem sie die Hardware vorfinanziert, installiert und anschliessend eine monatliche Gebühr erhebt",
@@ -303,27 +303,30 @@
       "number": 5,
       "kind": "slide",
       "pdfPage": 5,
-      "title": "Markt: Testgebiet Zug",
+      "title": "Markt: Testgebiet Kanton Zug",
       "hidden": false,
-      "image": "/assets/slides/slide-05.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-05.png?v=785910e4d9da",
       "text": [
-        "Markt: Testgebiet Zug",
-        "Warum Zug? Hohe E-Auto-Dichte und ein konkreter Pilotfall in Cham",
+        "Markt: Testgebiet Kanton Zug",
+        "Daten als Grundlage für die Auswahl des Testmarktes",
         "VoltoShare",
         "5",
-        "11.9 %",
-        "Reine E-Autos im Fahrzeugbestand\nHöchster Anteil der Schweiz [1]",
-        "270",
-        "Wohnungen in der ersten\nPapieri-Etappe [2]",
-        "Cham",
-        "Pilotfall im Kanton Zug",
-        "Vom regionalen Bedarf zum konkreten Standort",
-        "Zug führt beim Anteil reiner Elektroautos. Das spricht für einen frühen Test gemeinschaftlicher Ladeinfrastruktur in Wohnanlagen.",
-        "Papieri macht den Test greifbar: 270 Wohnungen als Case-Basis. Parkplatzanteil und Nutzung werden vor Ort validiert; kein zugesagter Kundenauftrag.",
-        "Quellen: [1] Zug: 11.9 % reine E-Autos · [2] Papieri: 270 Wohnungen"
+        "134’977",
+        "Einwohner im Kanton Zug\u000b(Ende 2025, provisorisch)",
+        "62’454",
+        "Wohnungen im Kanton Zug\u000b(2024)",
+        "64 %",
+        "der Bevölkerung wohnt zur\u000bMiete, rund 40’000\u000bMietwohnungen (Schätzung)",
+        "81’875",
+        "Personenwagen im Kanton\u000bZug (Sept. 2025)",
+        "Warum der Kanton Zug als Testgebiet?",
+        "• Kaum Leerstand (0.4 %): Abo-Risiko für Vermieter minimal",
+        "• Höchster E-Auto-Anteil der Schweiz: rund 12 % statt 5.5 %",
+        "• Tiefer Strompreis: rund 21 Rp./kWh",
+        "Quellen: Kanton Zug, Strassenverkehrsamt Zug, siehe Anhang. Rund 40’000 = 62’454 × 64.1 % (eigene Schätzung, Mietanteil gilt für Personen)."
       ],
       "charts": [],
-      "notes": "Markt: Testgebiet Zug\nWarum Zug? Hohe E-Auto-Dichte und ein konkreter Pilotfall in Cham\n[1] Zug: 11.9 % reine E-Autos: https://www.bluewin.ch/de/news/wirtschaft/11-9-prozent-e-autos-in-zug-li.3194842\n[2] Papieri: 270 Wohnungen: https://cdn.zg.ch/dam/jcr:af1f3d00-c3f6-485e-b509-725d1b934bbc/20251125_Referat%20Roland%20Regli,%20Leiter%20Realisation%20Cham%20Properties.pdf"
+      "notes": "Markt: Testgebiet Kanton Zug\nDaten als Grundlage für die Auswahl des Testmarktes\n134’977\nEinwohner im Kanton Zug\u000b(Ende 2025, provisorisch)\n62’454\nWohnungen im Kanton Zug\u000b(2024)\n64 %\nder Bevölkerung wohnt zur\u000bMiete, rund 40’000\u000bMietwohnungen (Schätzung)\n81’875\nPersonenwagen im Kanton\u000bZug (Sept. 2025)\nWarum der Kanton Zug als Testgebiet?\n• Kaum Leerstand (0.4 %): Abo-Risiko für Vermieter minimal\n• Höchster E-Auto-Anteil der Schweiz: rund 12 % statt 5.5 %\n• Tiefer Strompreis: rund 21 Rp./kWh\nQuellen: Kanton Zug, Strassenverkehrsamt Zug, siehe Anhang. Rund 40’000 = 62’454 × 64.1 % (eigene Schätzung, Mietanteil gilt für Personen)."
     },
     {
       "sourceNumber": 6,
@@ -331,27 +334,32 @@
       "number": 6,
       "kind": "slide",
       "pdfPage": 6,
-      "title": "Zug → Papieri: Vom Bedarf zum Ladezugang",
+      "title": "Markt: Elektromobilität wächst",
       "hidden": false,
-      "image": "/assets/slides/slide-06.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-06.png?v=785910e4d9da",
       "text": [
-        "Zug → Papieri: Vom Bedarf zum Ladezugang",
-        "Regionaler E-Auto-Anteil als Näherung; Standortwerte bleiben zu validieren",
+        "Markt: Elektromobilität wächst",
+        "Der Kanton Zug ist der Schweiz voraus",
         "VoltoShare",
         "6",
-        "270 × 70 %",
-        "189 Haushalte mit Parkplatz\n70 %: Teamannahme",
-        "× 12 %",
-        "22.68 erwartete E-Auto-Haushalte\n12 %: gerundet aus Zug 11.9 %",
-        "24 → 6",
-        "Planfall: 24 Haushalte\n6 geteilte Ladepunkte à 4 Nutzer",
-        "Die Kapazität wird auf eine volle Vierergruppe gerundet",
-        "≈ 23 erwartete Haushalte → 24 Planplätze. Die sechs Wallboxen sind eine Planungsannahme, kein Nachweis der tatsächlichen Auslastung.",
-        "Vor dem Pilot: Nachfrage, Anschlussleistung und Nutzungszeiten in Papieri prüfen. Reservierung und Lastmanagement koordinieren den geteilten Zugang.",
-        "Quellen: [1] Zug: 11.9 % reine E-Autos · [2] Papieri: 270 Wohnungen · 70 % Parkplatzanteil und 4 : 1: Teamannahmen"
+        "Anteil reiner E-Autos",
+        "Fahrzeugbestand, Schweiz",
+        "5.5 %",
+        "Fahrzeugbestand, Kanton Zug",
+        "≈ 12 %",
+        "Neuzulassungen 2025, Schweiz",
+        "≈ 23 %",
+        "Steckerfahrzeuge an Neuzulassungen 2025, Schweiz",
+        "33.9 %",
+        "Steckerfahrzeuge = reine E-Autos und Plug-in-Hybride",
+        "≈ 9’800",
+        "E-Autos fahren im Kanton Zug (rund 12 % von 81’875 Personenwagen)",
+        "WWZ",
+        "Bietet mit «readyhome L» bereits (individuelle) Ladelösungen für Mehrfamilienhäuser an → möglicher strategischer Partner.",
+        "Quellen: Energie Reporter via Südostschweiz, BFS/ASTRA, Kanton Zug, WWZ (siehe Anhang). 9’800 = 12 % × 81’875 (eigene Rechnung)."
       ],
       "charts": [],
-      "notes": "Zug → Papieri: Vom Bedarf zum Ladezugang\nRegionaler E-Auto-Anteil als Näherung; Standortwerte bleiben zu validieren\n[1] Zug: 11.9 % reine E-Autos: https://www.bluewin.ch/de/news/wirtschaft/11-9-prozent-e-autos-in-zug-li.3194842\n[2] Papieri: 270 Wohnungen: https://cdn.zg.ch/dam/jcr:af1f3d00-c3f6-485e-b509-725d1b934bbc/20251125_Referat%20Roland%20Regli,%20Leiter%20Realisation%20Cham%20Properties.pdf"
+      "notes": "Markt: Elektromobilität wächst\nDer Kanton Zug ist der Schweiz voraus\nAnteil reiner E-Autos\nFahrzeugbestand, Schweiz\n5.5 %\nFahrzeugbestand, Kanton Zug\n≈ 12 %\nNeuzulassungen 2025, Schweiz\n≈ 23 %\nSteckerfahrzeuge an Neuzulassungen 2025, Schweiz\n33.9 %\nSteckerfahrzeuge = reine E-Autos und Plug-in-Hybride\n≈ 9’800\nE-Autos fahren im Kanton Zug (rund 12 % von 81’875 Personenwagen)\nWWZ\nBietet mit «readyhome L» bereits (individuelle) Ladelösungen für Mehrfamilienhäuser an → möglicher strategischer Partner.\nQuellen: Energie Reporter via Südostschweiz, BFS/ASTRA, Kanton Zug, WWZ (siehe Anhang). 9’800 = 12 % × 81’875 (eigene Rechnung)."
     },
     {
       "sourceNumber": 7,
@@ -359,33 +367,30 @@
       "number": 7,
       "kind": "slide",
       "pdfPage": 7,
-      "title": "Markt: Pilot und Skalierung im Kanton Zug",
+      "title": "Markt: Potenzial im Kanton Zug",
       "hidden": false,
-      "image": "/assets/slides/slide-07.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-07.png?v=785910e4d9da",
       "text": [
-        "Markt: Pilot und Skalierung im Kanton Zug",
-        "Bottom-up-Planung aus Papieri statt Abo-Umsatz über alle Wohnungen",
+        "Markt: Potenzial im Kanton Zug",
+        "Vom Gesamtmarkt zum Ziel nach fünf Jahren",
         "VoltoShare",
         "7",
-        "Pilot Papieri",
-        "24 Haushalte",
-        "6 Wallboxen · nur Haushalte mit Ladezugang",
-        "Abo-Umsatz / Jahr",
-        "CHF 15’840",
-        "Skalierung in Zug",
-        "3 Anlagen",
-        "72 Haushalte · 18 Wallboxen · Teamannahme",
-        "Abo-Umsatz / Jahr",
-        "CHF 47’520",
-        "Illustratives Ausbauziel",
-        "6 Anlagen",
-        "144 Haushalte · 36 Wallboxen · Teamannahme",
-        "Abo-Umsatz / Jahr",
-        "CHF 95’040",
-        "Quellen: [2] Papieri: 270 Wohnungen · Haushalte mit Zugang × CHF 55 × 12; keine Marktstatistik oder Gewinnprognose"
+        "Gesamtmarkt",
+        "≈ 40’000 Mietwohnungen",
+        "62’454 Wohnungen × 64.1 % Mietanteil",
+        "Abo-Umsatz pro Jahr",
+        "≈ CHF 12 Mio",
+        "Erreichbarer Markt",
+        "≈ 12’000 Wohnungen",
+        "Mehrfamilienhäuser ab 20 Wohnungen mit Garage (Annahme: 30 %)",
+        "Abo-Umsatz pro Jahr",
+        "≈ CHF 3.6 Mio",
+        "Annahmen",
+        "• Abo CHF 25 pro Wohnung und Monat\n• Ab 20 Wohneinheiten 30 % Garagenanteil",
+        "Abo-Umsatz = Wohnungen × CHF 25 × 12 Monate. Annahmen sind Schätzungen des Teams, keine Statistik. Erweiterung auf die Deutschschweiz in Phase 2."
       ],
       "charts": [],
-      "notes": "Markt: Pilot und Skalierung im Kanton Zug\nBottom-up-Planung aus Papieri statt Abo-Umsatz über alle Wohnungen\n[2] Papieri: 270 Wohnungen: https://cdn.zg.ch/dam/jcr:af1f3d00-c3f6-485e-b509-725d1b934bbc/20251125_Referat%20Roland%20Regli,%20Leiter%20Realisation%20Cham%20Properties.pdf\n3 / 6 Standorte sind illustrative Teamziele, keine gesicherten Kunden. Keine Stromumsätze in den angegebenen Abo-Umsätzen."
+      "notes": "Markt: Potenzial im Kanton Zug\nVom Gesamtmarkt zum Ziel nach fünf Jahren\nGesamtmarkt\n≈ 40’000 Mietwohnungen\n62’454 Wohnungen × 64.1 % Mietanteil\nAbo-Umsatz pro Jahr\n≈ CHF 12 Mio\nErreichbarer Markt\n≈ 12’000 Wohnungen\nMehrfamilienhäuser ab 20 Wohnungen mit Garage (Annahme: 30 %)\nAbo-Umsatz pro Jahr\n≈ CHF 3.6 Mio\nAnnahmen\n• Abo CHF 25 pro Wohnung und Monat\n• Ab 20 Wohneinheiten 30 % Garagenanteil\nAbo-Umsatz = Wohnungen × CHF 25 × 12 Monate. Annahmen sind Schätzungen des Teams, keine Statistik. Erweiterung auf die Deutschschweiz in Phase 2."
     },
     {
       "sourceNumber": 9,
@@ -395,7 +400,7 @@
       "pdfPage": 8,
       "title": "Produkt: Die physische Komponente",
       "hidden": false,
-      "image": "/assets/slides/slide-08.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-08.png?v=785910e4d9da",
       "text": [
         "Produkt: Die physische Komponente",
         "Geteilte Ladepunkte in der Garage",
@@ -439,7 +444,7 @@
       "pdfPage": 9,
       "title": "Produkt: Die Plattformkomponente",
       "hidden": false,
-      "image": "/assets/slides/slide-09.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-09.png?v=785910e4d9da",
       "text": [
         "Produkt: Die Plattformkomponente",
         "Eine App für 3 Anspruchsgruppen",
@@ -469,7 +474,7 @@
       "pdfPage": 10,
       "title": "Produkt: Leistungsversprechen und Ertragsmodell",
       "hidden": false,
-      "image": "/assets/slides/slide-10.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-10.png?v=785910e4d9da",
       "text": [
         "Produkt: Leistungsversprechen und Ertragsmodell",
         "Wer bekommt was, und wer bezahlt wen",
@@ -487,7 +492,7 @@
       "pdfPage": 11,
       "title": "Annahmen: Case Papieri, Cham",
       "hidden": false,
-      "image": "/assets/slides/slide-11.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-11.png?v=785910e4d9da",
       "text": [
         "Annahmen: Case Papieri, Cham",
         "270 Wohnungen · 70 % mit Parkplatz · 12 % mit E-Auto · Planfall für sechs Ladepunkte",
@@ -526,7 +531,7 @@
       "pdfPage": 12,
       "title": "Wirtschaftlichkeit im Case Papieri",
       "hidden": false,
-      "image": "/assets/slides/slide-12.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-12.png?v=785910e4d9da",
       "text": [
         "Wirtschaftlichkeit im Case Papieri",
         "Cham/Papieri · 270 Wohnungen · 24 E-Auto-Haushalte · 6 geteilte Wallboxen",
@@ -597,7 +602,7 @@
       "pdfPage": 15,
       "title": "Case Papieri: Wer profitiert?",
       "hidden": false,
-      "image": "/assets/slides/slide-13.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-13.png?v=785910e4d9da",
       "text": [
         "Case Papieri: Wer profitiert?",
         "Nur Haushalte mit Ladezugang zahlen Mehrmiete · transparenter Vergleich der Gesamtkosten",
@@ -631,7 +636,7 @@
       "pdfPage": 16,
       "title": "Roadmap",
       "hidden": false,
-      "image": "/assets/slides/slide-14.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-14.png?v=785910e4d9da",
       "text": [
         "Roadmap",
         "Zeitliche Planung zur Entwicklung von Voltoshare",
@@ -678,7 +683,7 @@
       "pdfPage": 17,
       "title": "Q&A",
       "hidden": false,
-      "image": "/assets/slides/slide-15.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-15.png?v=785910e4d9da",
       "text": [
         "Q&A",
         "Vielen Dank für Ihre Aufmerksamkeit",
@@ -696,7 +701,7 @@
       "pdfPage": 18,
       "title": "Anhang: Quellen und Annahmen",
       "hidden": false,
-      "image": "/assets/slides/slide-16.png?v=2c52650966f8",
+      "image": "/assets/slides/slide-16.png?v=785910e4d9da",
       "text": [
         "Anhang: Quellen und Annahmen",
         "Zug / Papieri · Quellen aus dem bereitgestellten HTML-Rechner; keine neuen Tarifangebote",
@@ -715,6 +720,28 @@
       ],
       "charts": [],
       "notes": "Anhang: Quellen und Annahmen\nZug / Papieri · Quellen aus dem bereitgestellten HTML-Rechner; keine neuen Tarifangebote\n[1] Zug: 11.9 % reine E-Autos\nhttps://www.bluewin.ch/de/news/wirtschaft/11-9-prozent-e-autos-in-zug-li.3194842\n[2] Papieri: 270 Wohnungen\nhttps://cdn.zg.ch/dam/jcr:af1f3d00-c3f6-485e-b509-725d1b934bbc/20251125_Referat%20Roland%20Regli,%20Leiter%20Realisation%20Cham%20Properties.pdf\n[3] Stromeinkauf: 21.15 Rp./kWh\nhttps://www.wwz.ch/-/media/privatpersonen/energie/strom/tarife/2027/mitteilung-zu-tarifnderung-im-jahr-2027.pdf\n[4] Abrechnung Ladeinfrastruktur\nhttps://www.svit.ch/sites/default/files/2024-05/svit_branchenempfehlung_abrechnung-ladeinfrastruktur_de_1.0_2405_0.pdf"
+    }
+  ],
+  "contentUpdates": [
+    {
+      "date": "2026-12-07",
+      "sourceType": "pdf",
+      "sourceSha256": "18d9c328790eafb25a76c106a97d35cfe824e9819ab5d029876b0ad4704ebac8",
+      "sourcePdfPages": [
+        5,
+        6,
+        7
+      ],
+      "displayedSlides": [
+        5,
+        6,
+        7
+      ],
+      "pdfPages": [
+        5,
+        6,
+        7
+      ]
     }
   ]
 }

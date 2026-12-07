@@ -1,3 +1,10 @@
+# Market slides 5–7 — 7 December 2026
+
+Slides 5–7 now use the exact content of Mathis's newly supplied PDF, preserving
+the current warm-white/forest-green presentation design. All other slides and
+the Papieri calculator remain unchanged. Current revision: `785910e4d9da`.
+See [scope, provenance and verification](docs/PRESENTATION_MARKET_2026-12-07.md).
+
 # Current Zug/Papieri revision — 3 December 2026
 
 Slide 11 now pairs an editable apartment-building/charging-garage illustration
@@ -5,7 +12,7 @@ with the existing assumptions. See the [house-layout revision](docs/PRESENTATION
 The [Q&A QR](docs/PRESENTATION_QR_2026-12-03.md) and
 [Roadmap label spacing](docs/PRESENTATION_ROADMAP_2026-12-04.md) remain intact.
 The opening slide also carries the website QR code, as requested on 6 December.
-Current presentation revision: `2c52650966f8`.
+House/cover revision before the market update: `2c52650966f8`.
 
 The active deck now has **16 numbered slides / 18 export pages**, with one
 consistent Papieri case. Former slide12 was removed; finance is now slide12.

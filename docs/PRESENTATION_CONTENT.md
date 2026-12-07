@@ -1,9 +1,16 @@
+# Market slides 5–7 — 7 December 2026
+
+The [market update](PRESENTATION_MARKET_2026-12-07.md) replaces only slides 5–7
+with the exact content from the latest supplied PDF, in the existing design.
+Current revision: `785910e4d9da`. Later Papieri figures and all other slides
+remain unchanged; the new CHF25 market assumption is not a calculator change.
+
 # Slide 11 house illustration — 6 December 2026
 
 The [house-layout follow-up](PRESENTATION_HOUSE_2026-12-06.md) adds a native,
 editable apartment building and six charging points, inspired by Mathis's image.
 Only the slide 11 assumption rows move; all current figures, notes and other
-pages remain unchanged. Current revision: `2c52650966f8` (including the cover QR follow-up).
+pages remain unchanged. Historical revision: `2c52650966f8` (including the cover QR follow-up).
 
 # Current Zug/Papieri revision — 3 December 2026
 

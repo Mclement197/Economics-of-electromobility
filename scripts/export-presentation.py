@@ -8,6 +8,7 @@ import argparse, hashlib, json, os, shutil, subprocess, tempfile
 from pathlib import Path
 from pptx import Presentation
 from presentation_structure import PAGES, SLIDES, SOURCE_ORDER, SOURCE_PDF_PAGES, artwork_names, validate_manifest
+from presentation_market_update import CONTENT_UPDATE
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--source',type=Path,default=Path.home()/'.local/state/voltoshare/source-2026-12-01/Voltoshare_Slides_Final.pdf',help='Supplied content-source PDF (kept private; only its SHA-256 is published)')
@@ -62,5 +63,6 @@ for stale in [*assets.glob('*.svg'), *assets.glob('*.png')]:
  if stale.name not in expected:stale.unlink()
 manifest={'title':'VoltoShare','revision':revision,'includedSourceSlides':SOURCE_ORDER,'templateSourceSlides':SOURCE_ORDER,'sourceType':'pdf','includedSourcePdfPages':SOURCE_PDF_PAGES,'sourceSha256':hashlib.sha256(a.source.read_bytes()).hexdigest(),'pdfPageCount':len(PAGES),'supplementPages':supplements,'slides':slides}
 validate_manifest(manifest)
+manifest['contentUpdates']=[CONTENT_UPDATE]
 (ROOT/'website-src/presentation-data.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 print(f'Exported {len(slides)} numbered slides, {len(supplements)} unnumbered finance sheets, native PDF and accessible transcript ({revision})')
