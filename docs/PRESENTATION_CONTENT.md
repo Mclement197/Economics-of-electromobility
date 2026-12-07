@@ -1,8 +1,14 @@
+# Roadmap Phase 2 alignment — 7 December 2026
+
+The [Roadmap follow-up](PRESENTATION_ROADMAP_TAGLINE_2026-12-07.md) aligns the
+Phase 2 label and caption and adds “private” to the Airbnb tagline. Only two
+Roadmap text objects change. Current revision: `a493f14a26e3`.
+
 # Market slides 5–7 — 7 December 2026
 
 The [market update](PRESENTATION_MARKET_2026-12-07.md) replaces only slides 5–7
 with the exact content from the latest supplied PDF, in the existing design.
-Current revision: `785910e4d9da`. Later Papieri figures and all other slides
+Market revision: `785910e4d9da`. Later Papieri figures and all other slides
 remain unchanged; the new CHF25 market assumption is not a calculator change.
 
 # Slide 11 house illustration — 6 December 2026

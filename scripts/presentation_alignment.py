@@ -41,6 +41,25 @@ def align_roadmap_quarters(prs):
    p.line_spacing=1.0
    for f in [p.font,*[r.font for r in p.runs]]:f.name='Liberation Sans'
 
+def align_roadmap_phase_two(prs):
+ """7 Dec follow-up: center Phase2, align caption column, add 'private'."""
+ index=next(i for i,page in enumerate(PAGES) if page['sourceNumber']==8)
+ d={sh.shape_id:sh for sh in prs.slides[index].shapes}
+ header,caption=d[37],d[38]
+ if header.text=='Phase 2  |Weiterentwicklung des Produktes':
+  header.text_frame.paragraphs[0].runs[0].text='Phase 2  |  '
+ if caption.text=='Das «Airbnb» für Ladestationen und Parkplätze':
+  for run in caption.text_frame.paragraphs[0].runs:
+   if run.text=='Ladestationen':run.text='private Ladestationen'
+ assert header.text=='Phase 2  |  Weiterentwicklung des Produktes'
+ assert caption.text=='Das «Airbnb» für private Ladestationen und Parkplätze'
+ for sid,x,w,size in [(37,.84,5.73,14),(38,7.54,4.92,12.5)]:
+  sh=tx(d,sid,x,4.635,w,.29,size,middle=True)
+  sh.text_frame.word_wrap=False
+  for paragraph in sh.text_frame.paragraphs:
+   paragraph.line_spacing=1.0
+   for end in paragraph._p.xpath('./a:endParaRPr'):end.set('sz',str(int(size*100)))
+
 def table(sh,widths,row_height,size=12.0,groups=False):
  t=sh.table
  for c,w in zip(t.columns,widths):c.width=Inches(w)
@@ -224,6 +243,7 @@ def apply(prs):
   tx(d,body,x,5.98,3.83,.50,13,MUTED)
  tx(d,73,.65,6.58,12.03,.25,10,MUTED)
  align_roadmap_quarters(prs)
+ align_roadmap_phase_two(prs)
 
  # 15: balance the unchanged thank-you wording without an orphaned short line.
  s=prs.slides[16];d={sh.shape_id:sh for sh in s.shapes}

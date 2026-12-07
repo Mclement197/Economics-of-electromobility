@@ -1,8 +1,15 @@
+# Roadmap Phase 2 alignment — 7 December 2026
+
+The Roadmap's Phase 2 label/caption are centered in their band, with the caption
+aligned to Phase 1 and the requested wording “Das «Airbnb» für private
+Ladestationen und Parkplätze”. No other slide changes. Current revision:
+`a493f14a26e3`. See [verification](docs/PRESENTATION_ROADMAP_TAGLINE_2026-12-07.md).
+
 # Market slides 5–7 — 7 December 2026
 
 Slides 5–7 now use the exact content of Mathis's newly supplied PDF, preserving
 the current warm-white/forest-green presentation design. All other slides and
-the Papieri calculator remain unchanged. Current revision: `785910e4d9da`.
+the Papieri calculator remain unchanged. Market revision: `785910e4d9da`.
 See [scope, provenance and verification](docs/PRESENTATION_MARKET_2026-12-07.md).
 
 # Current Zug/Papieri revision — 3 December 2026
